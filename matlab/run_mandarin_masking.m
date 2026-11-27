@@ -49,7 +49,10 @@ fprintf('Maskers: %s\n', strjoin(modes, ', '));
 
 
 function [signal, fs, inputPath] = loadFirstMandarinWav(projectRoot)
-candidate = fullfile(projectRoot, 'data', 'mandarin_01.wav');
+candidate = fullfile(projectRoot, 'data', 'mixtures', 'mandarin_mix_A_B.wav');
+if ~isfile(candidate)
+    candidate = fullfile(projectRoot, 'data', 'mandarin_01.wav');
+end
 if isfile(candidate)
     [signal, fs] = audioread(candidate);
     inputPath = candidate;
