@@ -2,7 +2,7 @@
 
 一个**软件定义选择性听觉系统**实验项目。
 
-项目希望让用户对不同说话人的声音进行独立控制。用户可以保留某个人的声音、降低某个人的声音，或对指定说话人的语音可懂度进行进一步掩蔽。项目的长期方向是将与普通话声调和韵律掩蔽结合起来训练一个神经网络。
+项目希望让用户对不同说话人的声音进行独立控制。用户可以保留某个人的声音、降低某个人的声音，或对指定说话人的语音可懂度进行进一步掩蔽。长期方向是将目标说话人提取、普通话声调与韵律掩蔽结合起来，建立可解释的神经网络模型。
 
 ## 研究问题
 
@@ -36,203 +36,174 @@
 
 混合声音可以表示为：
 
-```math
-x(t)=\sum_{i=1}^{K}s_i(t)+n(t)
+```text
+x(t) = Σ s_i(t) + n(t)
+y(t) = Σ g_i ŝ_i(t) + m(t)
 ```
 
-其中 (s_i(t)) 表示第 (i) 个说话人的声音，(n(t)) 表示环境噪声。
+其中，(s_i(t)) 表示第 (i) 个说话人的声音，(n(t)) 表示环境噪声，(g_i) 是频道增益，(m(t)) 是后续加入的语音掩蔽声。
 
-频道控制可以表示为：
+## 当前状态
 
-```math
-y(t)=\sum_{i=1}^{K}g_i\hat{s}_i(t)+m(t)
-```
+当前项目已经完成：
 
-其中：
+- Python 音频基础处理、波形和声谱图分析
+- 双人普通话混合音频生成
+- 说话人嵌入示例代码
+- Look Once to Hear 源码导入
+- AISHELL-1 子集下载和 manifest 生成脚本
+- AISHELL 词典和说话人资源导入
+- 普通话声调词典统计脚本
+- MATLAB 普通话韵律特征估计
+- 基于 F0、能量包络和周期性的普通话语音型掩蔽声
+- tone reversal、tone crossing、syllable stagger 三种掩蔽模式
 
-- $hat{s}_i(t)$ 是提取出的第 (i) 个说话人
-- $g_i$ 是该频道的增益
-- $g_i=1$ 表示保留
-- $g_i=0.3$ 表示降低
-- $g_i=0$ 表示静音
-- $m(t)$ 是后续加入的语音掩蔽声
+当前尚未完成：
 
-## 当前阶段
+- STOI、ESTOI 和中文 CER 评价
+- 声调识别率实验
+- 掩蔽参数搜索
+- 普通话掩蔽神经网络训练
+- Look Once to Hear 与掩蔽模块的完整联调
+- 实时麦克风和耳机输出
 
-当前代码先建立一个不依赖深度学习模型的最小实验闭环：
+本项目当前的 MATLAB 模型是**规则型普通话韵律掩蔽模型**，神经网络将在评价数据和最佳参数标签建立后加入。
 
-1. 生成测试音频
-2. 读取或生成两个说话人的声音
-3. 生成双人混合语音
-4. 保存每个声源作为参考答案
-5. 模拟两个独立人物频道
-6. 对 B 频道设置不同增益
-7. 输出处理后的 WAV 文件
-
-当前阶段使用测试信号时，输出文件包括：
+## 目录结构
 
 ```text
-data/mixtures/source_A_reference.wav
-data/mixtures/source_B_reference.wav
-data/mixtures/mix_A_B_0dB.wav
-
-results/channels/channel_A_full_B_1.0.wav
-results/channels/channel_A_full_B_0.3.wav
-results/channels/channel_A_full_B_0.0.wav
+data/                       本地数据说明和运行时生成的数据
+external/LookOnceToHear/    Look Once to Hear 参考实现
+matlab/                     MATLAB 韵律分析和掩蔽模型
+resource_aishell/           AISHELL 词典和说话人资源
+scripts/                    数据下载脚本
+src/                        Python 预处理、混合和索引脚本
+results/                    本地运行结果
+docs/                       项目进展和 Git 记录
 ```
 
-这些输出用于验证数据流和频道控制逻辑。真正的语音分离模型将在这个闭环稳定后接入。
+原始音频和运行结果被 `.gitignore` 忽略，不会自动提交到 GitHub。它们需要在本地生成。
 
-## 主要脚本
+## Python 环境
 
-### `01_audio_basics.py`
-
-生成测试音频，并绘制：
-
-- 波形
-- 声谱图
-
-运行：
-
-```bash
-python src/01_audio_basics.py
-```
-
-### `02_analyze_speech.py`
-
-读取：
-
-```text
-data/raw/mandarin_01.wav
-```
-
-并计算：
-
-- 波形
-- STFT 声谱图
-- RMS
-- dBFS
-- 音频时长
-- 采样率
-
-运行：
-
-```bash
-python src/02_analyze_speech.py
-```
-
-### `03_speaker_embedding.py`
-
-使用 Resemblyzer 提取两个注册语音的说话人嵌入，并计算余弦相似度。
-
-需要准备：
-
-```text
-data/raw/speaker_A_enroll.wav
-data/raw/speaker_B_enroll.wav
-```
-
-运行：
-
-```bash
-python src/03_speaker_embedding.py
-```
-
-当前脚本用于验证说话人嵌入的基本身份区分能力。
-
-### `04_make_mixture.py`
-
-生成双人混合语音。
-
-如果存在：
-
-```text
-data/raw/speaker_A/*.wav
-data/raw/speaker_B/*.wav
-```
-
-脚本会读取两位说话人的第一条 WAV 文件。没有真实录音时，脚本会自动生成两个测试信号。
-
-运行：
-
-```bash
-python src/04_make_mixture.py
-```
-
-### `05_channel_mix.py`
-
-模拟两个独立人物频道的增益控制。
-
-运行：
-
-```bash
-python src/05_channel_mix.py
-```
-
-它会生成三种条件：
-
-- B 频道增益为 1.0
-- B 频道增益为 0.3
-- B 频道增益为 0.0
-
-## Setup
-
-建议使用 Python 3.11 和独立 Conda 环境：
+建议使用 Python 3.11：
 
 ```bash
 conda create -n selective-hearing python=3.11 -y
 conda activate selective-hearing
-```
-
-安装第一阶段依赖：
-
-```bash
 python -m pip install numpy scipy matplotlib pandas soundfile librosa
+python -m pip install -r requirements-data.txt
 ```
 
-安装说话人嵌入和深度学习依赖：
+如果要测试说话人嵌入和 Look Once to Hear，再安装对应依赖：
 
 ```bash
 python -m pip install torch torchaudio speechbrain resemblyzer
 ```
 
-语音分离和完整《Look Once to Hear》复现所需的依赖较多，建议在单独环境中安装。参考代码位于：
+## 普通话数据实验
+
+下载一个小规模 AISHELL-1 子集：
+
+```bash
+python scripts/download_mandarin_data.py --speakers 8 --utterances 20
+```
+
+建立音频索引：
+
+```bash
+python src/06_build_audio_manifest.py
+```
+
+统计 AISHELL 词典中的声调：
+
+```bash
+python src/07_build_mandarin_tone_inventory.py
+```
+
+生成双人普通话混合语音：
+
+```bash
+python src/08_make_mandarin_mixture.py
+```
+
+生成结果：
+
+```text
+data/mixtures/mandarin_source_A.wav
+data/mixtures/mandarin_source_B.wav
+data/mixtures/mandarin_mix_A_B.wav
+```
+
+## MATLAB 普通话掩蔽实验
+
+MATLAB 入口文件是：
+
+```text
+matlab/run_masking_experiment.m
+```
+
+在 MATLAB 当前工作目录位于项目根目录时运行：
+
+```matlab
+run('matlab/run_masking_experiment.m')
+```
+
+程序会按照以下顺序寻找输入音频：
+
+1. `data/mixtures/mandarin_mix_A_B.wav`
+2. `data/mandarin_01.wav`
+3. `data/mandarin/` 或 `data/thchs30/` 中的 WAV
+4. 合成的普通话近似测试信号
+
+主要 MATLAB 文件：
+
+- `estimate_mandarin_prosody.m`：估计短时能量、F0、周期性和频谱质心
+- `make_mandarin_phonetic_masker.m`：合成普通话语音型掩蔽声
+- `run_mandarin_masking.m`：运行三种掩蔽模式和多个 SNR 条件
+- `run_masking_experiment.m`：兼容旧入口
+
+输出目录：
+
+```text
+results/mandarin_phonetic_masking/
+```
+
+详细 MATLAB 说明见：
+
+[`matlab/README.md`](matlab/README.md)
+
+## 主要 Python 脚本
+
+- `src/01_audio_basics.py`：生成测试音频并绘制波形和声谱图
+- `src/02_analyze_speech.py`：分析普通话语音的波形、STFT、RMS 和 dBFS
+- `src/03_speaker_embedding.py`：提取说话人嵌入并计算相似度
+- `src/04_make_mixture.py`：生成双人混合语音
+- `src/05_channel_mix.py`：模拟人物频道增益控制
+- `src/06_build_audio_manifest.py`：索引本地 WAV 文件
+- `src/07_build_mandarin_tone_inventory.py`：统计普通话声调词典
+- `src/08_make_mandarin_mixture.py`：生成双人 AISHELL 普通话混合语音
+
+## Look Once to Hear
+
+参考实现位于：
 
 ```text
 external/LookOnceToHear/
 ```
-
-## 参考论文和代码
-
-### Look Once to Hear
-
-Veluri 等人在 CHI 2024 提出了目标说话人听觉系统。用户通过短暂注视目标人物，获得一段带噪声的注册语音，系统从中提取目标说话人的特征，并在后续混合环境中提取目标语音。
 
 论文：
 
 - https://arxiv.org/abs/2405.06289
 - https://doi.org/10.1145/3613904.3642057
 
-代码：
+原始代码：
 
 - https://github.com/vb000/LookOnceToHear
 
-本项目借鉴其目标说话人注册、说话人嵌入和目标语音提取思路，并将输出扩展为多个可控制的人物频道。
-
-### 普通话声调与语音可懂度
-
-Chen、Wong 和 Hu 研究了普通话词汇声调轮廓对句子可懂度的影响。研究比较了原始声调、平坦声调和随机声调，并测试了安静环境和语音型噪声环境。
-
-论文：
-
-- https://pubmed.ncbi.nlm.nih.gov/24023383/
-- https://doi.org/10.1044/1092-4388(2013/12-0324)
-
-该研究为本项目的普通话声调掩蔽模块提供语言学依据。
+当前仓库已经保存相关源码和配置，但还需要使用本项目的普通话混合数据完成数据格式适配、说话人提取验证和分离质量评价。
 
 ## 评价指标
-
-后续实验计划同时使用客观指标和主观测试。
 
 ### 语音分离
 
@@ -244,29 +215,44 @@ Chen、Wong 和 Hu 研究了普通话词汇声调轮廓对句子可懂度的影�
 ### 语音掩蔽
 
 - STOI
-- ASR 词错误率
+- ESTOI
+- 中文字符错误率 CER
+- 声调识别率
 - 主观语音可懂度
 - 主观舒适度
 - 掩蔽声能量
 - 达到相同掩蔽效果所需的 SNR
 
-项目中需要区分两个目标：
+中文语音实验优先使用 CER：
 
-- 目标频道提取时，希望尽可能保留目标语音
-- 被遮蔽频道处理时，希望降低语言可懂度
+```text
+CER = (替换数 + 删除数 + 插入数) / 参考汉字总数
+```
 
 ## 后续开发路线
 
-### 阶段一：完成离线双人频道
+### 阶段一：普通话离线基线
 
 - [x] 建立 Python 音频处理环境
 - [x] 生成测试信号和声谱图
 - [x] 建立双人混合音频流程
 - [x] 建立频道增益控制流程
-- [ ] 加入真实普通话录音
-- [ ] 验证说话人嵌入区分能力
+- [x] 建立 AISHELL 子集下载和索引脚本
+- [x] 建立 MATLAB 普通话韵律掩蔽原型
+- [ ] 运行真实 AISHELL 音频并保存实验记录
+- [ ] 加入白噪声和普通语音型基线
+- [ ] 加入 STOI、CER 和声调识别评价
 
-### 阶段二：接入语音分离
+### 阶段二：普通话掩蔽神经网络
+
+- [ ] 搜索不同掩蔽参数组合
+- [ ] 选择最佳掩蔽参数作为训练标签
+- [ ] 提取 F0、能量、周期性和频谱特征
+- [ ] 训练参数预测网络
+- [ ] 比较固定参数和自适应参数
+- [ ] 分析掩蔽能量与可懂度之间的关系
+
+### 阶段三：目标说话人提取
 
 - [ ] 使用预训练语音分离模型
 - [ ] 输出 source_1 和 source_2
@@ -274,20 +260,17 @@ Chen、Wong 和 Hu 研究了普通话词汇声调轮廓对句子可懂度的影�
 - [ ] 生成 Channel A 和 Channel B
 - [ ] 计算分离质量和身份匹配准确率
 
-### 阶段三：加入普通话语音掩蔽
+### 阶段四：联合系统和实时原型
 
-- [ ] 生成白噪声基线
-- [ ] 生成语音型掩蔽
-- [ ] 提取 F0、能量包络和音节时间结构
-- [ ] 实现平调和随机声调掩蔽
-- [ ] 实现声调与韵律联合掩蔽
-- [ ] 比较不同掩蔽条件下的可懂度
-
-### 阶段四：实时系统
-
+- [ ] 将目标说话人提取结果接入掩蔽模块
 - [ ] 实时麦克风输入
 - [ ] 低延迟 STFT
-- [ ] 实时目标语音提取
 - [ ] 多频道交互控制
 - [ ] 耳机输出
 - [ ] 真实寝室声学环境测试
+
+## Git 进展记录
+
+每次提交的目的和项目状态见：
+
+[`docs/GIT_PROGRESS.md`](docs/GIT_PROGRESS.md)
