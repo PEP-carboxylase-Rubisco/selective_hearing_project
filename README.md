@@ -83,28 +83,6 @@ results/channels/channel_A_full_B_0.0.wav
 
 这些输出用于验证数据流和频道控制逻辑。真正的语音分离模型将在这个闭环稳定后接入。
 
-## 项目结构
-
-```text
-selective_hearing_project/
-├── data/
-│   ├── raw/
-│   │   ├── speaker_A/
-│   │   └── speaker_B/
-│   └── mixtures/
-├── results/
-│   └── channels/
-├── src/
-│   ├── 01_audio_basics.py
-│   ├── 02_analyze_speech.py
-│   ├── 03_speaker_embedding.py
-│   ├── 04_make_mixture.py
-│   └── 05_channel_mix.py
-├── external/
-│   └── LookOnceToHear/
-└── README.md
-```
-
 ## 主要脚本
 
 ### `01_audio_basics.py`
@@ -225,7 +203,7 @@ data/raw/
 
 说话人注册语音用于提取人物特征。多人混合语音用于测试语音分离和频道匹配。
 
-## 环境安装
+## Setup
 
 建议使用 Python 3.11 和独立 Conda 环境：
 
@@ -341,18 +319,3 @@ Chen、Wong 和 Hu 研究了普通话词汇声调轮廓对句子可懂度的影�
 - [ ] 多频道交互控制
 - [ ] 耳机输出
 - [ ] 真实寝室声学环境测试
-
-## 当前项目的研究定位
-
-本项目将目标说话人提取、人物频道控制和普通话语音可懂度掩蔽结合起来，研究用户是否能够对不同说话人建立独立的听觉控制关系。
-
-最终希望实现：
-
-```text
-听见谁
-降低谁
-遮蔽谁
-理解谁
-```
-
-这些控制可以通过软件完成，硬件部分保持在普通麦克风、电脑和耳机的范围内。
