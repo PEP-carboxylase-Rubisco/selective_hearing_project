@@ -175,34 +175,6 @@ python src/05_channel_mix.py
 - B 频道增益为 0.3
 - B 频道增益为 0.0
 
-## 数据格式
-
-第一阶段建议使用：
-
-- WAV
-- 单声道
-- 16 kHz
-- 16 bit
-- 每条 3 至 8 秒普通话语音
-
-建议的数据组织方式：
-
-```text
-data/raw/
-├── speaker_A/
-│   ├── 001.wav
-│   ├── 002.wav
-│   └── ...
-├── speaker_B/
-│   ├── 001.wav
-│   ├── 002.wav
-│   └── ...
-├── speaker_A_enroll.wav
-└── speaker_B_enroll.wav
-```
-
-说话人注册语音用于提取人物特征。多人混合语音用于测试语音分离和频道匹配。
-
 ## Setup
 
 建议使用 Python 3.11 和独立 Conda 环境：
