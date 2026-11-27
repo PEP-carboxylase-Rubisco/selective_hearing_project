@@ -44,6 +44,27 @@ def get_speaker(example: dict) -> str:
     return str(value)
 
 
+def decode_audio(audio: object) -> tuple[np.ndarray, int]:
+    """Support both older dict-style and newer AudioDecoder objects."""
+    if isinstance(audio, dict):
+        samples = audio.get("array")
+        sample_rate = audio.get("sampling_rate")
+        if samples is not None and sample_rate is not None:
+            return np.asarray(samples, dtype=np.float32), int(sample_rate)
+
+    if hasattr(audio, "get_all_samples"):
+        decoded = audio.get_all_samples()
+        samples = np.asarray(decoded.samples, dtype=np.float32)
+        return samples, int(decoded.sample_rate)
+
+    if hasattr(audio, "get_samples"):
+        decoded = audio.get_samples()
+        samples = np.asarray(decoded.samples, dtype=np.float32)
+        return samples, int(decoded.sample_rate)
+
+    raise TypeError("Unsupported audio representation returned by datasets.")
+
+
 def main() -> None:
     args = parse_args()
     if args.speakers < 1 or args.utterances < 1:
@@ -62,9 +83,7 @@ def main() -> None:
         if counts.get(speaker, 0) >= args.utterances:
             continue
 
-        audio = example["audio"]
-        samples = np.asarray(audio["array"], dtype=np.float32)
-        sample_rate = int(audio["sampling_rate"])
+        samples, sample_rate = decode_audio(example["audio"])
         if samples.ndim > 1:
             samples = samples.mean(axis=1)
 
