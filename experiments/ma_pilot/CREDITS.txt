@@ -1,0 +1,1 @@
+Recordings: Chen Wang, https://github.com/hugolpz/audio-cmn (CC BY-SA). Resampled and mixed with synthetic maskers. Audio derivatives distributed under the same CC BY-SA license. See data/tone_pilot/CREDITS.txt.
