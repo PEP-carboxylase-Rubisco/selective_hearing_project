@@ -1,0 +1,1 @@
+Speaker: Chen Wang. Unmodified recordings from https://github.com/hugolpz/audio-cmn/tree/master/64k/syllabs . License: CC BY-SA as identified by upstream. Project management: Hugo Lopez; technical support: Nicolas Vion.
