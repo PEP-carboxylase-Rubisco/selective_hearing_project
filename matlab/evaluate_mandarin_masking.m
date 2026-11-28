@@ -41,8 +41,8 @@ for index = 1:numel(maskerFiles)
     targetFeatures = estimate_mandarin_prosody(targetUsed, fs, 32, 10);
     maskerFeatures = estimate_mandarin_prosody(maskerUsed, fs, 32, 10);
     frameCount = min(numel(targetFeatures.f0), numel(maskerFeatures.f0));
-    f0Correlation = corr(targetFeatures.f0(1:frameCount), ...
-        maskerFeatures.f0(1:frameCount), 'Rows', 'complete');
+    f0Correlation = normalizedCorrelation(targetFeatures.f0(1:frameCount), ...
+        maskerFeatures.f0(1:frameCount));
 
     rows(index, :) = {maskerFiles(index).name, snrDb, overlap, ...
         f0Correlation, max(abs(maskerUsed)), ...
@@ -55,6 +55,14 @@ tableResult = cell2table(rows, 'VariableNames', ...
 writetable(tableResult, fullfile(resultDir, 'masking_evaluation.csv'));
 disp(tableResult);
 
+
+function score = normalizedCorrelation(first, second)
+first = first(:); second = second(:);
+valid = isfinite(first) & isfinite(second);
+first = first(valid); second = second(valid);
+first = first - mean(first); second = second - mean(second);
+score = sum(first .* second) / (sqrt(sum(first.^2) * sum(second.^2)) + eps);
+end
 
 function score = spectralOverlap(first, second)
 fftLength = 2 ^ nextpow2(min(numel(first), 65536));
