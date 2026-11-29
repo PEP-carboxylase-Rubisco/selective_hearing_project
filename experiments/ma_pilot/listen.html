@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>普通话四声听辨</title>
+<style>body{max-width:38rem;margin:10vh auto;padding:1rem;background:#faf9f4;color:#202c2b;font:18px/1.65 system-ui}button{padding:.7rem 1rem;margin:.25rem;border:1px solid #647773;border-radius:6px;background:white;font:inherit}button:focus-visible{outline:3px solid teal}#play{background:#154c46;color:white}pre{white-space:pre-wrap}</style>
+<h1>普通话四声听辨</h1><p id="guide">每题播放一次。听完后，选择你听到的声调。条件和答案会在全部完成后揭示。</p>
+<p id="status" aria-live="polite"></p><button id="play">播放本题</button><p id="choices"></p><pre id="report"></pre><a hidden id="download" download="tone_responses.csv">下载逐题记录 CSV</a>
+<script>
+const trials = [];
+for (const condition of ['clean','flat','inverse'])
+  for (let tone=1;tone<=4;tone++) trials.push({condition,tone});
+for(let i=trials.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [trials[i],trials[j]]=[trials[j],trials[i]];
+}
+const rows=[];
+const statusLine=document.querySelector('#status');
+const play=document.querySelector('#play');
+const buttons=['一声 mā','二声 má','三声 mǎ','四声 mà'].map((label,i)=>{
+  const b=document.createElement('button');
+  b.textContent=label;
+  b.onclick=()=>answer(i+1);
+  document.querySelector('#choices').append(b);
+  return b;
+});
+let ready=false;
+let player;
+function next(){
+  ready=false;
+  buttons.forEach(b=>b.disabled=true);
+  play.disabled=false;
+  statusLine.textContent='第 '+(rows.length+1)+' / 12 题';
+}
+play.onclick=async()=>{
+  play.disabled=true;
+  const trial=trials[rows.length];
+  player=new Audio('ma'+trial.tone+'_'+trial.condition+'.wav');
+  player.onended=()=>{ready=true;buttons.forEach(b=>b.disabled=false)};
+  try{await player.play()}catch{statusLine.textContent='播放失败，请确认文件已完整解压后重试';play.disabled=false}
+};
+function answer(response){
+  if(!ready)return;
+  ready=false;
+  rows.push({...trials[rows.length],response});
+  if(rows.length<12){next();return}
+  play.hidden=true;
+  document.querySelector('#choices').hidden=true;
+  document.querySelector('#guide').hidden=true;
+  statusLine.textContent='已完成 12 题';
+  const lines=['各条件答对数；矩阵行是真实声调，列是所选声调（1 至 4）。'];
+  for(const condition of ['clean','flat','inverse']){
+    const matrix=Array.from({length:4},()=>[0,0,0,0]);
+    for(const r of rows.filter(r=>r.condition===condition))matrix[r.tone-1][r.response-1]++;
+    const score=matrix.reduce((n,row,i)=>n+row[i],0);
+    lines.push(condition+'  '+score+'/4',...matrix.map(row=>row.join('   ')));
+  }
+  document.querySelector('#report').textContent=lines.join('\n');
+  const csv=['trial,condition,target,response',...rows.map((r,i)=>[i+1,r.condition,r.tone,r.response].join(','))];
+  const a=document.querySelector('#download');
+  a.href=URL.createObjectURL(new Blob([csv.join('\n')],{type:'text/csv'}));a.hidden=false;
+}
+next();
+</script></html>
