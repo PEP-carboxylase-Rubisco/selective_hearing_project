@@ -1,0 +1,23 @@
+Yue Tan: numbered b0-b4, respectively from https://github.com/hugolpz/audio-cmn under CC BY-SA. Chen Wang: cmn-ma1-4 from same project. Derived mixes and channels CC BY-SA. Source paths and Git blob hashes:
+[
+  {
+    "path": "64k/hsk/cmn-一_也_.mp3",
+    "sha": "014d398e3a9bf0f39058816f26b1bf5097a48e91"
+  },
+  {
+    "path": "64k/hsk/cmn-一_就_.mp3",
+    "sha": "3087c7377c3890a5f402cece64253ec3e7c174e3"
+  },
+  {
+    "path": "64k/hsk/cmn-一下儿.mp3",
+    "sha": "0e73a5d80c9929809573310dc7eb4fc21614f823"
+  },
+  {
+    "path": "64k/hsk/cmn-一下子.mp3",
+    "sha": "51d2f60585d412e5e3b8280a3592de36b898a271"
+  },
+  {
+    "path": "64k/hsk/cmn-一个劲儿.mp3",
+    "sha": "526d0c36047940201d06fe765734b51e1d39075d"
+  }
+]
