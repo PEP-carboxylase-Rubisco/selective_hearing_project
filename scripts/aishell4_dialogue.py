@@ -88,7 +88,36 @@ def run(session):
     kept = [tracks[p] for p in speakers if p!=selected]
     focused,_ = focus(kept,tracks[selected])
     baseline = sum(kept)+.25*tracks[selected]
-    outputs = {"original":original,"fixed_gain":baseline,"focus":focused}
+    # Learn target vs others using disjoint exclusive turns selected for enrollment.
+    from scipy.ndimage import gaussian_filter1d
+    from scipy.signal import stft
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.pipeline import make_pipeline
+
+    def features(stereo):
+        _, time, z = stft(stereo,fs=RATE,nperseg=512,noverlap=192)
+        bands = np.array_split(z[:,2:129],12,axis=1)
+        power = np.array([np.sum(abs(b)**2,axis=1) for b in bands])
+        cross = np.array([np.sum(b[0]*b[1].conj(),axis=0) for b in bands])
+        coherence = cross/np.sqrt(power[:,0]*power[:,1]+1e-15)
+        level = np.log(power.sum(axis=1)+1e-10)
+        level -= level.mean(axis=0)
+        ratio = np.log((power[:,0]+1e-10)/(power[:,1]+1e-10))
+        feats = np.vstack([level,ratio,coherence.real,coherence.imag]).T
+        return time, feats
+
+    examples = [features(regs[p])[1] for p in speakers]
+    y = np.repeat([p==selected for p in speakers],[len(x) for x in examples])
+    classifier = make_pipeline(StandardScaler(), LogisticRegression(class_weight="balanced"))
+    classifier.fit(np.concatenate(examples),y)
+    timestamps, data = features(mix)
+    probability = gaussian_filter1d(classifier.predict_proba(data)[:,1],5)
+    gate = np.clip((probability-.65)/.30,0,1)
+    # Attenuate the mixture during confident target turns; abstain otherwise.
+    envelope = np.interp(np.arange(len(original))/RATE,timestamps,gate)
+    gated = original*(1-.85*envelope)
+    outputs = {"original":original,"fixed_gain":baseline,"focus":focused,"turn_gate":gated}
     gain = .94/max(np.max(abs(x)) for x in outputs.values())
     for name,x in outputs.items():
         wavfile.write(ROOT/f"{session}_{name}.wav",RATE,np.rint(gain*x*32767).astype("<i2"))
