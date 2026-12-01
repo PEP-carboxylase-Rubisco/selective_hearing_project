@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/aishell4-dialogue.yml
       - scripts/aishell4_dialogue.py
+      - scripts/mandarin_single.py
       - hearing/**
 permissions:
   contents: read
@@ -19,6 +20,14 @@ jobs:
           python-version: '3.11'
       - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
       - run: python -m pip install numpy scipy scikit-learn
+      - run: python scripts/mandarin_single.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mandarin-single
+          path: |
+            results/mandarin_single/
+            data/mandarin_sentences/SOURCE.txt
+            data/mandarin_sentences/LICENSE
       - run: python scripts/aishell4_dialogue.py
       - uses: actions/upload-artifact@v4
         with:
@@ -26,4 +35,5 @@ jobs:
           path: |
             results/aishell4_dialogue/*.wav
             results/aishell4_dialogue/*.csv
+            results/aishell4_dialogue/*.json
             experiments/aishell4_dialogue/SOURCE.txt

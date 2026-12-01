@@ -12,6 +12,7 @@ from scipy.io import wavfile
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from hearing.spatial import split
 from hearing.focus import focus
+from hearing.low_noise import protected_masker
 
 RATE = 16000
 ROOT = Path("results/aishell4_dialogue")
@@ -118,6 +119,14 @@ def run(session):
     envelope = np.interp(np.arange(len(original))/RATE,timestamps,gate)
     gated = original*(1-.85*envelope)
     outputs = {"original":original,"fixed_gain":baseline,"focus":focused,"turn_gate":gated}
+    added = protected_masker(tracks[selected],kept)
+    foreground = max((p for p in speakers if p!=selected),
+                     key=lambda p: active[speakers.index(p),start:start+width].sum())
+    outputs["protected_mask"] = focused+added
+    outputs["directional_boost"] = focused+.50*tracks[foreground]
+    outputs["mask_and_boost"] = outputs["directional_boost"]+added
+    assert np.allclose(outputs["protected_mask"]-focused,added)
+    assert np.linalg.norm(added)<=.060001*np.linalg.norm(tracks[selected])
     gain = .94/max(np.max(abs(x)) for x in outputs.values())
     for name,x in outputs.items():
         wavfile.write(ROOT/f"{session}_{name}.wav",RATE,np.rint(gain*x*32767).astype("<i2"))
@@ -140,8 +149,14 @@ def run(session):
         writer = csv.writer(f)
         writer.writerow(["speaker","suppressed","condition","relative_level_db"])
         writer.writerows(rows)
-    print(json.dumps(dict(session=session,speakers=len(speakers),start_s=start*step,
-                          pause=pause,overlap=overlap,target=selected,solo_levels=rows)))
+    report = dict(session=session,speakers=len(speakers),start_s=start*step,
+                  pause=pause,overlap=overlap,target=selected,foreground=foreground,
+                  foreground_gain=1.5,mask_budget=.06,common_gain=gain,
+                  masker_rms_relative_to_estimated_target=float(
+                      np.linalg.norm(added)/max(np.linalg.norm(tracks[selected]),1e-12)),
+                  solo_levels=rows)
+    (ROOT/f"{session}_report.json").write_text(json.dumps(report,indent=2))
+    print(json.dumps(report))
 
 
 if __name__=="__main__":
