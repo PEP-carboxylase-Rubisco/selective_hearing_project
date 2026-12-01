@@ -1,0 +1,2 @@
+THCHS-30: A Free Chinese Speech Corpus (Dong Wang, Xuewei Zhang, Zhiyong Zhang, CSLT at Tsinghua University). Apache-2.0. https://www.openslr.org/18/
+22 kHz MP3 conversions and original .trn labels copied unchanged from https://github.com/langtern/THCHS-30/tree/main/data . A11, A12 and A13 are separate readers. Samples are independent readings mixed offline, not a recorded conversation.

@@ -1,65 +1,83 @@
-"""Three people, two microphones, enrollment and test items disjoint."""
+"""Offline three-reader Mandarin experiment. Run from repository root."""
 import csv
-import sys
 from pathlib import Path
-import numpy as np
-from scipy.io.wavfile import write
-from stereo_channel_pilot import FS, clip, sisdr
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from hearing.masking import selective_mix
-from hearing.spatial import split
+import sys
 
-OUT = Path("results/three_speakers")
+import numpy as np
+from scipy.io import wavfile
+from stereo_channel_pilot import clip, FS, sisdr
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from hearing.spatial import split
+from hearing.mandarin_phones import model
+
+DATA = Path("data/mandarin_sentences")
+OUT = Path("results/three_mandarin")
 
 
 def room(x, seat):
-    left_gain,right_gain,delay = [(1,.32,4),(.8,.8,0),(.32,1,-4)][seat]
+    left,right,delay = [(1,.32,4),(.8,.8,0),(.32,1,-4)][seat]
     def delayed(n):
         return np.pad(x,(n,0))[:len(x)]
-    return np.stack([left_gain*delayed(max(0,-delay)),right_gain*delayed(max(0,delay))])
+    return np.stack([left*delayed(max(0,-delay)),right*delayed(max(0,delay))])
 
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
-    banks = [sorted(Path(d).glob(pattern)) for d,pattern in [
-        ("data/tone_pilot","*.mp3"),("data/channel_pilot","*.mp3"),("data/third_voice","*.wav")]]
-    rows = []
+    banks = [sorted((DATA/s).glob("*.mp3")) for s in ("A11","A12","A13")]
+    if any(len(bank)!=3 for bank in banks):
+        raise ValueError("Expected three attributed THCHS-30 recordings per speaker")
+    scores = []
+    alignments = []
     for scene in range(6):
-        regs, refs, stereo = {}, {}, []
+        items = [bank[1+scene%2] for bank in banks]
+        labels = [p.with_suffix(".trn").read_text(encoding="utf-8").splitlines() for p in items]
+        refs,regs,images = {},{},[]
+        sources = [np.pad(clip(p),(i*240,0)) for i,p in enumerate(items)]
         for i,bank in enumerate(banks):
             key = "ABC"[i]
             seat = (scene+i)%3
             regs[key] = room(clip(bank[0]),seat)
-            speech = clip(bank[1+scene%(len(bank)-1)])
-            s = np.zeros(32000)
-            start = i*240
-            s[start:start+len(speech)] = speech
-            image = room(s,seat)
-            stereo.append(image)
+            src = sources[i]
+            image = room(np.pad(src,(0,max(map(len,sources))-len(src))),seat)
+            images.append(image)
             refs[key] = image.mean(axis=0)
-        mix = sum(stereo)
+        mix = sum(images)
         original = mix.mean(axis=0)
         channels = split(mix,regs)
-        attenuated,masked = selective_mix(channels,'B')
-        assert np.allclose(sum(channels.values()),original,atol=1e-8)
-        samples = {"original":original,"attenuated":attenuated,"masked":masked,**channels}
-        for k,ref in refs.items():
-            similarities = {j:sisdr(channels[k],r) for j,r in refs.items()}
-            rows.append([scene,k,max(similarities,key=similarities.get)==k,
-                         similarities[k]-sisdr(original,ref),sisdr(attenuated,ref)-sisdr(original,ref),
-                         sisdr(masked,ref)-sisdr(original,ref)])
+        if not np.allclose(sum(channels.values()),original,atol=1e-8):
+            raise RuntimeError("Channel reconstruction failed")
+        b = channels["B"]
+        atten = 1.25*(channels["A"]+channels["C"])+.25*b
+        outputs = {"original":original,"attenuation":atten}
+        configs = {"reversal_control":(0,0,0),"initial":(.18,0,0),
+                   "final":(0,.14,0),"joint":(.18,.14,0),"joint_tone":(.18,.14,.25)}
+        for key,(a,f,t) in configs.items():
+            masker,timing = model(b,labels[1][1].split(),a,f,t,
+                                  phone_tokens=labels[1][2].split())
+            ratio = 20*np.log10(np.linalg.norm(b)/np.linalg.norm(masker))
+            if not np.isfinite(ratio) or abs(ratio)>.01:
+                raise RuntimeError("Masker level check failed")
+            outputs[key] = atten+.25*masker
+            if key=="joint":
+                alignments.extend((scene,*row) for row in timing)
+        for key,ref in refs.items():
+            matches = {j:sisdr(channels[key],r) for j,r in refs.items()}
+            for name,y in outputs.items():
+                scores.append([scene,key,items["ABC".index(key)].stem,name,
+                               max(matches,key=matches.get)==key,
+                               sisdr(y,ref)-sisdr(original,ref)])
         if scene==0:
-            gain=.94/max(np.max(abs(y)) for y in samples.values())
-            for key,y in samples.items():
-                write(OUT/(key+'.wav'),FS,np.rint(gain*y*32767).astype('<i2'))
-    with (OUT/'scores.csv').open('w',newline='') as f:
-        w=csv.writer(f)
-        w.writerow(['scene','person','identity_match','channel_si_sdri_db','attenuated_final_si_sdri_db','masked_final_si_sdri_db'])
-        w.writerows(rows)
-    for key in 'ABC':
-        sub=[r for r in rows if r[1]==key]
-        print(key,sum(r[2] for r in sub),np.median([r[3:] for r in sub],axis=0))
+            gain=.94/max(np.max(abs(y)) for y in outputs.values())
+            for name,y in outputs.items():
+                wavfile.write(OUT/(name+".wav"),FS,np.rint(gain*y*32767).astype("<i2"))
+    for name,header,rows in [
+        ("scores",["scene","person","recording","condition","matched","final_si_sdri_db"],scores),
+        ("timing",["scene","index","pinyin","initial","final","tone","start","estimated_vowel","end"],alignments)]:
+        with (OUT/(name+".csv")).open("w",newline="") as handle:
+            writer = csv.writer(handle)
+            writer.writerow(header)
+            writer.writerows(rows)
 
 
-if __name__=='__main__':
+if __name__=="__main__":
     main()
