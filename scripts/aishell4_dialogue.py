@@ -43,21 +43,23 @@ def run(session):
     active = np.array([np.any([(time>=a)&(time<b) for a,b,p in turns if p==key],axis=0)
                        for key in speakers])
     count = active.sum(axis=0)
-    width = 3000
+    width = 6000
+    duration = width*step
     candidates = []
-    for start in range(width,len(time)-width,250):
+    for start in range(500,len(time)-width,100):
         w = slice(start,start+width)
-        prior = active[:,:start] & (count[:start]==1)
+        prior = active & (count==1)
+        prior[:,w] = False
         exclusive = active[:,w] & (count[w]==1)
-        if prior.sum(axis=1).min()<100 or exclusive.sum(axis=1).min()<50:
+        if prior.sum(axis=1).min()<50 or (exclusive.sum(axis=1)>=25).sum()<4:
             continue
         pause = float(np.mean(count[w]==0))
         overlap = float(np.mean(count[w]>1))
-        if pause>.01 and overlap<.45:
-            candidates.append((float(exclusive.sum(axis=1).min()),start,pause,overlap))
+        if pause>.001 and overlap<.55:
+            candidates.append((int((exclusive.sum(axis=1)>=25).sum()),float(np.percentile(exclusive.sum(axis=1),25)),start,pause,overlap))
     if not candidates:
         raise RuntimeError(f"No eligible continuous window: {session}")
-    _,start,pause,overlap = max(candidates)
+    _,_,start,pause,overlap = max(candidates)
     audio = download("wav",session+".flac")
 
     def read(seconds,length):
@@ -65,12 +67,13 @@ def run(session):
             "-t",str(length),"-af","pan=stereo|c0=c0|c1=c4","-ar",str(RATE),"-f","f32le","-"])
         return np.frombuffer(raw,"<f4").reshape(-1,2).T.astype(float)
 
-    mix = read(start*step,60)
-    assert mix.shape==(2,60*RATE)
-    # Use only cleanly labeled turns ending before the test window for registration.
+    mix = read(start*step,duration)
+    assert mix.shape==(2,round(duration*RATE))
+    # Use only exclusive labeled turns outside the test window for registration.
     regs = {}
     for i,p in enumerate(speakers):
-        eligible = active[i,:start] & (count[:start]==1)
+        eligible = active[i] & (count==1)
+        eligible[start:start+width] = False
         edges = np.flatnonzero(np.diff(np.r_[False,eligible,False]))
         spans = sorted(zip(edges[::2],edges[1::2]),key=lambda ab:ab[1]-ab[0],reverse=True)
         clips = [read((a+5)*step,min(3,(b-a-10)*step)) for a,b in spans[:4] if b-a>=30]
@@ -80,7 +83,8 @@ def run(session):
     tracks = split(mix,regs)
     original = mix.mean(axis=0)
     assert np.allclose(sum(tracks.values()),original,atol=1e-7)
-    selected = min(speakers,key=lambda p: np.sum(active[speakers.index(p),start:start+width]))
+    selected = min((p for i,p in enumerate(speakers) if np.sum(active[i,start:start+width] & (count[start:start+width]==1))>=25),
+                   key=lambda p: np.sum(active[speakers.index(p),start:start+width]))
     kept = [tracks[p] for p in speakers if p!=selected]
     focused,_ = focus(kept,tracks[selected])
     baseline = sum(kept)+.25*tracks[selected]
@@ -93,11 +97,13 @@ def run(session):
         writer.writerow(["start_in_clip_sec","end_in_clip_sec","speaker"])
         for a,b,p in turns:
             if b>start*step and a<(start+width)*step:
-                writer.writerow([round(max(0,a-start*step),3),round(min(60,b-start*step),3),p])
+                writer.writerow([round(max(0,a-start*step),3),round(min(duration,b-start*step),3),p])
     rows = []
     for p in speakers:
         solo = active[speakers.index(p),start:start+width] & (count[start:start+width]==1)
         mask = np.repeat(solo,320)
+        if not mask.any():
+            continue
         for name,x in outputs.items():
             db = 10*np.log10((np.sum(x[mask]**2)+1e-12)/(np.sum(original[mask]**2)+1e-12))
             rows.append((p,p==selected,name,round(float(db),3)))
