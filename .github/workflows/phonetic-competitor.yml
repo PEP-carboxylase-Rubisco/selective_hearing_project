@@ -4,6 +4,9 @@ on:
     paths:
       - .github/workflows/phonetic-competitor.yml
       - hearing/phonetic_competitor.py
+      - hearing/aligned_playback.py
+      - scripts/phonetic_latency_pilot.py
+      - scripts/score_phonetic_latency.py
       - scripts/phonetic_competitor_pilot.py
 permissions:
   contents: read
@@ -24,4 +27,13 @@ jobs:
           path: |
             results/phonetic_competitor/
             data/tone_pilot/CREDITS.txt
+          if-no-files-found: error
+      - run: python scripts/phonetic_latency_pilot.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phonetic-latency
+          path: |
+            results/phonetic_latency/
+            data/tone_pilot/CREDITS.txt
+            experiments/phonetic_competitor/LATENCY.md
           if-no-files-found: error
