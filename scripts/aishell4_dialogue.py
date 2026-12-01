@@ -1,0 +1,115 @@
+"""Evaluate focus on uninterrupted AISHELL-4 conversations with labeled enrollment."""
+import csv
+import json
+import subprocess
+import urllib.request
+from pathlib import Path
+import sys
+
+import numpy as np
+from scipy.io import wavfile
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from hearing.spatial import split
+from hearing.focus import focus
+
+RATE = 16000
+ROOT = Path("results/aishell4_dialogue")
+URL = "https://huggingface.co/datasets/AISHELL/AISHELL-4/resolve/c059452fb9fe77b947b69ff4058f19e7eb6bbb0c/test"
+SESSIONS = ("L_R004S01C01","L_R004S02C01")
+
+
+def download(folder, name):
+    path = ROOT/name
+    if not path.exists():
+        temp = path.with_suffix(".partial")
+        urllib.request.urlretrieve(f"{URL}/{folder}/{name}",temp)
+        temp.replace(path)
+    return path
+
+
+def run(session):
+    annotation = download("TextGrid",session+".rttm")
+    turns = []
+    for line in annotation.read_text().splitlines():
+        fields = line.split()
+        if fields and fields[0]=="SPEAKER":
+            start,duration = map(float,fields[3:5])
+            turns.append((start,start+duration,fields[7]))
+    speakers = sorted({p for _,_,p in turns})
+    assert len(speakers)>=3
+    step = .02
+    time = np.arange(0,max(b for _,b,_ in turns),step)
+    active = np.array([np.any([(time>=a)&(time<b) for a,b,p in turns if p==key],axis=0)
+                       for key in speakers])
+    count = active.sum(axis=0)
+    width = 3000
+    candidates = []
+    for start in range(width,len(time)-width,250):
+        w = slice(start,start+width)
+        prior = active[:,:start] & (count[:start]==1)
+        exclusive = active[:,w] & (count[w]==1)
+        if prior.sum(axis=1).min()<100 or exclusive.sum(axis=1).min()<50:
+            continue
+        pause = float(np.mean(count[w]==0))
+        overlap = float(np.mean(count[w]>1))
+        if pause>.01 and overlap<.45:
+            candidates.append((float(exclusive.sum(axis=1).min()),start,pause,overlap))
+    if not candidates:
+        raise RuntimeError(f"No eligible continuous window: {session}")
+    _,start,pause,overlap = max(candidates)
+    audio = download("wav",session+".flac")
+
+    def read(seconds,length):
+        raw = subprocess.check_output(["ffmpeg","-v","error","-ss",str(seconds),"-i",str(audio),
+            "-t",str(length),"-af","pan=stereo|c0=c0|c1=c4","-ar",str(RATE),"-f","f32le","-"])
+        return np.frombuffer(raw,"<f4").reshape(-1,2).T.astype(float)
+
+    mix = read(start*step,60)
+    assert mix.shape==(2,60*RATE)
+    # Use only cleanly labeled turns ending before the test window for registration.
+    regs = {}
+    for i,p in enumerate(speakers):
+        eligible = active[i,:start] & (count[:start]==1)
+        edges = np.flatnonzero(np.diff(np.r_[False,eligible,False]))
+        spans = sorted(zip(edges[::2],edges[1::2]),key=lambda ab:ab[1]-ab[0],reverse=True)
+        clips = [read((a+5)*step,min(3,(b-a-10)*step)) for a,b in spans[:4] if b-a>=30]
+        if not clips:
+            raise RuntimeError(f"No contiguous registration for {p}")
+        regs[p] = np.concatenate(clips,axis=1)
+    tracks = split(mix,regs)
+    original = mix.mean(axis=0)
+    assert np.allclose(sum(tracks.values()),original,atol=1e-7)
+    selected = min(speakers,key=lambda p: np.sum(active[speakers.index(p),start:start+width]))
+    kept = [tracks[p] for p in speakers if p!=selected]
+    focused,_ = focus(kept,tracks[selected])
+    baseline = sum(kept)+.25*tracks[selected]
+    outputs = {"original":original,"fixed_gain":baseline,"focus":focused}
+    gain = .94/max(np.max(abs(x)) for x in outputs.values())
+    for name,x in outputs.items():
+        wavfile.write(ROOT/f"{session}_{name}.wav",RATE,np.rint(gain*x*32767).astype("<i2"))
+    with (ROOT/f"{session}_turns.csv").open("w",newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["start_in_clip_sec","end_in_clip_sec","speaker"])
+        for a,b,p in turns:
+            if b>start*step and a<(start+width)*step:
+                writer.writerow([round(max(0,a-start*step),3),round(min(60,b-start*step),3),p])
+    rows = []
+    for p in speakers:
+        solo = active[speakers.index(p),start:start+width] & (count[start:start+width]==1)
+        mask = np.repeat(solo,320)
+        for name,x in outputs.items():
+            db = 10*np.log10((np.sum(x[mask]**2)+1e-12)/(np.sum(original[mask]**2)+1e-12))
+            rows.append((p,p==selected,name,round(float(db),3)))
+    with (ROOT/f"{session}_solo_levels.csv").open("w",newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["speaker","suppressed","condition","relative_level_db"])
+        writer.writerows(rows)
+    print(json.dumps(dict(session=session,speakers=len(speakers),start_s=start*step,
+                          pause=pause,overlap=overlap,target=selected,solo_levels=rows)))
+
+
+if __name__=="__main__":
+    ROOT.mkdir(parents=True,exist_ok=True)
+    for session in SESSIONS:
+        run(session)

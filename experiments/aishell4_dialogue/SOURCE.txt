@@ -1,0 +1,6 @@
+AISHELL-4, Fu et al., Interspeech 2021.
+https://openslr.org/111/ (CC BY-SA 4.0; outputs distributed under the same terms)
+Source files: https://huggingface.co/datasets/AISHELL/AISHELL-4
+Continuous two-channel excerpts retain the original pauses and overlap.
+The reference RTTM is used to select windows and perform supervised enrollment before the test excerpt.
+The comparison uses solo-turn energy, which includes background and reverberation. It does not measure understanding or isolation during overlap.
