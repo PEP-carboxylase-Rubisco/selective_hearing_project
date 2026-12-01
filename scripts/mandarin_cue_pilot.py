@@ -92,10 +92,10 @@ def main():
         for name,y in outputs.items():
             for k,r in refs.items():
                 rows.append([scene,name,k,sisdr(y,r)-sisdr(original,r)])
-        if scene==0:
+        if scene in (0,1):
             gain = .94/max(abs(y).max() for y in outputs.values())
             for name,y in outputs.items():
-                wavfile.write(OUT/(name+".wav"),FS,np.rint(y*gain*32767).astype("<i2"))
+                wavfile.write(OUT/(name+".wav" if scene==0 else f"{name}_scene{scene}.wav"),FS,np.rint(y*gain*32767).astype("<i2"))
     for name,header,data in [
         ("scores","scene condition person si_sdri_db",rows),
         ("events","scene source cue local index character pinyin start_s end_s anchor_ms edited_anchor_ms lpc_f1_candidate lpc_f2_candidate",events)]:
