@@ -103,6 +103,14 @@ def main():
             w=csv.writer(f)
             w.writerow(header.split())
             w.writerows(data)
+    by_scene = {(scene,condition,person):score for scene,condition,person,score in rows}
+    with (OUT/"paired_deltas.csv").open("w",newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["scene","condition","person","delta_vs_delay_db"])
+        for scene,condition,person,score in rows:
+            if condition.startswith(("stop_","nasal_")):
+                writer.writerow([scene,condition,person,
+                                 score-by_scene[scene,"delay_control",person]])
     assert len(rows)==126
     print(f"{len(rows)} scores, {len(events)} edit events")
 
