@@ -26,7 +26,7 @@ def write(path, header, rows):
 def build():
     from three_speaker_pilot import DATA
     speakers = ("A11", "A12", "A13")
-    labels = [sorted((DATA/s).glob("*.trn"))[1:] for s in speakers]
+    labels = [sorted((DATA/s).glob("*.trn")) for s in speakers]
     targets = {int(row["scene"]): row["character"] for row in read(OUT/"events.csv")
                if row["cue"]=="stop" and row["local"]=="True"}
     ROOT.mkdir(parents=True,exist_ok=True)
@@ -42,7 +42,7 @@ def build():
             # Use three explicit speaker tags tied to the assigned listening voice.
             keywords = []
             for i,bank in enumerate(labels):
-                words = bank[scene].read_text(encoding="utf-8").splitlines()[0].split()
+                words = bank[scene+1].read_text(encoding="utf-8").splitlines()[0].split()
                 keywords.append(targets[scene] if i==1 else next(w for w in words if len(w)>=2))
                 reference = bank[0].with_suffix(".mp3")
                 shutil.copyfile(reference,packet/f"voice_{'ABC'[i]}.mp3")
