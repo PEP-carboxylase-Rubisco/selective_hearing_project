@@ -1,0 +1,25 @@
+From the VS Code repository root, run: python scripts/three_speaker_pilot.py
+Dependencies: numpy, scipy, ffmpeg. Outputs: results/three_speakers.
+A: Chen Wang, Mandarin isolated tones. B: Yue Tan, Mandarin words. C: FSDD jackson,
+English digits. Attribution in data/tone_pilot, data/channel_pilot and data/third_voice.
+Rendered audio derivatives distributed under CC BY-SA (FSDD: version 4.0).
+Each spatial enrollment uses the first item for that person; other items form the
+mixture. Six fixed-position simulations rotate three people between three seats.
+Two synthetic microphones, deterministic gain and delay, no room reverb.
+Spatial inference gets stereo mixture and separate enrollment clips only.
+Reference channels are used only for scene construction and scoring.
+Attenuation: B x0.25; keep: A,C x1.25. Masker is generated only from estimated B
+and has equal RMS to attenuated B. Outputs compared at common peak headroom.
+Scores: SI-SDR improvements relative to the original mono downmix.
+Identity checks compare each recovered channel with all three references.
+These waveform scores do not measure comprehension.
+
+Alternative neural backend (separate environment with upstream requirements):
+Place compatible trained checkpoints at external/LookOnceToHear/runs/{embed,tsh}/best.ckpt
+or pass --runs DIRECTORY before the subcommand. Use separately recorded 16 kHz
+stereo enrollment facing each person, one stable ID per person. IDs persist as
+256-dimensional .npy vectors. Example (repeat enrollment for Bob and Carol):
+python -m hearing.lo2h enroll Alice alice_enroll.wav registry/
+python -m hearing.lo2h split three_people.wav registry/ results/neural --target Bob
+Each channel is the left-ear estimate for that ID. Missing checkpoints stop processing.
+Upstream weight availability: https://github.com/vb000/LookOnceToHear/issues/11

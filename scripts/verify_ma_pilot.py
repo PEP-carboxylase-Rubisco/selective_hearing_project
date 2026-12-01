@@ -8,33 +8,12 @@ from pathlib import Path
 
 import numpy as np
 from scipy.io import wavfile
-from scipy.signal import find_peaks
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from hearing.masking import harmonic_masker
 
 RATE = 16000
 OUT = Path("results/ma_verified")
-
-
-def contours(x):
-    centers, pitches, levels = [], [], []
-    for start in range(0, len(x) - 640 + 1, 160):
-        frame = x[start:start+640]
-        frame = frame - frame.mean()
-        levels.append(np.sqrt(np.mean(frame**2)))
-        centers.append(start + 320)
-        scores = [np.dot(frame[:-k], frame[k:]) /
-                  (np.linalg.norm(frame[:-k])*np.linalg.norm(frame[k:]) + 1e-12)
-                  for k in range(32, 201)]
-        peaks = find_peaks(scores)[0]
-        candidates = [k for k in peaks if scores[k] > max(.65, .92*max(scores))]
-        pitches.append(RATE/(32+candidates[0]) if candidates else np.nan)
-    f = np.array(pitches)
-    voiced = np.isfinite(f) & (np.array(levels) > max(levels)*.08)
-    if voiced.sum() < 5:
-        raise ValueError("Insufficient voiced frames")
-    t = np.arange(len(x))
-    pitch = np.interp(t, np.array(centers)[voiced], f[voiced])
-    env = np.interp(t, centers, np.array(levels)*voiced, left=0, right=0)
-    return pitch, env, np.median(f[voiced])
 
 
 def render(tone):
@@ -42,13 +21,9 @@ def render(tone):
     raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(source),
                                    "-ac", "1", "-ar", str(RATE), "-f", "f32le", "-"])
     x = np.frombuffer(raw, dtype="<f4").astype(float)
-    pitch, env, median = contours(x)
     signals = {"clean": x}
     for name, exponent in [("flat", 0), ("inverse", -1.25)]:
-        hz = np.clip(median*(pitch/median)**exponent, 80, 500)
-        phase = np.cumsum(hz)*2*np.pi/RATE
-        masker = env * sum(np.sin(h*phase)/h for h in range(1, 7))
-        signals[name] = x + masker*np.linalg.norm(x)/np.linalg.norm(masker)
+        signals[name] = x + harmonic_masker(x, exponent)
     gain = .95 / max(np.max(np.abs(y)) for y in signals.values())
     decoded = {}
     for name, y in signals.items():

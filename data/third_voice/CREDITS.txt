@@ -1,0 +1,4 @@
+Speaker jackson, Free Spoken Digit Dataset (FSDD), Jakobovski and contributors.
+https://github.com/Jakobovski/free-spoken-digit-dataset/tree/master/recordings
+Original WAVs: 0_jackson_0.wav, 1_jackson_0.wav, 2_jackson_0.wav.
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
