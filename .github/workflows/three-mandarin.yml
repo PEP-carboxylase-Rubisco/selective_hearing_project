@@ -4,7 +4,8 @@ on:
   push:
     paths:
       - .github/workflows/three-mandarin.yml
-      - hearing/mandarin_phones.py
+      - hearing/**
+      - scripts/mandarin_focus_pilot.py
       - scripts/mandarin_cue_pilot.py
       - scripts/mandarin_listening.py
       - scripts/three_speaker_pilot.py
@@ -41,4 +42,10 @@ jobs:
         with:
           name: mandarin-listening
           path: results/mandarin_listening/
+          if-no-files-found: error
+      - run: python scripts/mandarin_focus_pilot.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mandarin-focus
+          path: results/mandarin_focus/
           if-no-files-found: error
