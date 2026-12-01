@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/three-mandarin.yml
       - hearing/mandarin_phones.py
+      - scripts/mandarin_cue_pilot.py
       - scripts/three_speaker_pilot.py
       - data/mandarin_sentences/**
 permissions:
@@ -27,4 +28,10 @@ jobs:
         with:
           name: three-mandarin
           path: results/three_mandarin/
+          if-no-files-found: error
+      - run: python scripts/mandarin_cue_pilot.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mandarin-cue-pilot
+          path: results/mandarin_cues/
           if-no-files-found: error

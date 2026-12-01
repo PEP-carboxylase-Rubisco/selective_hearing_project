@@ -21,6 +21,23 @@ def room(x, seat):
     return np.stack([left*delayed(max(0,-delay)),right*delayed(max(0,delay))])
 
 
+def make_scene(banks,scene):
+    items = [bank[1+scene%2] for bank in banks]
+    labels = [p.with_suffix(".trn").read_text(encoding="utf-8").splitlines() for p in items]
+    refs,regs,images = {},{},[]
+    sources = [np.pad(clip(p),(i*240,0)) for i,p in enumerate(items)]
+    for i,bank in enumerate(banks):
+        key = "ABC"[i]
+        seat = (scene+i)%3
+        regs[key] = room(clip(bank[0]),seat)
+        src = sources[i]
+        image = room(np.pad(src,(0,max(map(len,sources))-len(src))),seat)
+        images.append(image)
+        refs[key] = image.mean(axis=0)
+    mix = sum(images)
+    return items,labels,refs,regs,mix
+
+
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
     banks = [sorted((DATA/s).glob("*.mp3")) for s in ("A11","A12","A13")]
@@ -29,19 +46,7 @@ def main():
     scores = []
     alignments = []
     for scene in range(6):
-        items = [bank[1+scene%2] for bank in banks]
-        labels = [p.with_suffix(".trn").read_text(encoding="utf-8").splitlines() for p in items]
-        refs,regs,images = {},{},[]
-        sources = [np.pad(clip(p),(i*240,0)) for i,p in enumerate(items)]
-        for i,bank in enumerate(banks):
-            key = "ABC"[i]
-            seat = (scene+i)%3
-            regs[key] = room(clip(bank[0]),seat)
-            src = sources[i]
-            image = room(np.pad(src,(0,max(map(len,sources))-len(src))),seat)
-            images.append(image)
-            refs[key] = image.mean(axis=0)
-        mix = sum(images)
+        items, labels, refs, regs, mix = make_scene(banks,scene)
         original = mix.mean(axis=0)
         channels = split(mix,regs)
         if not np.allclose(sum(channels.values()),original,atol=1e-8):
