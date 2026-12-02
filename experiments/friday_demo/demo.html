@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>普通话整句掩蔽 · 现场试听</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f4f1e9;color:#192927;font:18px/1.55 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:clamp(24px,6vw,75px)} h1{font-size:clamp(36px,6vw,72px);line-height:1.12;margin:0 0 16px;letter-spacing:-.04em}
+p{margin:0 0 22px} label,button{font:inherit} select{font:inherit;background:white;color:inherit;border:1px solid #7e8d86;padding:8px;margin-left:10px}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0 18px}
+button{cursor:pointer;border:1px solid #87968f;border-radius:10px;padding:18px;background:#fff;color:#192927;text-align:left}
+button strong{display:block;font-size:23px} button span{color:#465c55} button[aria-pressed=true]{background:#204338;color:white;border-color:#204338} button[aria-pressed=true] span{color:#def4e6}
+audio{width:100%;margin:10px 0} details{margin-top:18px;border-top:1px solid #b1bbb1;padding:14px 0} summary{cursor:pointer}.extras{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+small{color:#465c55} @media(max-width:620px){.controls{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<h1>普通话整句掩蔽</h1>
+<p>保持电脑音量一致。选择不同版本，每次从句首播放。</p>
+<label for="sample">实验语句<select id="sample"><option value="A12_4">长句 A</option><option value="A13_8">长句 B</option></select></label>
+<div class="controls">
+<button type="button" data-mode="original"><strong>原句</strong><span>真人普通话录音</span></button>
+<button type="button" data-mode="quiet"><strong>只降音量</strong><span>整体 RMS −10 dB</span></button>
+<button type="button" data-mode="masked"><strong>加入混淆声</strong><span>整体 RMS −10 dB</span></button>
+</div>
+<audio id="player" controls preload="none"></audio>
+<p id="status" aria-live="polite"></p>
+<details><summary>附加对照与参数</summary>
+<div class="extras"><button type="button" data-mode="noise">语音频谱噪声对照</button><button type="button" data-mode="dry">单听混合内保留的原声</button></div>
+<p>混合版中原句话音与混淆声的 RMS 比为 −12 dB。主对照的两个处理版本整体 RMS 相同。混淆声由声母、韵母和声调模板合成，再作平滑与频谱调整。</p>
+</details>
+<small>原声语料为清华大学 THCHS-30（Apache 2.0）。音频已内嵌，可离线播放。</small>
+</main>
+<script>
+const clips = __AUDIO_PAYLOAD__;
+const player = document.querySelector('#player');
+const sample = document.querySelector('#sample');
+const buttons = [...document.querySelectorAll('[data-mode]')];
+const status = document.querySelector('#status');
+const descriptions = {
+ original:'原句',quiet:'只降音量',masked:'原句与混淆声的混合',
+ noise:'语音频谱噪声对照',dry:'混合版中的原声分量'
+};
+let mode = 'original';
+function choose(next, autoplay) {
+ mode = next;
+ player.pause();
+ player.src = 'data:audio/wav;base64,' + clips[sample.value][mode];
+ buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+ status.textContent = '当前版本：' + descriptions[mode];
+ if (autoplay) player.play().catch(() => {
+  if (mode === next) status.textContent = '当前版本：' + descriptions[mode] + '。请按播放器的播放按钮。';
+ });
+}
+buttons.forEach(b => b.addEventListener('click', () => choose(b.dataset.mode, true)));
+sample.addEventListener('change', () => choose(mode, false));
+choose(mode, false);
+</script>
+</body></html>

@@ -1,0 +1,16 @@
+[
+  {
+    "source": "A12_4",
+    "seconds": 7.487625,
+    "mixed_rms_db_relative_to_original": -10,
+    "speech_to_masker_db": -12,
+    "original_component_db_relative_to_original": -22.266248707376786
+  },
+  {
+    "source": "A13_8",
+    "seconds": 9.0020625,
+    "mixed_rms_db_relative_to_original": -10,
+    "speech_to_masker_db": -12,
+    "original_component_db_relative_to_original": -22.280395809909113
+  }
+]
