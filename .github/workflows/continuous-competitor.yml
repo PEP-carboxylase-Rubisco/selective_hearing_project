@@ -1,0 +1,42 @@
+name: Mandarin continuous competitor
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/continuous-competitor.yml
+      - scripts/continuous_competitor.py
+      - scripts/aishell4_dialogue.py
+      - hearing/syllable_mask.py
+      - hearing/phonetic_competitor.py
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - run: python -m pip install numpy scipy pypinyin
+      - run: python scripts/continuous_competitor.py single
+      - uses: actions/upload-artifact@v4
+        with:
+          name: long-sentences
+          path: |
+            results/continuous_competitor/single/
+            data/mandarin_sentences/SOURCE.txt
+            data/mandarin_sentences/LICENSE
+          if-no-files-found: error
+      - run: python scripts/continuous_competitor.py dialogue
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mandarin-dialogue
+          path: |
+            results/continuous_competitor/dialogue/
+            experiments/aishell4_dialogue/SOURCE.txt
+          if-no-files-found: error

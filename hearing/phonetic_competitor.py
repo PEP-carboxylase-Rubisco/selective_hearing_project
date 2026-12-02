@@ -33,15 +33,16 @@ def synthesize(initial, final, tone, pitch=165., duration=.30):
     """Source/filter synthesis with idealized pitch, onset and rime parameters."""
     if initial not in ONSETS or final not in FORMANTS or tone not in TONES:
         raise ValueError("Unsupported onset, rime or tone")
-    if not 90<=pitch<=260 or not .18<=duration<=.42:
+    if not 90<=pitch<=260 or not .10<=duration<=.42:
         raise ValueError("Pitch or duration outside prototype range")
     n = round(duration*RATE)
     u = np.linspace(0,1,n)
     f0 = pitch*2**(np.interp(u,[0,.5,1],TONES[tone])/12)
     phase = np.cumsum(2*np.pi*f0/RATE)
-    pulse = sum(np.sin(h*phase)/h for h in range(1,19))
-    onset = round(ONSETS[initial]*RATE)
-    tail = round(.055*RATE) if final.endswith("n") or final.endswith("ng") else 0
+    harmonics = min(18, int((RATE/2-100)/max(f0)))
+    pulse = sum(np.sin(h*phase)/h for h in range(1,harmonics+1))
+    onset = round(min(ONSETS[initial],.4*duration)*RATE)
+    tail = round(min(.055,.24*duration)*RATE) if final.endswith(("n","ng")) else 0
     vowel = pulse.copy()
     for center,bandwidth in zip(FORMANTS[final],(115,140,200)):
         radius = np.exp(-np.pi*bandwidth/RATE)

@@ -29,7 +29,7 @@ def download(folder, name):
     return path
 
 
-def run(session):
+def run(session, render=None):
     annotation = download("TextGrid",session+".rttm")
     turns = []
     for line in annotation.read_text().splitlines():
@@ -81,6 +81,8 @@ def run(session):
         if not clips:
             raise RuntimeError(f"No contiguous registration for {p}")
         regs[p] = np.concatenate(clips,axis=1)
+    if render is not None:
+        return render(session,mix,regs,turns,active[:,start:start+width],speakers,start*step,step)
     tracks = split(mix,regs)
     original = mix.mean(axis=0)
     assert np.allclose(sum(tracks.values()),original,atol=1e-7)
