@@ -3,6 +3,7 @@ Requires numpy, scipy and ffmpeg. Run from the project root.
 Recordings: Chen Wang, audio-cmn (CC BY-SA); renders share that license.
 """
 import csv
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -51,3 +52,5 @@ if __name__ == "__main__":
         writer = csv.writer(stream)
         writer.writerow(["tone","condition","measured_snr_db","peak_full_scale"])
         writer.writerows(rows)
+    for filename in ("listen.html", "CREDITS.txt"):
+        shutil.copyfile(Path("experiments/ma_pilot")/filename, OUT/filename)

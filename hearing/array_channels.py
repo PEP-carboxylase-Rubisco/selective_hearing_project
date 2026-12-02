@@ -4,7 +4,8 @@ from scipy.ndimage import gaussian_filter
 from scipy.signal import stft, istft
 
 
-def separate(mixture, registrations, *, frame_prior=False):
+def separate(mixture, registrations, *, frame_prior=False, prior_weight=1.5,
+             spatial_demix=False):
     """Return soft-partitioned mic-0 tracks, using all available microphones."""
     if mixture.ndim != 2 or mixture.shape[0]<2 or not registrations:
         raise ValueError("Expected a multichannel recording and enrollment recordings")
@@ -15,6 +16,7 @@ def separate(mixture, registrations, *, frame_prior=False):
     power = np.sum(abs(z)**2,axis=0)
     scores = []
     examples = []
+    steering_vectors = []
     for recording in registrations.values():
         if recording.shape[0] != mixture.shape[0]:
             raise ValueError("Mix and enrollment channels must match")
@@ -26,6 +28,7 @@ def separate(mixture, registrations, *, frame_prior=False):
         covariance = spec @ spec.conj().transpose(0,2,1)
         _, vectors = np.linalg.eigh(covariance)
         steering = vectors[:,:,-1]
+        steering_vectors.append(steering)
         coherence = abs(np.einsum("fm,mft->ft",steering.conj(),z))**2
         scores.append(gaussian_filter(coherence/(power+1e-12),(1,1.5)))
     score = np.asarray(scores)
@@ -42,11 +45,23 @@ def separate(mixture, registrations, *, frame_prior=False):
         features, _ = spatial_features(z)
         posterior = classifier.predict_proba(features).T
         # A probability floor keeps alternatives available in overlapping speech.
-        logits += 1.5*np.log(.08 + posterior[:,None,:])
+        logits += prior_weight*np.log(.08 + posterior[:,None,:])
     weights = np.exp(logits-np.max(logits,axis=0))
     weights /= weights.sum(axis=0)
-    return {person:istft(mask*z[0],nperseg=512,noverlap=384)[1][:mixture.shape[-1]]
-            for person,mask in zip(registrations,weights)}
+    if spatial_demix:
+        # Regularized inversion limits noise amplification when directions coincide.
+        steering = np.stack(steering_vectors, axis=-1)
+        adjoint = steering.conj().swapaxes(1, 2)
+        gram = adjoint @ steering
+        inverse = np.linalg.solve(gram + .08*np.eye(len(registrations)), adjoint)
+        components = (inverse @ z.transpose(1, 0, 2))*steering[:, 0, :, None]
+        components = components.transpose(1, 0, 2)
+        residual = z[0]-components.sum(axis=0)
+        spectra = components + weights*residual
+    else:
+        spectra = weights*z[0]
+    return {person:istft(spec,nperseg=512,noverlap=384)[1][:mixture.shape[-1]]
+            for person,spec in zip(registrations,spectra)}
 
 def spatial_features(spectrum):
     """Band-wise channel ratios and cross-channel phase over short frames."""

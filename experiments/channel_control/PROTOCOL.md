@@ -2,6 +2,8 @@
 
 [真实会话运行验收](https://github.com/PEP-carboxylase-Rubisco/selective_hearing_project/actions/runs/46838794084) · [下载离线 Demo](https://github.com/PEP-carboxylase-Rubisco/selective_hearing_project/actions/runs/46838794084/artifacts/15583536269)
 
+第 2 轮加入[三人重叠基准和语音识别对照](ROUND_02.md)。重新生成 Demo 后可以在固定人物选择下切换仅增益和混淆音。
+
 下载解压后，用电脑浏览器打开 mandarin_channels.html。两段各 32 秒，保留真实交谈与停顿。每段提供三位人物供选择。先听原混合，再使用单听选中声道确认是谁，随后分别选择一位混淆和另一位加强。页面用同一时钟混合内嵌 PCM 声道。附有两段原混合及固定选择的处理 WAV。
 
 ## 模型和评价

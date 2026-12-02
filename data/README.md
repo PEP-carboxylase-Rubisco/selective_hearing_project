@@ -16,3 +16,5 @@ python archive/examples/08_make_mandarin_mixture.py
 ```
 
 AISHELL-1 音频与数据集清单写入 `data/mandarin/`，双人混音写入 `data/mixtures/`。完整 THCHS-30 下载脚本见[归档](../archive/aishell/download_thchs30.py)。
+
+声调统计脚本独立下载并校验 AISHELL-1 词典，缓存到 `data/mandarin/lexicon.txt`。

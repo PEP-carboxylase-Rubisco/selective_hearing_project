@@ -3,7 +3,7 @@
 | 实验 | 成果 |
 |---|---|
 | 音频基础 | [生成脚本](../archive/examples/01_audio_basics.py)、[历史测试音与声谱图](https://github.com/PEP-carboxylase-Rubisco/selective_hearing_project/tree/8446585e118069a02dbe94f0f500f58ef5ac9141/experiments/audio_basics) |
-| 真人普通话四声 | [12 个刺激、信掩比验收与听辨页](ma_pilot/) |
+| 真人普通话四声 | [信掩比验收](ma_pilot/checks.csv)；运行 `python scripts/verify_ma_pilot.py` 生成 12 个刺激和听辨页，打开 `results/ma_verified/listen.html` |
 | 双人双麦克风 | [24 个声道评分](stereo_channel_pilot/scores.csv) |
 | 早期混语种三人验证 | [评分与协议](legacy_mixed_language/) |
 | 全普通话三人 | [协议](three_mandarin/protocol.txt)、[运行结果](https://github.com/PEP-carboxylase-Rubisco/selective_hearing_project/actions/runs/46588902407) |
@@ -15,6 +15,6 @@
 | 单人低电平混合掩蔽 | [试听协议](quiet_sentence_mask/PROTOCOL.md)、[逐句电平](quiet_sentence_mask/report.json) |
 | 单人平滑掩蔽与白噪声对照 | [试听协议](soft_sentence_mask/PROTOCOL.md)、[逐句电平和起伏](soft_sentence_mask/report.json) |
 | 电脑现场 Demo | [整句加性混合对照](friday_demo/PROTOCOL.md)、[电平验收](friday_demo/report.json) |
-| 多人物声道控制 | [离线 Demo、评估与目录检查](channel_control/PROTOCOL.md)、[逐人物结果](channel_control/results.json) |
+| 多人物声道控制 | [离线 Demo 与第 1 轮评估](channel_control/PROTOCOL.md)、[第 2 轮重叠与中文 CER](channel_control/ROUND_02.md) |
 
 新的运行产物先写入 results/。正式验收的说明和统计归档在这里，完整 WAV 与逐条表由对应 Actions 运行提供。Actions 下载链接有保留期限，可按对应提交重跑。

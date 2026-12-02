@@ -3,6 +3,7 @@ import csv
 import json
 import subprocess
 import urllib.request
+from functools import partial
 from pathlib import Path
 import sys
 
@@ -27,6 +28,13 @@ def download(folder, name):
         urllib.request.urlretrieve(f"{URL}/{folder}/{name}",temp)
         temp.replace(path)
     return path
+
+
+def read_audio(audio, seconds, length, *, all_microphones):
+    routing = [] if all_microphones else ["-af","pan=stereo|c0=c0|c1=c4"]
+    raw = subprocess.check_output(["ffmpeg","-v","error","-ss",str(seconds),"-i",str(audio),
+        "-t",str(length),*routing,"-ar",str(RATE),"-f","f32le","-"])
+    return np.frombuffer(raw,"<f4").reshape(-1,8 if all_microphones else 2).T.astype(float)
 
 
 def run(session, render=None, *, all_microphones=False):
@@ -63,11 +71,7 @@ def run(session, render=None, *, all_microphones=False):
     _,_,start,pause,overlap = max(candidates)
     audio = download("wav",session+".flac")
 
-    def read(seconds,length):
-        routing = [] if all_microphones else ["-af","pan=stereo|c0=c0|c1=c4"]
-        raw = subprocess.check_output(["ffmpeg","-v","error","-ss",str(seconds),"-i",str(audio),
-            "-t",str(length),*routing,"-ar",str(RATE),"-f","f32le","-"])
-        return np.frombuffer(raw,"<f4").reshape(-1,8 if all_microphones else 2).T.astype(float)
+    read = partial(read_audio, audio, all_microphones=all_microphones)
 
     mix = read(start*step,duration)
     assert mix.shape==(8 if all_microphones else 2,round(duration*RATE))

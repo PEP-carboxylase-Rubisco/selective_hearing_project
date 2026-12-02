@@ -12,7 +12,7 @@ from scipy.io import wavfile
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from aishell4_dialogue import RATE, ROOT as CACHE, SESSIONS, run
 from hearing.array_channels import separate
-from hearing.channel_control import confusion_track, remix
+from hearing.channel_control import BOOST, CONCEAL, confusion_track, remix
 
 OUT = Path("results/dialogue_channel_demo")
 TEMPLATE = Path("experiments/channel_control/demo.html")
@@ -86,7 +86,7 @@ def render(session,mix,regs,_turns,active,speakers,start,step):
             for p,x in tracks.items()}
     for p,bed in beds.items():
         actual = remix(tracks,confuse=p)
-        np.testing.assert_allclose(actual-(raw-.96*tracks[p]),bed,atol=1e-8)
+        np.testing.assert_allclose(actual-(raw-CONCEAL*tracks[p]),bed,atol=1e-8)
     # Offer participants with enough labeled speaking time in the demo.
     controls = [p for p,d in zip(speakers,solo_lengths) if d>=round(.6/step)]
     if len(controls)<3:
@@ -99,15 +99,18 @@ def render(session,mix,regs,_turns,active,speakers,start,step):
                 continue
             test = raw.copy()
             if suppressed is not None:
-                test += beds[suppressed]-.96*tracks[suppressed]
+                test -= CONCEAL*tracks[suppressed]
             if enhanced is not None:
-                test += .50*tracks[enhanced]
+                test += BOOST*tracks[enhanced]
             peak = max(peak,np.max(abs(test)))
+            if suppressed is not None:
+                peak = max(peak,np.max(abs(test+beds[suppressed])))
     gain = .85/peak
     body = {"original":encode(gain*raw),
             "tracks":{p:encode(gain*tracks[p]) for p in controls},
             "beds":{p:encode(gain*beds[p]) for p in controls},
-            "speakers":controls,"start_seconds":start+first*step}
+            "speakers":controls,"start_seconds":start+first*step,
+            "conceal_gain":CONCEAL,"boost_gain":BOOST}
     # Keep standalone WAV fallbacks as well as the interactive version.
     choices = controls[:2]
     for name,signal in {"original":raw,"controlled":remix(tracks,confuse=choices[0],

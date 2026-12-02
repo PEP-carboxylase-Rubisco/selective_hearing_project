@@ -3,6 +3,9 @@ import numpy as np
 from scipy.ndimage import uniform_filter1d
 from .phonetic_competitor import RATE, synthesize
 
+CONCEAL = .96
+BOOST = .50
+
 
 def confusion_track(target, others):
     """Soft speech-like replacement, enabled where the selected track dominates."""
@@ -22,7 +25,7 @@ def confusion_track(target, others):
     return bed * min(.08,limit/max(np.linalg.norm(bed),1e-12))
 
 
-def remix(channels, *, confuse=None, enhance=None):
+def remix(channels, *, confuse=None, enhance=None, add_masker=True):
     if not channels or any(key is not None and key not in channels for key in (confuse,enhance)):
         raise ValueError("Select speakers that exist in the channel registry")
     if confuse is not None and confuse == enhance:
@@ -31,8 +34,10 @@ def remix(channels, *, confuse=None, enhance=None):
     output = base.copy()
     if confuse is not None:
         track = channels[confuse]
-        others = [x for name,x in channels.items() if name!=confuse]
-        output += confusion_track(track,others)-.96*track
+        output -= CONCEAL*track
+        if add_masker:
+            others = [x for name,x in channels.items() if name!=confuse]
+            output += confusion_track(track,others)
     if enhance is not None:
-        output += .50*channels[enhance]
+        output += BOOST*channels[enhance]
     return output

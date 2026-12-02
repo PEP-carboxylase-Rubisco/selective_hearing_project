@@ -1,0 +1,313 @@
+[
+  {
+    "session": "L_R004S01C01",
+    "start_seconds": 1934.0,
+    "analysis_start_seconds": 1934.0,
+    "analysis_duration_seconds": 120.0,
+    "duration_seconds": 32,
+    "target": "003-M",
+    "wanted": "001-M",
+    "speakers": [
+      "001-M",
+      "002-M",
+      "003-M",
+      "004-M",
+      "005-F",
+      "006-F",
+      "007-M"
+    ],
+    "fraction_overlap": 0.0,
+    "fraction_silence": 0.294375,
+    "levels": [
+      {
+        "person": "001-M",
+        "condition": "original",
+        "solo_seconds": 5.78,
+        "relative_db": 0.0
+      },
+      {
+        "person": "001-M",
+        "condition": "gain_only",
+        "solo_seconds": 5.78,
+        "relative_db": 3.020916516247487
+      },
+      {
+        "person": "001-M",
+        "condition": "phonetic",
+        "solo_seconds": 5.78,
+        "relative_db": 3.0209162306784707
+      },
+      {
+        "person": "001-M",
+        "condition": "matched_noise",
+        "solo_seconds": 5.78,
+        "relative_db": 3.0209161161804388
+      },
+      {
+        "person": "002-M",
+        "condition": "original",
+        "solo_seconds": 1.48,
+        "relative_db": 0.0
+      },
+      {
+        "person": "002-M",
+        "condition": "gain_only",
+        "solo_seconds": 1.48,
+        "relative_db": -0.03775178982903631
+      },
+      {
+        "person": "002-M",
+        "condition": "phonetic",
+        "solo_seconds": 1.48,
+        "relative_db": -0.03775178982903631
+      },
+      {
+        "person": "002-M",
+        "condition": "matched_noise",
+        "solo_seconds": 1.48,
+        "relative_db": -0.03775178982903631
+      },
+      {
+        "person": "003-M",
+        "condition": "original",
+        "solo_seconds": 15.32,
+        "relative_db": 0.0
+      },
+      {
+        "person": "003-M",
+        "condition": "gain_only",
+        "solo_seconds": 15.32,
+        "relative_db": -10.885731556595136
+      },
+      {
+        "person": "003-M",
+        "condition": "phonetic",
+        "solo_seconds": 15.32,
+        "relative_db": -10.623899319042723
+      },
+      {
+        "person": "003-M",
+        "condition": "matched_noise",
+        "solo_seconds": 15.32,
+        "relative_db": -10.630802372131395
+      }
+    ],
+    "matched_masker_db": -24.130532150304923,
+    "reference_overlap_seconds": 3.0
+  },
+  {
+    "session": "L_R004S02C01",
+    "start_seconds": 646.0,
+    "analysis_start_seconds": 626.0,
+    "analysis_duration_seconds": 120.0,
+    "duration_seconds": 32,
+    "target": "005-F",
+    "wanted": "006-F",
+    "speakers": [
+      "001-M",
+      "002-M",
+      "003-M",
+      "004-M",
+      "005-F",
+      "006-F",
+      "007-M"
+    ],
+    "fraction_overlap": 0.098125,
+    "fraction_silence": 0.02125,
+    "levels": [
+      {
+        "person": "004-M",
+        "condition": "original",
+        "solo_seconds": 0.86,
+        "relative_db": 0.0
+      },
+      {
+        "person": "004-M",
+        "condition": "gain_only",
+        "solo_seconds": 0.86,
+        "relative_db": -0.10444310222121488
+      },
+      {
+        "person": "004-M",
+        "condition": "phonetic",
+        "solo_seconds": 0.86,
+        "relative_db": -0.10444310222121488
+      },
+      {
+        "person": "004-M",
+        "condition": "matched_noise",
+        "solo_seconds": 0.86,
+        "relative_db": -0.10444310222121488
+      },
+      {
+        "person": "005-F",
+        "condition": "original",
+        "solo_seconds": 26.42,
+        "relative_db": 0.0
+      },
+      {
+        "person": "005-F",
+        "condition": "gain_only",
+        "solo_seconds": 26.42,
+        "relative_db": -8.035099428171598
+      },
+      {
+        "person": "005-F",
+        "condition": "phonetic",
+        "solo_seconds": 26.42,
+        "relative_db": -7.908753654830496
+      },
+      {
+        "person": "005-F",
+        "condition": "matched_noise",
+        "solo_seconds": 26.42,
+        "relative_db": -7.909139318840618
+      },
+      {
+        "person": "006-F",
+        "condition": "original",
+        "solo_seconds": 0.9,
+        "relative_db": 0.0
+      },
+      {
+        "person": "006-F",
+        "condition": "gain_only",
+        "solo_seconds": 0.9,
+        "relative_db": 3.0528960072637794
+      },
+      {
+        "person": "006-F",
+        "condition": "phonetic",
+        "solo_seconds": 0.9,
+        "relative_db": 3.0528960072637794
+      },
+      {
+        "person": "006-F",
+        "condition": "matched_noise",
+        "solo_seconds": 0.9,
+        "relative_db": 3.0528960072637794
+      }
+    ],
+    "matched_masker_db": -24.273875002605575,
+    "reference_overlap_seconds": 3.0
+  },
+  {
+    "session": "L_R003S01C02",
+    "start_seconds": 1839.0,
+    "analysis_start_seconds": 1802.0,
+    "analysis_duration_seconds": 120.0,
+    "duration_seconds": 32,
+    "target": "005-M",
+    "wanted": "006-M",
+    "speakers": [
+      "002-F",
+      "003-F",
+      "004-M",
+      "005-M",
+      "006-M",
+      "007-M"
+    ],
+    "fraction_overlap": 0.195625,
+    "fraction_silence": 0.09125,
+    "levels": [
+      {
+        "person": "002-F",
+        "condition": "original",
+        "solo_seconds": 3.52,
+        "relative_db": 0.0
+      },
+      {
+        "person": "002-F",
+        "condition": "gain_only",
+        "solo_seconds": 3.52,
+        "relative_db": -0.9620912568996453
+      },
+      {
+        "person": "002-F",
+        "condition": "phonetic",
+        "solo_seconds": 3.52,
+        "relative_db": -0.9592275794553529
+      },
+      {
+        "person": "002-F",
+        "condition": "matched_noise",
+        "solo_seconds": 3.52,
+        "relative_db": -0.9595936636634145
+      },
+      {
+        "person": "004-M",
+        "condition": "original",
+        "solo_seconds": 1.1,
+        "relative_db": 0.0
+      },
+      {
+        "person": "004-M",
+        "condition": "gain_only",
+        "solo_seconds": 1.1,
+        "relative_db": -0.02831634830442718
+      },
+      {
+        "person": "004-M",
+        "condition": "phonetic",
+        "solo_seconds": 1.1,
+        "relative_db": -0.027330283613601944
+      },
+      {
+        "person": "004-M",
+        "condition": "matched_noise",
+        "solo_seconds": 1.1,
+        "relative_db": -0.027587526429607483
+      },
+      {
+        "person": "005-M",
+        "condition": "original",
+        "solo_seconds": 13.26,
+        "relative_db": 0.0
+      },
+      {
+        "person": "005-M",
+        "condition": "gain_only",
+        "solo_seconds": 13.26,
+        "relative_db": -6.624133458001329
+      },
+      {
+        "person": "005-M",
+        "condition": "phonetic",
+        "solo_seconds": 13.26,
+        "relative_db": -6.5381747854016155
+      },
+      {
+        "person": "005-M",
+        "condition": "matched_noise",
+        "solo_seconds": 13.26,
+        "relative_db": -6.546899330905531
+      },
+      {
+        "person": "006-M",
+        "condition": "original",
+        "solo_seconds": 4.94,
+        "relative_db": 0.0
+      },
+      {
+        "person": "006-M",
+        "condition": "gain_only",
+        "solo_seconds": 4.94,
+        "relative_db": 2.4404673665915984
+      },
+      {
+        "person": "006-M",
+        "condition": "phonetic",
+        "solo_seconds": 4.94,
+        "relative_db": 2.4405435108057687
+      },
+      {
+        "person": "006-M",
+        "condition": "matched_noise",
+        "solo_seconds": 4.94,
+        "relative_db": 2.4405163307479043
+      }
+    ],
+    "matched_masker_db": -26.45929144049443,
+    "reference_overlap_seconds": 3.0
+  }
+]

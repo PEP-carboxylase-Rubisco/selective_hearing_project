@@ -16,6 +16,7 @@
 </div>
 <div class="actions">
 <button id="original">播放原混合</button>
+<button id="gain_only">仅调整音量</button>
 <button id="controlled" class="primary">播放处理后</button>
 <button id="solo">单听选中声道</button>
 <button id="stop">停止</button>
@@ -62,7 +63,7 @@ async function play(mode) {
   stop();
   const id = request;
   const row = data[session.value], hide = confuse.value, raise = enhance.value;
-  if (mode==='controlled' && hide && hide===raise) {
+  if ((mode==='controlled' || mode==='gain_only') && hide && hide===raise) {
     status.textContent = '请选择两个不同的人物。';
     return;
   }
@@ -75,9 +76,10 @@ async function play(mode) {
     context ||= new AudioContext();
     await context.resume();
     let layers = mode==='solo' ? [[row.tracks[solo],1]] : [[row.original,1]];
-    if(mode==='controlled') {
-      if(hide) layers.push([row.tracks[hide],-.96],[row.beds[hide],1]);
-      if(raise) layers.push([row.tracks[raise],.50]);
+    if(mode==='controlled' || mode==='gain_only') {
+      if(hide) layers.push([row.tracks[hide],-row.conceal_gain]);
+      if(hide && mode==='controlled') layers.push([row.beds[hide],1]);
+      if(raise) layers.push([row.tracks[raise],row.boost_gain]);
     }
     const buffers = await Promise.all(layers.map(([audio])=>decode(audio)));
     if(id!==request) return;
@@ -93,13 +95,13 @@ async function play(mode) {
       source.start(start);
     });
     status.textContent = mode==='original'?'播放原混合':mode==='solo'?'单听 '+solo:
-      '处理后 · 混淆 '+(hide||'关闭')+' · 加强 '+(raise||'关闭');
+      (mode==='gain_only'?'仅调增益':'加入混淆音')+' · 压低 '+(hide||'关闭')+' · 加强 '+(raise||'关闭');
   } catch(error) {
     if(id===request) status.textContent='音频播放失败，请使用随附的对照 WAV。';
   }
 }
 session.onchange=speakers;
-for(const mode of ['original','controlled','solo']) select(mode).onclick=()=>play(mode);
+for(const mode of ['original','gain_only','controlled','solo']) select(mode).onclick=()=>play(mode);
 select('stop').onclick=()=>{stop();status.textContent='已停止';};
 speakers();
 </script>

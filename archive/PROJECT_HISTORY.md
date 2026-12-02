@@ -141,13 +141,13 @@ data/mixtures/mandarin_mix_A_B.wav
 MATLAB 入口文件是：
 
 ```text
-archive/matlab/run_masking_experiment.m
+archive/matlab/run_mandarin_masking.m
 ```
 
 在 MATLAB 当前工作目录位于项目根目录时运行：
 
 ```matlab
-run('archive/matlab/run_masking_experiment.m')
+run('archive/matlab/run_mandarin_masking.m')
 ```
 
 程序会按照以下顺序寻找输入音频：
@@ -162,7 +162,6 @@ run('archive/matlab/run_masking_experiment.m')
 - `estimate_mandarin_prosody.m`：估计短时能量、F0、周期性和频谱质心
 - `make_mandarin_phonetic_masker.m`：合成普通话语音型掩蔽声
 - `run_mandarin_masking.m`：运行三种掩蔽模式和多个 SNR 条件
-- `run_masking_experiment.m`：兼容旧入口
 
 输出目录：
 

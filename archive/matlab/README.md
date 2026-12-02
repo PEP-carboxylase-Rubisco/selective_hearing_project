@@ -3,7 +3,7 @@
 在 MATLAB 中将当前目录设为仓库根目录，然后运行：
 
 ```matlab
-run('archive/matlab/run_masking_experiment.m')
+run('archive/matlab/run_mandarin_masking.m')
 run('archive/matlab/evaluate_mandarin_masking.m')
 run('archive/matlab/run_ma_pilot.m')
 ```
