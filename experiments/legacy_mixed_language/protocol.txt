@@ -1,7 +1,7 @@
-From the VS Code repository root, run: python scripts/three_speaker_pilot.py
+Historical experiment. Code and input recordings are archived at https://github.com/PEP-carboxylase-Rubisco/selective_hearing_project/tree/1bc62920c54c19049e26e2ea46680e3efc5002c8 . The latest script uses Mandarin-only data.
 Dependencies: numpy, scipy, ffmpeg. Outputs: results/three_speakers.
 A: Chen Wang, Mandarin isolated tones. B: Yue Tan, Mandarin words. C: FSDD jackson,
-English digits. Attribution in data/tone_pilot, data/channel_pilot and data/third_voice.
+English digits. Attribution in data/tone_pilot, data/channel_pilot and the archived third_voice/ directory.
 Rendered audio derivatives distributed under CC BY-SA (FSDD: version 4.0).
 Each spatial enrollment uses the first item for that person; other items form the
 mixture. Six fixed-position simulations rotate three people between three seats.

@@ -1,0 +1,94 @@
+{
+  "sample_rate": 16000,
+  "conditions": [
+    "original",
+    "scrambled",
+    "phonetic"
+  ],
+  "reports": [
+    {
+      "source": "A11_1",
+      "seconds": 8.4493125,
+      "generated_units": 33,
+      "phonetic_dry_gain": 0,
+      "phonetic_processed_fraction": 1.0,
+      "common_gain": 1.431673056629917,
+      "rms_error_db": {
+        "scrambled": 3.7834291608817075e-06,
+        "phonetic": 7.803109191574766e-06
+      },
+      "phonetic_seed": 804,
+      "scramble_seed": 763
+    },
+    {
+      "source": "A11_2",
+      "seconds": 7.41625,
+      "generated_units": 32,
+      "phonetic_dry_gain": 0,
+      "phonetic_processed_fraction": 1.0,
+      "common_gain": 1.867104584738758,
+      "rms_error_db": {
+        "scrambled": -1.0535534461785216e-06,
+        "phonetic": 3.7463460066594578e-06
+      },
+      "phonetic_seed": 805,
+      "scramble_seed": 763
+    },
+    {
+      "source": "A12_4",
+      "seconds": 7.487625,
+      "generated_units": 32,
+      "phonetic_dry_gain": 0,
+      "phonetic_processed_fraction": 1.0,
+      "common_gain": 1.1528741081415739,
+      "rms_error_db": {
+        "scrambled": 5.640477500207339e-06,
+        "phonetic": 8.139370768572964e-07
+      },
+      "phonetic_seed": 806,
+      "scramble_seed": 763
+    },
+    {
+      "source": "A12_5",
+      "seconds": 6.090875,
+      "generated_units": 29,
+      "phonetic_dry_gain": 0,
+      "phonetic_processed_fraction": 1.0,
+      "common_gain": 1.4630459138997458,
+      "rms_error_db": {
+        "scrambled": -1.903151076863666e-07,
+        "phonetic": -1.665226503124196e-06
+      },
+      "phonetic_seed": 807,
+      "scramble_seed": 763
+    },
+    {
+      "source": "A13_7",
+      "seconds": 6.6669375,
+      "generated_units": 26,
+      "phonetic_dry_gain": 0,
+      "phonetic_processed_fraction": 1.0,
+      "common_gain": 1.6440316852934294,
+      "rms_error_db": {
+        "scrambled": -1.5450172675603397e-06,
+        "phonetic": -5.712330600454481e-07
+      },
+      "phonetic_seed": 808,
+      "scramble_seed": 763
+    },
+    {
+      "source": "A13_8",
+      "seconds": 9.0020625,
+      "generated_units": 38,
+      "phonetic_dry_gain": 0,
+      "phonetic_processed_fraction": 1.0,
+      "common_gain": 1.52882403609344,
+      "rms_error_db": {
+        "scrambled": 7.355877110544932e-06,
+        "phonetic": 8.69473011024127e-08
+      },
+      "phonetic_seed": 809,
+      "scramble_seed": 763
+    }
+  ]
+}
