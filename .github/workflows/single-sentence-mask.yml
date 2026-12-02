@@ -6,6 +6,7 @@ on:
       - .github/workflows/single-sentence-mask.yml
       - scripts/single_sentence_mask.py
       - scripts/score_single_sentence.py
+      - scripts/quiet_sentence_mask.py
 permissions:
   contents: read
 jobs:
@@ -28,6 +29,16 @@ jobs:
           path: |
             results/single_sentence_mask/
             experiments/single_sentence_mask/PROTOCOL.md
+            data/mandarin_sentences/SOURCE.txt
+            data/mandarin_sentences/LICENSE
+          if-no-files-found: error
+      - run: python scripts/quiet_sentence_mask.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quiet-sentence-comparison
+          path: |
+            results/quiet_sentence_mask/
+            experiments/quiet_sentence_mask/PROTOCOL.md
             data/mandarin_sentences/SOURCE.txt
             data/mandarin_sentences/LICENSE
           if-no-files-found: error

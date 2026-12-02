@@ -1,0 +1,79 @@
+{
+  "sample_rate": 16000,
+  "grain_mix_weight": 0.22,
+  "grain_lowpass_hz": 2800,
+  "recordings": [
+    {
+      "source": "A11/A11_1",
+      "seconds": 8.4493125,
+      "rms_relative_to_reference_db": {
+        "original_18db_down": -18.00000283037257,
+        "phonetic_18db_down": -18.000018931594635,
+        "hybrid_18db_down": -18.000006766432286,
+        "hybrid_24db_down": -23.999990841698597
+      },
+      "dry_speech_gain_in_hybrid": 0.0,
+      "pcm_output_gain": 1.5412691201259074
+    },
+    {
+      "source": "A11/A11_2",
+      "seconds": 7.41625,
+      "rms_relative_to_reference_db": {
+        "original_18db_down": -18.00001121560341,
+        "phonetic_18db_down": -18.00000951633993,
+        "hybrid_18db_down": -18.000009931772514,
+        "hybrid_24db_down": -23.99998688315502
+      },
+      "dry_speech_gain_in_hybrid": 0.0,
+      "pcm_output_gain": 1.867104584738758
+    },
+    {
+      "source": "A12/A12_4",
+      "seconds": 7.487625,
+      "rms_relative_to_reference_db": {
+        "original_18db_down": -17.99999491202283,
+        "phonetic_18db_down": -17.9999734659956,
+        "hybrid_18db_down": -18.000038614713993,
+        "hybrid_24db_down": -23.99987451207882
+      },
+      "dry_speech_gain_in_hybrid": 0.0,
+      "pcm_output_gain": 1.1528741081415739
+    },
+    {
+      "source": "A12/A12_5",
+      "seconds": 6.090875,
+      "rms_relative_to_reference_db": {
+        "original_18db_down": -17.999944844632935,
+        "phonetic_18db_down": -18.000019684437348,
+        "hybrid_18db_down": -17.999997858430554,
+        "hybrid_24db_down": -24.000011801719143
+      },
+      "dry_speech_gain_in_hybrid": 0.0,
+      "pcm_output_gain": 1.5318082201904488
+    },
+    {
+      "source": "A13/A13_7",
+      "seconds": 6.6669375,
+      "rms_relative_to_reference_db": {
+        "original_18db_down": -18.000012801389104,
+        "phonetic_18db_down": -17.999974971638316,
+        "hybrid_18db_down": -17.99998814699461,
+        "hybrid_24db_down": -23.999952577842784
+      },
+      "dry_speech_gain_in_hybrid": 0.0,
+      "pcm_output_gain": 1.8723014614150177
+    },
+    {
+      "source": "A13/A13_8",
+      "seconds": 9.0020625,
+      "rms_relative_to_reference_db": {
+        "original_18db_down": -18.00000681161553,
+        "phonetic_18db_down": -17.99999011536422,
+        "hybrid_18db_down": -18.000006409309112,
+        "hybrid_24db_down": -23.9999772886052
+      },
+      "dry_speech_gain_in_hybrid": 0.0,
+      "pcm_output_gain": 1.6150596339349697
+    }
+  ]
+}
