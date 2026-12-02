@@ -7,6 +7,7 @@ on:
       - scripts/single_sentence_mask.py
       - scripts/score_single_sentence.py
       - scripts/quiet_sentence_mask.py
+      - scripts/soft_sentence_mask.py
 permissions:
   contents: read
 jobs:
@@ -39,6 +40,16 @@ jobs:
           path: |
             results/quiet_sentence_mask/
             experiments/quiet_sentence_mask/PROTOCOL.md
+            data/mandarin_sentences/SOURCE.txt
+            data/mandarin_sentences/LICENSE
+          if-no-files-found: error
+      - run: python scripts/soft_sentence_mask.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soft-sentence-comparison
+          path: |
+            results/soft_sentence_mask/
+            experiments/soft_sentence_mask/PROTOCOL.md
             data/mandarin_sentences/SOURCE.txt
             data/mandarin_sentences/LICENSE
           if-no-files-found: error

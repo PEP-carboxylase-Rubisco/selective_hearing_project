@@ -1,0 +1,227 @@
+{
+  "sample_rate": 16000,
+  "tone_depth": 0.22,
+  "onset_level": 0.25,
+  "crossfade_ms": 32,
+  "lowpass_hz": 1600,
+  "previous_grain_weight": 0.22,
+  "speech_dry_gain_in_replacement": 0,
+  "recordings": [
+    {
+      "source": "A11/A11_1",
+      "seconds": 8.4493125,
+      "measurements": {
+        "white_30": {
+          "rms_relative_to_original_db": -29.99985196912556,
+          "rms_dbfs": -50.67925741640151,
+          "frame_rms_spread_db": 0.5515368807972649
+        },
+        "speech_shaped_30": {
+          "rms_relative_to_original_db": -30.00008937368753,
+          "rms_dbfs": -50.67949482096347,
+          "frame_rms_spread_db": 1.4137122372470117
+        },
+        "previous_hybrid_30": {
+          "rms_relative_to_original_db": -29.999976021055463,
+          "rms_dbfs": -50.6793814683314,
+          "frame_rms_spread_db": 9.681527483850225
+        },
+        "soft_phonetic_30": {
+          "rms_relative_to_original_db": -29.99998668163286,
+          "rms_dbfs": -50.6793921289088,
+          "frame_rms_spread_db": 3.299020269609805
+        },
+        "soft_phonetic_36": {
+          "rms_relative_to_original_db": -35.99998183439919,
+          "rms_dbfs": -56.67938728167513,
+          "frame_rms_spread_db": 3.3001114148454036
+        },
+        "speech_reference_30": {
+          "rms_relative_to_original_db": -29.99995746394607,
+          "rms_dbfs": -50.679362911222015,
+          "frame_rms_spread_db": 29.275167537583467
+        }
+      }
+    },
+    {
+      "source": "A11/A11_2",
+      "seconds": 7.41625,
+      "measurements": {
+        "white_30": {
+          "rms_relative_to_original_db": -30.000076116559576,
+          "rms_dbfs": -49.01367820140158,
+          "frame_rms_spread_db": 0.5245038390672363
+        },
+        "speech_shaped_30": {
+          "rms_relative_to_original_db": -29.999950012407297,
+          "rms_dbfs": -49.013552097249296,
+          "frame_rms_spread_db": 1.3175272191443383
+        },
+        "previous_hybrid_30": {
+          "rms_relative_to_original_db": -29.999963270201864,
+          "rms_dbfs": -49.013565355043866,
+          "frame_rms_spread_db": 7.920086560539133
+        },
+        "soft_phonetic_30": {
+          "rms_relative_to_original_db": -29.999977329321,
+          "rms_dbfs": -49.013579414163004,
+          "frame_rms_spread_db": 2.8206712782597094
+        },
+        "soft_phonetic_36": {
+          "rms_relative_to_original_db": -35.999938298920796,
+          "rms_dbfs": -55.01354038376279,
+          "frame_rms_spread_db": 2.820430621124025
+        },
+        "speech_reference_30": {
+          "rms_relative_to_original_db": -30.000042500016978,
+          "rms_dbfs": -49.01364458485897,
+          "frame_rms_spread_db": 27.532232534389685
+        }
+      }
+    },
+    {
+      "source": "A12/A12_4",
+      "seconds": 7.487625,
+      "measurements": {
+        "white_30": {
+          "rms_relative_to_original_db": -29.99996173147384,
+          "rms_dbfs": -53.20129901024841,
+          "frame_rms_spread_db": 0.552049399662252
+        },
+        "speech_shaped_30": {
+          "rms_relative_to_original_db": -29.999982279455992,
+          "rms_dbfs": -53.201319558230566,
+          "frame_rms_spread_db": 1.3643863275201014
+        },
+        "previous_hybrid_30": {
+          "rms_relative_to_original_db": -29.999790210421203,
+          "rms_dbfs": -53.20112748919577,
+          "frame_rms_spread_db": 8.194221651237008
+        },
+        "soft_phonetic_30": {
+          "rms_relative_to_original_db": -29.999985130213936,
+          "rms_dbfs": -53.20132240898851,
+          "frame_rms_spread_db": 2.3657581773793694
+        },
+        "soft_phonetic_36": {
+          "rms_relative_to_original_db": -35.99979456931063,
+          "rms_dbfs": -59.201131848085204,
+          "frame_rms_spread_db": 2.3686308196279917
+        },
+        "speech_reference_30": {
+          "rms_relative_to_original_db": -29.999966198111416,
+          "rms_dbfs": -53.20130347688598,
+          "frame_rms_spread_db": 24.225907474590777
+        }
+      }
+    },
+    {
+      "source": "A12/A12_5",
+      "seconds": 6.090875,
+      "measurements": {
+        "white_30": {
+          "rms_relative_to_original_db": -29.999901148871842,
+          "rms_dbfs": -50.7327882259543,
+          "frame_rms_spread_db": 0.5606052256681551
+        },
+        "speech_shaped_30": {
+          "rms_relative_to_original_db": -30.000020150323557,
+          "rms_dbfs": -50.73290722740602,
+          "frame_rms_spread_db": 1.4847263562784576
+        },
+        "previous_hybrid_30": {
+          "rms_relative_to_original_db": -29.999955192687807,
+          "rms_dbfs": -50.732842269770266,
+          "frame_rms_spread_db": 8.97849042086532
+        },
+        "soft_phonetic_30": {
+          "rms_relative_to_original_db": -29.999998461637283,
+          "rms_dbfs": -50.73288553871975,
+          "frame_rms_spread_db": 3.096550451438816
+        },
+        "soft_phonetic_36": {
+          "rms_relative_to_original_db": -35.99976805993109,
+          "rms_dbfs": -56.73265513701355,
+          "frame_rms_spread_db": 3.0990901673590407
+        },
+        "speech_reference_30": {
+          "rms_relative_to_original_db": -29.999876154018665,
+          "rms_dbfs": -50.73276323110112,
+          "frame_rms_spread_db": 23.26943993413475
+        }
+      }
+    },
+    {
+      "source": "A13/A13_7",
+      "seconds": 6.6669375,
+      "measurements": {
+        "white_30": {
+          "rms_relative_to_original_db": -29.999925451327666,
+          "rms_dbfs": -48.989384917915956,
+          "frame_rms_spread_db": 0.5213082221306422
+        },
+        "speech_shaped_30": {
+          "rms_relative_to_original_db": -29.999999313824063,
+          "rms_dbfs": -48.989458780412356,
+          "frame_rms_spread_db": 1.374582655931981
+        },
+        "previous_hybrid_30": {
+          "rms_relative_to_original_db": -30.000003694773127,
+          "rms_dbfs": -48.989463161361414,
+          "frame_rms_spread_db": 9.27928270380665
+        },
+        "soft_phonetic_30": {
+          "rms_relative_to_original_db": -29.999964909405147,
+          "rms_dbfs": -48.989424375993444,
+          "frame_rms_spread_db": 3.049436057397237
+        },
+        "soft_phonetic_36": {
+          "rms_relative_to_original_db": -35.99983291272189,
+          "rms_dbfs": -54.989292379310186,
+          "frame_rms_spread_db": 3.049251574372285
+        },
+        "speech_reference_30": {
+          "rms_relative_to_original_db": -30.00007038309895,
+          "rms_dbfs": -48.98952984968724,
+          "frame_rms_spread_db": 27.880354489766475
+        }
+      }
+    },
+    {
+      "source": "A13/A13_8",
+      "seconds": 9.0020625,
+      "measurements": {
+        "white_30": {
+          "rms_relative_to_original_db": -30.000000394294375,
+          "rms_dbfs": -50.27320413240293,
+          "frame_rms_spread_db": 0.556202617457842
+        },
+        "speech_shaped_30": {
+          "rms_relative_to_original_db": -30.000027519809795,
+          "rms_dbfs": -50.27323125791835,
+          "frame_rms_spread_db": 1.3918231061882054
+        },
+        "previous_hybrid_30": {
+          "rms_relative_to_original_db": -29.999986191597596,
+          "rms_dbfs": -50.27318992970615,
+          "frame_rms_spread_db": 9.604648815955585
+        },
+        "soft_phonetic_30": {
+          "rms_relative_to_original_db": -29.999930066128584,
+          "rms_dbfs": -50.27313380423713,
+          "frame_rms_spread_db": 4.057675772591573
+        },
+        "soft_phonetic_36": {
+          "rms_relative_to_original_db": -35.999872167164995,
+          "rms_dbfs": -56.273075905273544,
+          "frame_rms_spread_db": 4.062862857565186
+        },
+        "speech_reference_30": {
+          "rms_relative_to_original_db": -30.000057148722384,
+          "rms_dbfs": -50.27326088683093,
+          "frame_rms_spread_db": 27.334044631437948
+        }
+      }
+    }
+  ]
+}
