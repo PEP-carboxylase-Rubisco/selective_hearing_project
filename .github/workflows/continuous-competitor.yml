@@ -5,6 +5,8 @@ on:
     paths:
       - .github/workflows/continuous-competitor.yml
       - scripts/continuous_competitor.py
+      - scripts/full_turn_mask_pilot.py
+      - hearing/utterance_mask.py
       - scripts/aishell4_dialogue.py
       - hearing/syllable_mask.py
       - hearing/phonetic_competitor.py
@@ -38,5 +40,22 @@ jobs:
           name: mandarin-dialogue
           path: |
             results/continuous_competitor/dialogue/
+            experiments/aishell4_dialogue/SOURCE.txt
+          if-no-files-found: error
+      - run: python scripts/full_turn_mask_pilot.py single
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-turn-single
+          path: |
+            results/full_turn_mask/single/
+            data/mandarin_sentences/SOURCE.txt
+            data/mandarin_sentences/LICENSE
+          if-no-files-found: error
+      - run: python scripts/full_turn_mask_pilot.py dialogue
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-turn-dialogue
+          path: |
+            results/full_turn_mask/dialogue/
             experiments/aishell4_dialogue/SOURCE.txt
           if-no-files-found: error
