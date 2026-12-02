@@ -15,5 +15,6 @@
 | 单人低电平混合掩蔽 | [试听协议](quiet_sentence_mask/PROTOCOL.md)、[逐句电平](quiet_sentence_mask/report.json) |
 | 单人平滑掩蔽与白噪声对照 | [试听协议](soft_sentence_mask/PROTOCOL.md)、[逐句电平和起伏](soft_sentence_mask/report.json) |
 | 电脑现场 Demo | [整句加性混合对照](friday_demo/PROTOCOL.md)、[电平验收](friday_demo/report.json) |
+| 多人物声道控制 | [离线 Demo、评估与目录检查](channel_control/PROTOCOL.md)、[逐人物结果](channel_control/results.json) |
 
 新的运行产物先写入 results/。正式验收的说明和统计归档在这里，完整 WAV 与逐条表由对应 Actions 运行提供。Actions 下载链接有保留期限，可按对应提交重跑。

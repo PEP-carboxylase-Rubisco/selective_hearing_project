@@ -1,0 +1,1684 @@
+{
+  "render_commit": "41e4377b674cf3a46cd62c7fa04b3ed394098cd5",
+  "run": 46838794084,
+  "artifact": 15583536269,
+  "summary": {
+    "two_mics": {
+      "self_count": 10,
+      "others_count": 42,
+      "assigned": [
+        0.189,
+        0.408,
+        0.729
+      ],
+      "suppress": [
+        -3.336,
+        -2.488,
+        -1.449
+      ],
+      "boost": [
+        0.7,
+        1.163,
+        1.711
+      ],
+      "others_suppress": [
+        -2.388,
+        -1.001,
+        -0.301
+      ],
+      "others_boost": [
+        0.166,
+        0.491,
+        1.057
+      ]
+    },
+    "eight_mics": {
+      "self_count": 10,
+      "others_count": 42,
+      "assigned": [
+        0.273,
+        0.653,
+        0.881
+      ],
+      "suppress": [
+        -5.054,
+        -3.174,
+        -1.762
+      ],
+      "boost": [
+        0.855,
+        1.482,
+        2.3
+      ],
+      "others_suppress": [
+        -2.243,
+        -0.884,
+        -0.308
+      ],
+      "others_boost": [
+        0.166,
+        0.44,
+        1.078
+      ]
+    },
+    "eight_with_prior": {
+      "self_count": 10,
+      "others_count": 42,
+      "assigned": [
+        0.759,
+        0.949,
+        0.992
+      ],
+      "suppress": [
+        -15.827,
+        -10.868,
+        -6.03
+      ],
+      "boost": [
+        2.586,
+        3.178,
+        3.352
+      ],
+      "others_suppress": [
+        -0.939,
+        -0.115,
+        -0.052
+      ],
+      "others_boost": [
+        0.028,
+        0.073,
+        0.783
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "session": "L_R004S01C01",
+      "speakers": [
+        "001-M",
+        "002-M",
+        "003-M"
+      ],
+      "excerpt_start": 1934,
+      "seconds": 32,
+      "fallback_confuse": "001-M",
+      "fallback_enhance": "002-M",
+      "solo_scores": [
+        {
+          "session": "L_R004S01C01",
+          "backend": "two_mics",
+          "selected": "001-M",
+          "evaluated": "001-M",
+          "solo_sec": 39.3,
+          "assigned_power_fraction": 0.48857230760117465,
+          "suppress_level_db": -2.6750528292983993,
+          "boost_level_db": 1.3002585167088632
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "two_mics",
+          "selected": "001-M",
+          "evaluated": "002-M",
+          "solo_sec": 1.48,
+          "assigned_power_fraction": 0.48857230760117465,
+          "suppress_level_db": -0.4419945280182244,
+          "boost_level_db": 0.23000262789235154
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "two_mics",
+          "selected": "001-M",
+          "evaluated": "003-M",
+          "solo_sec": 19.26,
+          "assigned_power_fraction": 0.48857230760117465,
+          "suppress_level_db": -0.3012212099367597,
+          "boost_level_db": 0.16589241177796094
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "two_mics",
+          "selected": "001-M",
+          "evaluated": "005-F",
+          "solo_sec": 43.78,
+          "assigned_power_fraction": 0.48857230760117465,
+          "suppress_level_db": -0.34712533258927825,
+          "boost_level_db": 0.18788157300802147
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_mics",
+          "selected": "001-M",
+          "evaluated": "001-M",
+          "solo_sec": 39.3,
+          "assigned_power_fraction": 0.6762644375936214,
+          "suppress_level_db": -3.1826454814862744,
+          "boost_level_db": 1.554700806267265
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_mics",
+          "selected": "001-M",
+          "evaluated": "002-M",
+          "solo_sec": 1.48,
+          "assigned_power_fraction": 0.6762644375936214,
+          "suppress_level_db": -0.760230385863241,
+          "boost_level_db": 0.37980308349521236
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_mics",
+          "selected": "001-M",
+          "evaluated": "003-M",
+          "solo_sec": 19.26,
+          "assigned_power_fraction": 0.6762644375936214,
+          "suppress_level_db": -0.44561699018839823,
+          "boost_level_db": 0.24042245006654128
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_mics",
+          "selected": "001-M",
+          "evaluated": "005-F",
+          "solo_sec": 43.78,
+          "assigned_power_fraction": 0.6762644375936214,
+          "suppress_level_db": -0.532334235581831,
+          "boost_level_db": 0.27696328436892637
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_with_prior",
+          "selected": "001-M",
+          "evaluated": "001-M",
+          "solo_sec": 39.3,
+          "assigned_power_fraction": 0.9483834256390187,
+          "suppress_level_db": -10.657527814208045,
+          "boost_level_db": 3.160933482922025
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_with_prior",
+          "selected": "001-M",
+          "evaluated": "002-M",
+          "solo_sec": 1.48,
+          "assigned_power_fraction": 0.9483834256390187,
+          "suppress_level_db": -0.10951712801215,
+          "boost_level_db": 0.06792811598800651
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_with_prior",
+          "selected": "001-M",
+          "evaluated": "003-M",
+          "solo_sec": 19.26,
+          "assigned_power_fraction": 0.9483834256390187,
+          "suppress_level_db": -0.0891837096390425,
+          "boost_level_db": 0.05727000249098183
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_with_prior",
+          "selected": "001-M",
+          "evaluated": "005-F",
+          "solo_sec": 43.78,
+          "assigned_power_fraction": 0.9483834256390187,
+          "suppress_level_db": -0.09008021574547231,
+          "boost_level_db": 0.053633571191546284
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "two_mics",
+          "selected": "002-M",
+          "evaluated": "002-M",
+          "solo_sec": 1.48,
+          "assigned_power_fraction": 0.5395141342519938,
+          "suppress_level_db": -2.3844025932806203,
+          "boost_level_db": 1.1999278887652494
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "two_mics",
+          "selected": "002-M",
+          "evaluated": "001-M",
+          "solo_sec": 39.3,
+          "assigned_power_fraction": 0.5395141342519938,
+          "suppress_level_db": -0.9231099046269124,
+          "boost_level_db": 0.4828561822641445
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "two_mics",
+          "selected": "002-M",
+          "evaluated": "003-M",
+          "solo_sec": 19.26,
+          "assigned_power_fraction": 0.5395141342519938,
+          "suppress_level_db": -0.9659576245717858,
+          "boost_level_db": 0.48309676113771916
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "two_mics",
+          "selected": "002-M",
+          "evaluated": "005-F",
+          "solo_sec": 43.78,
+          "assigned_power_fraction": 0.5395141342519938,
+          "suppress_level_db": -1.3115224199658813,
+          "boost_level_db": 0.6434901506635958
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_mics",
+          "selected": "002-M",
+          "evaluated": "002-M",
+          "solo_sec": 1.48,
+          "assigned_power_fraction": 0.7457782772270055,
+          "suppress_level_db": -3.5654781547964625,
+          "boost_level_db": 1.6848676653015322
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_mics",
+          "selected": "002-M",
+          "evaluated": "001-M",
+          "solo_sec": 39.3,
+          "assigned_power_fraction": 0.7457782772270055,
+          "suppress_level_db": -0.9636199953234397,
+          "boost_level_db": 0.48603066171523435
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_mics",
+          "selected": "002-M",
+          "evaluated": "003-M",
+          "solo_sec": 19.26,
+          "assigned_power_fraction": 0.7457782772270055,
+          "suppress_level_db": -0.5849070443445467,
+          "boost_level_db": 0.30131941720307237
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_mics",
+          "selected": "002-M",
+          "evaluated": "005-F",
+          "solo_sec": 43.78,
+          "assigned_power_fraction": 0.7457782772270055,
+          "suppress_level_db": -0.6028588332727204,
+          "boost_level_db": 0.32534741510849674
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_with_prior",
+          "selected": "002-M",
+          "evaluated": "002-M",
+          "solo_sec": 1.48,
+          "assigned_power_fraction": 0.9780429215505275,
+          "suppress_level_db": -13.396301592681372,
+          "boost_level_db": 3.2945117273436164
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_with_prior",
+          "selected": "002-M",
+          "evaluated": "001-M",
+          "solo_sec": 39.3,
+          "assigned_power_fraction": 0.9780429215505275,
+          "suppress_level_db": -0.12077235170483919,
+          "boost_level_db": 0.07186112904513753
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_with_prior",
+          "selected": "002-M",
+          "evaluated": "003-M",
+          "solo_sec": 19.26,
+          "assigned_power_fraction": 0.9780429215505275,
+          "suppress_level_db": -0.06840830420143876,
+          "boost_level_db": 0.03782756740586356
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_with_prior",
+          "selected": "002-M",
+          "evaluated": "005-F",
+          "solo_sec": 43.78,
+          "assigned_power_fraction": 0.9780429215505275,
+          "suppress_level_db": -0.12497142220041904,
+          "boost_level_db": 0.0963550570561392
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "two_mics",
+          "selected": "003-M",
+          "evaluated": "003-M",
+          "solo_sec": 19.26,
+          "assigned_power_fraction": 0.5825497636605,
+          "suppress_level_db": -2.771455866558159,
+          "boost_level_db": 1.3758175476961656
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "two_mics",
+          "selected": "003-M",
+          "evaluated": "001-M",
+          "solo_sec": 39.3,
+          "assigned_power_fraction": 0.5825497636605,
+          "suppress_level_db": -0.5166723313475803,
+          "boost_level_db": 0.27243514661861157
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "two_mics",
+          "selected": "003-M",
+          "evaluated": "002-M",
+          "solo_sec": 1.48,
+          "assigned_power_fraction": 0.5825497636605,
+          "suppress_level_db": -1.130140399632173,
+          "boost_level_db": 0.546761722416274
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "two_mics",
+          "selected": "003-M",
+          "evaluated": "005-F",
+          "solo_sec": 43.78,
+          "assigned_power_fraction": 0.5825497636605,
+          "suppress_level_db": -1.250503951359172,
+          "boost_level_db": 0.6111007977389529
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_mics",
+          "selected": "003-M",
+          "evaluated": "003-M",
+          "solo_sec": 19.26,
+          "assigned_power_fraction": 0.6563232766180547,
+          "suppress_level_db": -3.2930051752716603,
+          "boost_level_db": 1.5829825610147463
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_mics",
+          "selected": "003-M",
+          "evaluated": "001-M",
+          "solo_sec": 39.3,
+          "assigned_power_fraction": 0.6563232766180547,
+          "suppress_level_db": -0.7478291775173752,
+          "boost_level_db": 0.3799723026510979
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_mics",
+          "selected": "003-M",
+          "evaluated": "002-M",
+          "solo_sec": 1.48,
+          "assigned_power_fraction": 0.6563232766180547,
+          "suppress_level_db": -1.3192420087596441,
+          "boost_level_db": 0.6312712240698206
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_mics",
+          "selected": "003-M",
+          "evaluated": "005-F",
+          "solo_sec": 43.78,
+          "assigned_power_fraction": 0.6563232766180547,
+          "suppress_level_db": -1.1363535476409643,
+          "boost_level_db": 0.5640268362604349
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_with_prior",
+          "selected": "003-M",
+          "evaluated": "003-M",
+          "solo_sec": 19.26,
+          "assigned_power_fraction": 0.9489721594457302,
+          "suppress_level_db": -11.078018264774341,
+          "boost_level_db": 3.1941681920421927
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_with_prior",
+          "selected": "003-M",
+          "evaluated": "001-M",
+          "solo_sec": 39.3,
+          "assigned_power_fraction": 0.9489721594457302,
+          "suppress_level_db": -0.10977893724418189,
+          "boost_level_db": 0.06576048199794604
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_with_prior",
+          "selected": "003-M",
+          "evaluated": "002-M",
+          "solo_sec": 1.48,
+          "assigned_power_fraction": 0.9489721594457302,
+          "suppress_level_db": -0.1059251733653247,
+          "boost_level_db": 0.055522877578317184
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_with_prior",
+          "selected": "003-M",
+          "evaluated": "005-F",
+          "solo_sec": 43.78,
+          "assigned_power_fraction": 0.9489721594457302,
+          "suppress_level_db": -0.181201399528598,
+          "boost_level_db": 0.12246948384786377
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "two_mics",
+          "selected": "005-F",
+          "evaluated": "005-F",
+          "solo_sec": 43.78,
+          "assigned_power_fraction": 0.23908196733771553,
+          "suppress_level_db": -1.852274006004024,
+          "boost_level_db": 0.8644511494836931
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "two_mics",
+          "selected": "005-F",
+          "evaluated": "001-M",
+          "solo_sec": 39.3,
+          "assigned_power_fraction": 0.23908196733771553,
+          "suppress_level_db": -0.8081786112916446,
+          "boost_level_db": 0.41653130472317657
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "two_mics",
+          "selected": "005-F",
+          "evaluated": "002-M",
+          "solo_sec": 1.48,
+          "assigned_power_fraction": 0.23908196733771553,
+          "suppress_level_db": -1.39199138100403,
+          "boost_level_db": 0.6574462869234189
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "two_mics",
+          "selected": "005-F",
+          "evaluated": "003-M",
+          "solo_sec": 19.26,
+          "assigned_power_fraction": 0.23908196733771553,
+          "suppress_level_db": -1.4099142729560368,
+          "boost_level_db": 0.6733037436833184
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_mics",
+          "selected": "005-F",
+          "evaluated": "005-F",
+          "solo_sec": 43.78,
+          "assigned_power_fraction": 0.34223878567540833,
+          "suppress_level_db": -2.2959714413221306,
+          "boost_level_db": 1.06460613785744
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_mics",
+          "selected": "005-F",
+          "evaluated": "001-M",
+          "solo_sec": 39.3,
+          "assigned_power_fraction": 0.34223878567540833,
+          "suppress_level_db": -0.9296734007417496,
+          "boost_level_db": 0.4623375752147605
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_mics",
+          "selected": "005-F",
+          "evaluated": "002-M",
+          "solo_sec": 1.48,
+          "assigned_power_fraction": 0.34223878567540833,
+          "suppress_level_db": -0.9015333040427786,
+          "boost_level_db": 0.4458549674605394
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_mics",
+          "selected": "005-F",
+          "evaluated": "003-M",
+          "solo_sec": 19.26,
+          "assigned_power_fraction": 0.34223878567540833,
+          "suppress_level_db": -1.4231431253682636,
+          "boost_level_db": 0.6810529929649645
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_with_prior",
+          "selected": "005-F",
+          "evaluated": "005-F",
+          "solo_sec": 43.78,
+          "assigned_power_fraction": 0.8862301331293997,
+          "suppress_level_db": -8.858919147234452,
+          "boost_level_db": 2.9568040896310697
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_with_prior",
+          "selected": "005-F",
+          "evaluated": "001-M",
+          "solo_sec": 39.3,
+          "assigned_power_fraction": 0.8862301331293997,
+          "suppress_level_db": -0.2625055321443386,
+          "boost_level_db": 0.1933679409333503
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_with_prior",
+          "selected": "005-F",
+          "evaluated": "002-M",
+          "solo_sec": 1.48,
+          "assigned_power_fraction": 0.8862301331293997,
+          "suppress_level_db": -0.16368150965412584,
+          "boost_level_db": 0.11875015393657233
+        },
+        {
+          "session": "L_R004S01C01",
+          "backend": "eight_with_prior",
+          "selected": "005-F",
+          "evaluated": "003-M",
+          "solo_sec": 19.26,
+          "assigned_power_fraction": 0.8862301331293997,
+          "suppress_level_db": -0.3124498405266864,
+          "boost_level_db": 0.2378802780060518
+        }
+      ]
+    },
+    {
+      "session": "L_R004S02C01",
+      "speakers": [
+        "001-M",
+        "004-M",
+        "005-F"
+      ],
+      "excerpt_start": 626,
+      "seconds": 32,
+      "fallback_confuse": "001-M",
+      "fallback_enhance": "004-M",
+      "solo_scores": [
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "001-M",
+          "evaluated": "001-M",
+          "solo_sec": 1.42,
+          "assigned_power_fraction": 0.41391930409038774,
+          "suppress_level_db": -2.5341413791206286,
+          "boost_level_db": 1.1507419578174143
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "001-M",
+          "evaluated": "002-M",
+          "solo_sec": 28.94,
+          "assigned_power_fraction": 0.41391930409038774,
+          "suppress_level_db": -0.3841596887478431,
+          "boost_level_db": 0.20565999188090792
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "001-M",
+          "evaluated": "004-M",
+          "solo_sec": 16.54,
+          "assigned_power_fraction": 0.41391930409038774,
+          "suppress_level_db": -1.1053635915488798,
+          "boost_level_db": 0.5723528359587917
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "001-M",
+          "evaluated": "005-F",
+          "solo_sec": 26.6,
+          "assigned_power_fraction": 0.41391930409038774,
+          "suppress_level_db": -0.4201862677323021,
+          "boost_level_db": 0.22904042605697605
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "001-M",
+          "evaluated": "006-F",
+          "solo_sec": 28.32,
+          "assigned_power_fraction": 0.41391930409038774,
+          "suppress_level_db": -0.4032176911064617,
+          "boost_level_db": 0.23086161395719668
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "001-M",
+          "evaluated": "007-M",
+          "solo_sec": 3.82,
+          "assigned_power_fraction": 0.41391930409038774,
+          "suppress_level_db": -2.060510468405507,
+          "boost_level_db": 0.9416814841639869
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "001-M",
+          "evaluated": "001-M",
+          "solo_sec": 1.42,
+          "assigned_power_fraction": 0.6503093948233127,
+          "suppress_level_db": -3.2876988007952104,
+          "boost_level_db": 1.4748656472882102
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "001-M",
+          "evaluated": "002-M",
+          "solo_sec": 28.94,
+          "assigned_power_fraction": 0.6503093948233127,
+          "suppress_level_db": -0.7408968329814519,
+          "boost_level_db": 0.38193719771530155
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "001-M",
+          "evaluated": "004-M",
+          "solo_sec": 16.54,
+          "assigned_power_fraction": 0.6503093948233127,
+          "suppress_level_db": -1.269072723663534,
+          "boost_level_db": 0.6860078717383871
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "001-M",
+          "evaluated": "005-F",
+          "solo_sec": 26.6,
+          "assigned_power_fraction": 0.6503093948233127,
+          "suppress_level_db": -0.6214788877439885,
+          "boost_level_db": 0.33720159182934706
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "001-M",
+          "evaluated": "006-F",
+          "solo_sec": 28.32,
+          "assigned_power_fraction": 0.6503093948233127,
+          "suppress_level_db": -0.4584415220201309,
+          "boost_level_db": 0.27180040170430164
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "001-M",
+          "evaluated": "007-M",
+          "solo_sec": 3.82,
+          "assigned_power_fraction": 0.6503093948233127,
+          "suppress_level_db": -0.88210976172297,
+          "boost_level_db": 0.4405219211848511
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "001-M",
+          "evaluated": "001-M",
+          "solo_sec": 1.42,
+          "assigned_power_fraction": 0.9601963288562829,
+          "suppress_level_db": -12.135157755793253,
+          "boost_level_db": 3.22871465840139
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "001-M",
+          "evaluated": "002-M",
+          "solo_sec": 28.94,
+          "assigned_power_fraction": 0.9601963288562829,
+          "suppress_level_db": -0.0802214419572104,
+          "boost_level_db": 0.04555691826179271
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "001-M",
+          "evaluated": "004-M",
+          "solo_sec": 16.54,
+          "assigned_power_fraction": 0.9601963288562829,
+          "suppress_level_db": -0.9387543763883622,
+          "boost_level_db": 0.7828453033873651
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "001-M",
+          "evaluated": "005-F",
+          "solo_sec": 26.6,
+          "assigned_power_fraction": 0.9601963288562829,
+          "suppress_level_db": -0.1931651403909832,
+          "boost_level_db": 0.1398636365335137
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "001-M",
+          "evaluated": "006-F",
+          "solo_sec": 28.32,
+          "assigned_power_fraction": 0.9601963288562829,
+          "suppress_level_db": -0.1586874057575191,
+          "boost_level_db": 0.11348936190479517
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "001-M",
+          "evaluated": "007-M",
+          "solo_sec": 3.82,
+          "assigned_power_fraction": 0.9601963288562829,
+          "suppress_level_db": -0.10248850455086819,
+          "boost_level_db": 0.05824563010326376
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "002-M",
+          "evaluated": "002-M",
+          "solo_sec": 28.94,
+          "assigned_power_fraction": 0.7294558379539475,
+          "suppress_level_db": -3.3357930777294635,
+          "boost_level_db": 1.7107561280080819
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "002-M",
+          "evaluated": "001-M",
+          "solo_sec": 1.42,
+          "assigned_power_fraction": 0.7294558379539475,
+          "suppress_level_db": -0.8739008441837054,
+          "boost_level_db": 0.4385341384077904
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "002-M",
+          "evaluated": "004-M",
+          "solo_sec": 16.54,
+          "assigned_power_fraction": 0.7294558379539475,
+          "suppress_level_db": -1.2182664292562313,
+          "boost_level_db": 0.5912660827824043
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "002-M",
+          "evaluated": "005-F",
+          "solo_sec": 26.6,
+          "assigned_power_fraction": 0.7294558379539475,
+          "suppress_level_db": -1.3230408768428625,
+          "boost_level_db": 0.6394359860543698
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "002-M",
+          "evaluated": "006-F",
+          "solo_sec": 28.32,
+          "assigned_power_fraction": 0.7294558379539475,
+          "suppress_level_db": -1.1261392583106564,
+          "boost_level_db": 0.6043388984718441
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "002-M",
+          "evaluated": "007-M",
+          "solo_sec": 3.82,
+          "assigned_power_fraction": 0.7294558379539475,
+          "suppress_level_db": -0.8741656711771989,
+          "boost_level_db": 0.43182349359509375
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "002-M",
+          "evaluated": "002-M",
+          "solo_sec": 28.94,
+          "assigned_power_fraction": 0.8805382635570782,
+          "suppress_level_db": -5.054289973109145,
+          "boost_level_db": 2.299841279131179
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "002-M",
+          "evaluated": "001-M",
+          "solo_sec": 1.42,
+          "assigned_power_fraction": 0.8805382635570782,
+          "suppress_level_db": -1.167183603788143,
+          "boost_level_db": 0.5626257945469884
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "002-M",
+          "evaluated": "004-M",
+          "solo_sec": 16.54,
+          "assigned_power_fraction": 0.8805382635570782,
+          "suppress_level_db": -0.884932331535267,
+          "boost_level_db": 0.4401471569245952
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "002-M",
+          "evaluated": "005-F",
+          "solo_sec": 26.6,
+          "assigned_power_fraction": 0.8805382635570782,
+          "suppress_level_db": -0.5413428264810018,
+          "boost_level_db": 0.28416849439010416
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "002-M",
+          "evaluated": "006-F",
+          "solo_sec": 28.32,
+          "assigned_power_fraction": 0.8805382635570782,
+          "suppress_level_db": -0.3099723669278356,
+          "boost_level_db": 0.17948598974872448
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "002-M",
+          "evaluated": "007-M",
+          "solo_sec": 3.82,
+          "assigned_power_fraction": 0.8805382635570782,
+          "suppress_level_db": -0.47737854234461446,
+          "boost_level_db": 0.2494124101309113
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "002-M",
+          "evaluated": "002-M",
+          "solo_sec": 28.94,
+          "assigned_power_fraction": 0.9834522709918844,
+          "suppress_level_db": -14.461631097726746,
+          "boost_level_db": 3.3517925336411833
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "002-M",
+          "evaluated": "001-M",
+          "solo_sec": 1.42,
+          "assigned_power_fraction": 0.9834522709918844,
+          "suppress_level_db": -0.09221238172049029,
+          "boost_level_db": 0.04878452173122854
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "002-M",
+          "evaluated": "004-M",
+          "solo_sec": 16.54,
+          "assigned_power_fraction": 0.9834522709918844,
+          "suppress_level_db": -0.1729037973115612,
+          "boost_level_db": 0.11886390676807027
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "002-M",
+          "evaluated": "005-F",
+          "solo_sec": 26.6,
+          "assigned_power_fraction": 0.9834522709918844,
+          "suppress_level_db": -0.10285367745517704,
+          "boost_level_db": 0.06190167206164336
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "002-M",
+          "evaluated": "006-F",
+          "solo_sec": 28.32,
+          "assigned_power_fraction": 0.9834522709918844,
+          "suppress_level_db": -0.08342454641876258,
+          "boost_level_db": 0.05661192683448193
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "002-M",
+          "evaluated": "007-M",
+          "solo_sec": 3.82,
+          "assigned_power_fraction": 0.9834522709918844,
+          "suppress_level_db": -0.06049958442272755,
+          "boost_level_db": 0.032480733814049416
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "004-M",
+          "evaluated": "004-M",
+          "solo_sec": 16.54,
+          "assigned_power_fraction": 0.18917878366780191,
+          "suppress_level_db": -1.4491172295741839,
+          "boost_level_db": 0.6998934008246465
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "004-M",
+          "evaluated": "001-M",
+          "solo_sec": 1.42,
+          "assigned_power_fraction": 0.18917878366780191,
+          "suppress_level_db": -0.9039767974653414,
+          "boost_level_db": 0.4462035238594275
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "004-M",
+          "evaluated": "002-M",
+          "solo_sec": 28.94,
+          "assigned_power_fraction": 0.18917878366780191,
+          "suppress_level_db": -0.8559687953609236,
+          "boost_level_db": 0.4352782418989576
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "004-M",
+          "evaluated": "005-F",
+          "solo_sec": 26.6,
+          "assigned_power_fraction": 0.18917878366780191,
+          "suppress_level_db": -1.5113429797363598,
+          "boost_level_db": 0.7094949447147312
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "004-M",
+          "evaluated": "006-F",
+          "solo_sec": 28.32,
+          "assigned_power_fraction": 0.18917878366780191,
+          "suppress_level_db": -1.0887133583897373,
+          "boost_level_db": 0.5457951268038543
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "004-M",
+          "evaluated": "007-M",
+          "solo_sec": 3.82,
+          "assigned_power_fraction": 0.18917878366780191,
+          "suppress_level_db": -1.0146794569720294,
+          "boost_level_db": 0.49328043204131444
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "004-M",
+          "evaluated": "004-M",
+          "solo_sec": 16.54,
+          "assigned_power_fraction": 0.27264569067193467,
+          "suppress_level_db": -1.7620422076250961,
+          "boost_level_db": 0.8550914981952394
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "004-M",
+          "evaluated": "001-M",
+          "solo_sec": 1.42,
+          "assigned_power_fraction": 0.27264569067193467,
+          "suppress_level_db": -1.2804066201251594,
+          "boost_level_db": 0.6120913331511297
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "004-M",
+          "evaluated": "002-M",
+          "solo_sec": 28.94,
+          "assigned_power_fraction": 0.27264569067193467,
+          "suppress_level_db": -0.7998467337602068,
+          "boost_level_db": 0.41035869710587003
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "004-M",
+          "evaluated": "005-F",
+          "solo_sec": 26.6,
+          "assigned_power_fraction": 0.27264569067193467,
+          "suppress_level_db": -1.583636585239818,
+          "boost_level_db": 0.7473425159737477
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "004-M",
+          "evaluated": "006-F",
+          "solo_sec": 28.32,
+          "assigned_power_fraction": 0.27264569067193467,
+          "suppress_level_db": -0.9285598126512506,
+          "boost_level_db": 0.4845211786808968
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "004-M",
+          "evaluated": "007-M",
+          "solo_sec": 3.82,
+          "assigned_power_fraction": 0.27264569067193467,
+          "suppress_level_db": -1.1239769010736018,
+          "boost_level_db": 0.5435678573419238
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "004-M",
+          "evaluated": "004-M",
+          "solo_sec": 16.54,
+          "assigned_power_fraction": 0.7586796060814222,
+          "suppress_level_db": -6.030030735602167,
+          "boost_level_db": 2.5862074607024303
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "004-M",
+          "evaluated": "001-M",
+          "solo_sec": 1.42,
+          "assigned_power_fraction": 0.7586796060814222,
+          "suppress_level_db": -0.3533717832158332,
+          "boost_level_db": 0.2633175363675292
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "004-M",
+          "evaluated": "002-M",
+          "solo_sec": 28.94,
+          "assigned_power_fraction": 0.7586796060814222,
+          "suppress_level_db": -0.08755994938916477,
+          "boost_level_db": 0.050036379859070175
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "004-M",
+          "evaluated": "005-F",
+          "solo_sec": 26.6,
+          "assigned_power_fraction": 0.7586796060814222,
+          "suppress_level_db": -0.2604863011984453,
+          "boost_level_db": 0.15312822108859486
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "004-M",
+          "evaluated": "006-F",
+          "solo_sec": 28.32,
+          "assigned_power_fraction": 0.7586796060814222,
+          "suppress_level_db": -0.22456378054361548,
+          "boost_level_db": 0.1470719609348054
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "004-M",
+          "evaluated": "007-M",
+          "solo_sec": 3.82,
+          "assigned_power_fraction": 0.7586796060814222,
+          "suppress_level_db": -0.12930246271645726,
+          "boost_level_db": 0.07335173534600602
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "005-F",
+          "evaluated": "005-F",
+          "solo_sec": 26.6,
+          "assigned_power_fraction": 0.27830263268898714,
+          "suppress_level_db": -1.966969194316753,
+          "boost_level_db": 0.9104496429035257
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "005-F",
+          "evaluated": "001-M",
+          "solo_sec": 1.42,
+          "assigned_power_fraction": 0.27830263268898714,
+          "suppress_level_db": -0.8118538122535528,
+          "boost_level_db": 0.40378618265368593
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "005-F",
+          "evaluated": "002-M",
+          "solo_sec": 28.94,
+          "assigned_power_fraction": 0.27830263268898714,
+          "suppress_level_db": -1.256356462673331,
+          "boost_level_db": 0.6154905978771447
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "005-F",
+          "evaluated": "004-M",
+          "solo_sec": 16.54,
+          "assigned_power_fraction": 0.27830263268898714,
+          "suppress_level_db": -1.2878615474551849,
+          "boost_level_db": 0.6131043494251363
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "005-F",
+          "evaluated": "006-F",
+          "solo_sec": 28.32,
+          "assigned_power_fraction": 0.27830263268898714,
+          "suppress_level_db": -2.12482699275727,
+          "boost_level_db": 1.0019028779535166
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "005-F",
+          "evaluated": "007-M",
+          "solo_sec": 3.82,
+          "assigned_power_fraction": 0.27830263268898714,
+          "suppress_level_db": -0.9248076864509087,
+          "boost_level_db": 0.4525169543957868
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "005-F",
+          "evaluated": "005-F",
+          "solo_sec": 26.6,
+          "assigned_power_fraction": 0.37468075199540746,
+          "suppress_level_db": -2.2895016839668254,
+          "boost_level_db": 1.0699425956819189
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "005-F",
+          "evaluated": "001-M",
+          "solo_sec": 1.42,
+          "assigned_power_fraction": 0.37468075199540746,
+          "suppress_level_db": -0.7674020270279452,
+          "boost_level_db": 0.3818491036546219
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "005-F",
+          "evaluated": "002-M",
+          "solo_sec": 28.94,
+          "assigned_power_fraction": 0.37468075199540746,
+          "suppress_level_db": -0.4865346646550625,
+          "boost_level_db": 0.25585411376260286
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "005-F",
+          "evaluated": "004-M",
+          "solo_sec": 16.54,
+          "assigned_power_fraction": 0.37468075199540746,
+          "suppress_level_db": -1.2366479317401373,
+          "boost_level_db": 0.5933024116930314
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "005-F",
+          "evaluated": "006-F",
+          "solo_sec": 28.32,
+          "assigned_power_fraction": 0.37468075199540746,
+          "suppress_level_db": -2.2428193100633007,
+          "boost_level_db": 1.0781534505683057
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "005-F",
+          "evaluated": "007-M",
+          "solo_sec": 3.82,
+          "assigned_power_fraction": 0.37468075199540746,
+          "suppress_level_db": -1.1554337139743622,
+          "boost_level_db": 0.5528756539588255
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "005-F",
+          "evaluated": "005-F",
+          "solo_sec": 26.6,
+          "assigned_power_fraction": 0.9192295185065043,
+          "suppress_level_db": -9.379161475900414,
+          "boost_level_db": 3.0192614630402432
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "005-F",
+          "evaluated": "001-M",
+          "solo_sec": 1.42,
+          "assigned_power_fraction": 0.9192295185065043,
+          "suppress_level_db": -0.07640205159305999,
+          "boost_level_db": 0.04146740101605702
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "005-F",
+          "evaluated": "002-M",
+          "solo_sec": 28.94,
+          "assigned_power_fraction": 0.9192295185065043,
+          "suppress_level_db": -0.059936660769158406,
+          "boost_level_db": 0.03328087600612622
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "005-F",
+          "evaluated": "004-M",
+          "solo_sec": 16.54,
+          "assigned_power_fraction": 0.9192295185065043,
+          "suppress_level_db": -0.26401865159612214,
+          "boost_level_db": 0.16282073461621394
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "005-F",
+          "evaluated": "006-F",
+          "solo_sec": 28.32,
+          "assigned_power_fraction": 0.9192295185065043,
+          "suppress_level_db": -0.42952215782160547,
+          "boost_level_db": 0.2863366915574372
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "005-F",
+          "evaluated": "007-M",
+          "solo_sec": 3.82,
+          "assigned_power_fraction": 0.9192295185065043,
+          "suppress_level_db": -0.10648865324611242,
+          "boost_level_db": 0.0592539409341296
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "006-F",
+          "evaluated": "006-F",
+          "solo_sec": 28.32,
+          "assigned_power_fraction": 0.3705803521457332,
+          "suppress_level_db": -2.5331435967754286,
+          "boost_level_db": 1.1755328730230223
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "006-F",
+          "evaluated": "001-M",
+          "solo_sec": 1.42,
+          "assigned_power_fraction": 0.3705803521457332,
+          "suppress_level_db": -0.8836741613346745,
+          "boost_level_db": 0.43757477482312523
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "006-F",
+          "evaluated": "002-M",
+          "solo_sec": 28.94,
+          "assigned_power_fraction": 0.3705803521457332,
+          "suppress_level_db": -1.2915075614225944,
+          "boost_level_db": 0.6312032529923279
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "006-F",
+          "evaluated": "004-M",
+          "solo_sec": 16.54,
+          "assigned_power_fraction": 0.3705803521457332,
+          "suppress_level_db": -1.2763251183137703,
+          "boost_level_db": 0.6093794067714784
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "006-F",
+          "evaluated": "005-F",
+          "solo_sec": 26.6,
+          "assigned_power_fraction": 0.3705803521457332,
+          "suppress_level_db": -1.7658057681795325,
+          "boost_level_db": 0.8173060704612901
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "006-F",
+          "evaluated": "007-M",
+          "solo_sec": 3.82,
+          "assigned_power_fraction": 0.3705803521457332,
+          "suppress_level_db": -0.9880558258435712,
+          "boost_level_db": 0.4893155851381017
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "006-F",
+          "evaluated": "006-F",
+          "solo_sec": 28.32,
+          "assigned_power_fraction": 0.5166920237588382,
+          "suppress_level_db": -3.1653324817244965,
+          "boost_level_db": 1.4891831859768643
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "006-F",
+          "evaluated": "001-M",
+          "solo_sec": 1.42,
+          "assigned_power_fraction": 0.5166920237588382,
+          "suppress_level_db": -0.5173916133446822,
+          "boost_level_db": 0.2654897821147654
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "006-F",
+          "evaluated": "002-M",
+          "solo_sec": 28.94,
+          "assigned_power_fraction": 0.5166920237588382,
+          "suppress_level_db": -0.3469984680871889,
+          "boost_level_db": 0.18652502883642536
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "006-F",
+          "evaluated": "004-M",
+          "solo_sec": 16.54,
+          "assigned_power_fraction": 0.5166920237588382,
+          "suppress_level_db": -1.0590374793615103,
+          "boost_level_db": 0.5155879951621458
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "006-F",
+          "evaluated": "005-F",
+          "solo_sec": 26.6,
+          "assigned_power_fraction": 0.5166920237588382,
+          "suppress_level_db": -1.6764130792930279,
+          "boost_level_db": 0.7996627806605221
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "006-F",
+          "evaluated": "007-M",
+          "solo_sec": 3.82,
+          "assigned_power_fraction": 0.5166920237588382,
+          "suppress_level_db": -1.264017096122556,
+          "boost_level_db": 0.6001098616195896
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "006-F",
+          "evaluated": "006-F",
+          "solo_sec": 28.32,
+          "assigned_power_fraction": 0.9260051055553636,
+          "suppress_level_db": -9.693507430348948,
+          "boost_level_db": 3.074545785706394
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "006-F",
+          "evaluated": "001-M",
+          "solo_sec": 1.42,
+          "assigned_power_fraction": 0.9260051055553636,
+          "suppress_level_db": -0.05234351943421919,
+          "boost_level_db": 0.02760365924494996
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "006-F",
+          "evaluated": "002-M",
+          "solo_sec": 28.94,
+          "assigned_power_fraction": 0.9260051055553636,
+          "suppress_level_db": -0.1003945558670438,
+          "boost_level_db": 0.07794015969524612
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "006-F",
+          "evaluated": "004-M",
+          "solo_sec": 16.54,
+          "assigned_power_fraction": 0.9260051055553636,
+          "suppress_level_db": -0.18238100421884992,
+          "boost_level_db": 0.10633853653461346
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "006-F",
+          "evaluated": "005-F",
+          "solo_sec": 26.6,
+          "assigned_power_fraction": 0.9260051055553636,
+          "suppress_level_db": -0.39530223746235194,
+          "boost_level_db": 0.28311382075469244
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "006-F",
+          "evaluated": "007-M",
+          "solo_sec": 3.82,
+          "assigned_power_fraction": 0.9260051055553636,
+          "suppress_level_db": -0.09757018710069974,
+          "boost_level_db": 0.05063004203936135
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "007-M",
+          "evaluated": "007-M",
+          "solo_sec": 3.82,
+          "assigned_power_fraction": 0.40298999206041203,
+          "suppress_level_db": -2.443493795035091,
+          "boost_level_db": 1.1013582950852618
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "007-M",
+          "evaluated": "001-M",
+          "solo_sec": 1.42,
+          "assigned_power_fraction": 0.40298999206041203,
+          "suppress_level_db": -2.387815693931522,
+          "boost_level_db": 1.0568382346423317
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "007-M",
+          "evaluated": "002-M",
+          "solo_sec": 28.94,
+          "assigned_power_fraction": 0.40298999206041203,
+          "suppress_level_db": -0.4904785251202803,
+          "boost_level_db": 0.2573465586938263
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "007-M",
+          "evaluated": "004-M",
+          "solo_sec": 16.54,
+          "assigned_power_fraction": 0.40298999206041203,
+          "suppress_level_db": -1.1607436045763317,
+          "boost_level_db": 0.5711992818551545
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "007-M",
+          "evaluated": "005-F",
+          "solo_sec": 26.6,
+          "assigned_power_fraction": 0.40298999206041203,
+          "suppress_level_db": -0.5688531058873396,
+          "boost_level_db": 0.29805028986422033
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "two_mics",
+          "selected": "007-M",
+          "evaluated": "006-F",
+          "solo_sec": 28.32,
+          "assigned_power_fraction": 0.40298999206041203,
+          "suppress_level_db": -0.5460738539478639,
+          "boost_level_db": 0.3007734259080428
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "007-M",
+          "evaluated": "007-M",
+          "solo_sec": 3.82,
+          "assigned_power_fraction": 0.6611392294090509,
+          "suppress_level_db": -3.1015675039722748,
+          "boost_level_db": 1.460738431258478
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "007-M",
+          "evaluated": "001-M",
+          "solo_sec": 1.42,
+          "assigned_power_fraction": 0.6611392294090509,
+          "suppress_level_db": -0.9754220178149943,
+          "boost_level_db": 0.4850126540334788
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "007-M",
+          "evaluated": "002-M",
+          "solo_sec": 28.94,
+          "assigned_power_fraction": 0.6611392294090509,
+          "suppress_level_db": -0.3083676971166474,
+          "boost_level_db": 0.16640175622447959
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "007-M",
+          "evaluated": "004-M",
+          "solo_sec": 16.54,
+          "assigned_power_fraction": 0.6611392294090509,
+          "suppress_level_db": -1.0217742659711742,
+          "boost_level_db": 0.5012023383098608
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "007-M",
+          "evaluated": "005-F",
+          "solo_sec": 26.6,
+          "assigned_power_fraction": 0.6611392294090509,
+          "suppress_level_db": -0.7614300132381797,
+          "boost_level_db": 0.3847140002860427
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_mics",
+          "selected": "007-M",
+          "evaluated": "006-F",
+          "solo_sec": 28.32,
+          "assigned_power_fraction": 0.6611392294090509,
+          "suppress_level_db": -0.7688015754158333,
+          "boost_level_db": 0.40321651271629405
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "007-M",
+          "evaluated": "007-M",
+          "solo_sec": 3.82,
+          "assigned_power_fraction": 0.9923952936389365,
+          "suppress_level_db": -15.827223995838498,
+          "boost_level_db": 3.31839904392653
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "007-M",
+          "evaluated": "001-M",
+          "solo_sec": 1.42,
+          "assigned_power_fraction": 0.9923952936389365,
+          "suppress_level_db": -0.10032372015021826,
+          "boost_level_db": 0.05845059968161367
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "007-M",
+          "evaluated": "002-M",
+          "solo_sec": 28.94,
+          "assigned_power_fraction": 0.9923952936389365,
+          "suppress_level_db": -0.054423241257244764,
+          "boost_level_db": 0.0343083182810539
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "007-M",
+          "evaluated": "004-M",
+          "solo_sec": 16.54,
+          "assigned_power_fraction": 0.9923952936389365,
+          "suppress_level_db": -0.16893549632587207,
+          "boost_level_db": 0.09797490322260079
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "007-M",
+          "evaluated": "005-F",
+          "solo_sec": 26.6,
+          "assigned_power_fraction": 0.9923952936389365,
+          "suppress_level_db": -0.16361141238931218,
+          "boost_level_db": 0.10520187839968623
+        },
+        {
+          "session": "L_R004S02C01",
+          "backend": "eight_with_prior",
+          "selected": "007-M",
+          "evaluated": "006-F",
+          "solo_sec": 28.32,
+          "assigned_power_fraction": 0.9923952936389365,
+          "suppress_level_db": -0.1495663189663424,
+          "boost_level_db": 0.09874056594609824
+        }
+      ]
+    }
+  ]
+}
