@@ -33,14 +33,14 @@ def db_ratio(a,b):
     return float(10*np.log10((a+1e-12)/(b+1e-12)))
 
 
-def evaluate(session, baseline, array, original, active, speakers, hop):
+def evaluate(session, variants, original, active, speakers, hop):
     count = active.sum(axis=0)
     summary = []
     for index, key in enumerate(speakers):
         solo = np.repeat(active[index] & (count==1),hop)
         if not solo.any():
             continue
-        for label,tracks in (("two_mics",baseline),("eight_mics",array)):
+        for label,tracks in variants.items():
             track_total = sum(level(track[solo]) for track in tracks.values())
             focus = remix(tracks,enhance=key)
             suppressed = remix(tracks,confuse=key)
@@ -62,10 +62,12 @@ def render(session,mix,regs,_turns,active,speakers,start,step):
     original = mix[0]
     two = separate(mix[[0,4]],{key:x[[0,4]] for key,x in regs.items()})
     full = separate(mix,regs)
-    for tracks in (two,full):
+    combined = separate(mix,regs,frame_prior=True)
+    variants = {"two_mics":two,"eight_mics":full,"eight_with_prior":combined}
+    for tracks in variants.values():
         np.testing.assert_allclose(sum(tracks.values()),original,atol=1e-8)
     hop = round(step*RATE)
-    score = evaluate(session,two,full,original,active,speakers,hop)
+    score = evaluate(session,variants,original,active,speakers,hop)
     width = round(32/step)
     count = active.sum(axis=0)
     best = None
@@ -78,7 +80,7 @@ def render(session,mix,regs,_turns,active,speakers,start,step):
             best = (quality,start_frame,solo)
     _,first,solo_lengths = best
     window = slice(first*hop,(first+width)*hop)
-    tracks = {p:x[window] for p,x in full.items()}
+    tracks = {p:x[window] for p,x in combined.items()}
     raw = original[window]
     beds = {p:confusion_track(x,[v for q,v in tracks.items() if q!=p])
             for p,x in tracks.items()}
