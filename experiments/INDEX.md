@@ -9,6 +9,6 @@
 | 全普通话三人 | [协议](three_mandarin/protocol.txt)、[运行结果](https://github.com/PEP-carboxylase-Rubisco/selective_hearing_project/actions/runs/46588902407) |
 | 普通话声母与鼻韵尾 | [结果与限制](mandarin_cues/RESULTS.md) |
 | 普通话关键词盲听 | [分组与评分说明](mandarin_listening/PROTOCOL.md) |
-| 普通话竞争音 | [合成与试听](phonetic_competitor/RESULTS.md)、[相对到达延迟实验](phonetic_competitor/LATENCY.md)、[逐项测量](phonetic_competitor/timing.csv) |
+| 普通话竞争音 | [合成与试听](phonetic_competitor/RESULTS.md)、[相对到达延迟实验](phonetic_competitor/LATENCY.md)、[逐项测量](phonetic_competitor/timing.csv)、[长句与真实会话](phonetic_competitor/CONTINUOUS.md) |
 
 新的运行产物先写入 results/。正式验收的说明和统计归档在这里，完整 WAV 与逐条表由对应 Actions 运行提供。Actions 下载链接有保留期限，可按对应提交重跑。

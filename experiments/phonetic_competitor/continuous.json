@@ -1,0 +1,60 @@
+{
+  "run": 46825700892,
+  "commit": "fef8986712190a6cb12a744c5dfa86e341842f8b",
+  "reports": [
+    {
+      "source": "A12_4.wav.mp3",
+      "transcript": "\\u5979 \\u770b\\u770b \\u591c \\u5df1 \\u5f88 \\u6df1 \\u767d\\u5929 \\u7684 \\u708e\\u70ed \\u5df2 \\u7ed9 \\u591c \\u51c9 \\u5439\\u6563 \\u5429\\u5490 \\u5927\\u5bb6 \\u5404\\u81ea \\u5b89\\u606f \\u660e\\u5929 \\u7ee7\\u7eed \\u73a9\\u4e50",
+      "seconds": 7.487625,
+      "events": 2,
+      "masked_seconds": 0.4,
+      "duty_total": 0.05342147877330929,
+      "gain": 1.1784935327669421,
+      "local_smr_db": 4.436974992327127,
+      "full_mix_masker_db": -23.25895529133039
+    },
+    {
+      "source": "A12_5.wav.mp3",
+      "transcript": "\\u6709 \\u4e00\\u5bb6 \\u4e2a\\u4f53 \\u5236\\u54c1\\u5382 \\u672c\\u8be5 \\u7528 \\u5b8c\\u6574 \\u7684 \\u578b\\u6750 \\u751f\\u4ea7 \\u95e8\\u7a97 \\u5374 \\u7528 \\u534a\\u622a \\u6750 \\u6253\\u7ed3 \\u51d1\\u5408",
+      "seconds": 6.090875,
+      "events": 2,
+      "masked_seconds": 0.37,
+      "duty_total": 0.06074660865639173,
+      "gain": 1.5658484028613477,
+      "local_smr_db": 4.436974992327127,
+      "full_mix_masker_db": -25.5500252434176
+    },
+    {
+      "source": "L_R004S01C01",
+      "start_s": 1934,
+      "target_speaker": "005-F",
+      "speakers_with_solo_turns": 4,
+      "overlap_fraction": 0.0265,
+      "pause_fraction": 0.10833333333333334,
+      "changes_outside_target_solo": 0,
+      "seconds": 120,
+      "events": 5,
+      "masked_seconds": 0.79,
+      "duty_total": 0.006583333333333333,
+      "gain": 5.257509591907918,
+      "local_smr_db": 4.436974992327127,
+      "full_mix_masker_db": -32.98166231553833
+    },
+    {
+      "source": "L_R004S02C01",
+      "start_s": 626,
+      "target_speaker": "002-M",
+      "speakers_with_solo_turns": 6,
+      "overlap_fraction": 0.054,
+      "pause_fraction": 0.06566666666666666,
+      "changes_outside_target_solo": 0,
+      "seconds": 120,
+      "events": 5,
+      "masked_seconds": 0.74,
+      "duty_total": 0.006166666666666667,
+      "gain": 6.893793734278527,
+      "local_smr_db": 4.436974992327127,
+      "full_mix_masker_db": -34.05850029911006
+    }
+  ]
+}
