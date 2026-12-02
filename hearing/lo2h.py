@@ -9,6 +9,7 @@ import sys
 import numpy as np
 from scipy.io import wavfile
 from .masking import selective_mix
+from .channel_control import remix
 
 UPSTREAM = Path(__file__).resolve().parents[1]/'external'/'LookOnceToHear'
 
@@ -44,7 +45,8 @@ def main():
     for sub in [enroll, split]:
         sub.add_argument('registry', type=Path)
     split.add_argument('out', type=Path)
-    split.add_argument('--target', required=True)
+    split.add_argument('--target', help='Speaker ID to confuse')
+    split.add_argument('--enhance', help='Speaker ID to enhance')
     args = parser.parse_args()
     model = network('embed' if args.command=='enroll' else 'tsh',args.runs)
     import torch
@@ -65,10 +67,15 @@ def main():
             vector = torch.from_numpy(np.load(file, allow_pickle=False)).float().reshape(1,1,256)
             # Preserve one common listening ear across registered targets.
             channels[file.stem] = model(x, vector)[0,0].numpy()
-        attenuated, masked = selective_mix(channels, args.target)
+        try:
+            controlled = remix(channels,confuse=args.target,enhance=args.enhance)
+        except ValueError as error:
+            parser.error(str(error))
         args.out.mkdir(parents=True,exist_ok=True)
         outputs = {f'channel_{k}': v for k,v in channels.items()}
-        outputs.update(attenuated=attenuated, masked=masked)
+        if args.target is not None:
+            outputs["attenuated"], outputs["masked"] = selective_mix(channels, args.target)
+        outputs["controlled"] = controlled
         gain = .95/max(1.,max(np.max(abs(y)) for y in outputs.values()))
         for key,y in outputs.items():
             wavfile.write(args.out/(key+'.wav'),16000,(y*gain*32767).round().astype('<i2'))

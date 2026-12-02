@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多人对话 · 人物声道</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f1e9;color:#192e29;font:18px/1.5 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:clamp(20px,7vw,72px)}h1{font-size:clamp(32px,6vw,65px);letter-spacing:-.05em;line-height:1.1;margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0}label{display:block}select,button{font:inherit;color:inherit;border:1px solid #658478;border-radius:8px;background:white;padding:10px}select{display:block;width:100%;margin-top:6px}.actions{display:flex;gap:10px;flex-wrap:wrap}button{cursor:pointer}button.primary{background:#244b42;color:white}small{color:#496158}@media(max-width:650px){.grid{grid-template-columns:1fr}}
+</style>
+<main>
+<h1>多人对话的人物声道</h1>
+<p>选一个人物降低清晰度，再选另一位加强。每次播放都从同一处开始。</p>
+<div class="grid">
+<label>录音<select id="session"></select></label>
+<label>混淆人物<select id="confuse"></select></label>
+<label>加强人物<select id="enhance"></select></label>
+</div>
+<div class="actions">
+<button id="original">播放原混合</button>
+<button id="controlled" class="primary">播放处理后</button>
+<button id="solo">单听选中声道</button>
+<button id="stop">停止</button>
+</div>
+<p id="status" aria-live="polite"></p>
+<small>AISHELL-4 实录摘录，CC BY-SA 4.0。录音经声道处理和混音。</small>
+</main>
+<script>
+const data = __DEMO_AUDIO__;
+const select = id => document.querySelector('#'+id);
+const session = select('session');
+const confuse = select('confuse');
+const enhance = select('enhance');
+const status = select('status');
+let context;
+let current = [];
+let request = 0;
+const cache = new Map();
+for (const [index, key] of Object.keys(data).entries()) session.add(new Option('会话 '+(index+1),key));
+function speakers() {
+  stop();
+  for (const field of [confuse,enhance]) {
+    field.replaceChildren(new Option('关闭',''));
+    for(const person of data[session.value].speakers) field.add(new Option(person,person));
+  }
+  status.textContent = '请选择人物，或先播放原混合。';
+}
+function stop() {
+  request++;
+  for (const source of current) source.stop();
+  current = [];
+}
+function decode(encoded) {
+  if(!cache.has(encoded)) {
+    const bytes = Uint8Array.from(atob(encoded), c=>c.charCodeAt(0));
+    cache.set(encoded,context.decodeAudioData(bytes.buffer).catch(error=>{
+      cache.delete(encoded);
+      throw error;
+    }));
+  }
+  return cache.get(encoded);
+}
+async function play(mode) {
+  stop();
+  const id = request;
+  const row = data[session.value], hide = confuse.value, raise = enhance.value;
+  if (mode==='controlled' && hide && hide===raise) {
+    status.textContent = '请选择两个不同的人物。';
+    return;
+  }
+  const solo = raise || hide;
+  if(mode==='solo' && !solo) {
+    status.textContent = '请先选一个人物。';
+    return;
+  }
+  try {
+    context ||= new AudioContext();
+    await context.resume();
+    let layers = mode==='solo' ? [[row.tracks[solo],1]] : [[row.original,1]];
+    if(mode==='controlled') {
+      if(hide) layers.push([row.tracks[hide],-.96],[row.beds[hide],1]);
+      if(raise) layers.push([row.tracks[raise],.50]);
+    }
+    const buffers = await Promise.all(layers.map(([audio])=>decode(audio)));
+    if(id!==request) return;
+    const start = context.currentTime+.05;
+    buffers.forEach((buffer,i)=>{
+      const source=context.createBufferSource();
+      const gain=context.createGain();
+      source.buffer=buffer;
+      gain.gain.value=layers[i][1];
+      source.connect(gain).connect(context.destination);
+      source.onended=()=>{current=current.filter(node=>node!==source)};
+      current.push(source);
+      source.start(start);
+    });
+    status.textContent = mode==='original'?'播放原混合':mode==='solo'?'单听 '+solo:
+      '处理后 · 混淆 '+(hide||'关闭')+' · 加强 '+(raise||'关闭');
+  } catch(error) {
+    if(id===request) status.textContent='音频播放失败，请使用随附的对照 WAV。';
+  }
+}
+session.onchange=speakers;
+for(const mode of ['original','controlled','solo']) select(mode).onclick=()=>play(mode);
+select('stop').onclick=()=>{stop();status.textContent='已停止';};
+speakers();
+</script>
+</html>

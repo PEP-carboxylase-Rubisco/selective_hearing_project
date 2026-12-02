@@ -1,7 +1,7 @@
 Historical experiment. Code and input recordings are archived at https://github.com/PEP-carboxylase-Rubisco/selective_hearing_project/tree/1bc62920c54c19049e26e2ea46680e3efc5002c8 . The latest script uses Mandarin-only data.
 Dependencies: numpy, scipy, ffmpeg. Outputs: results/three_speakers.
 A: Chen Wang, Mandarin isolated tones. B: Yue Tan, Mandarin words. C: FSDD jackson,
-English digits. Attribution in data/tone_pilot, data/channel_pilot and the archived third_voice/ directory.
+English digits. Attribution in data/tone_pilot, data/channel_pilot and the credits below.
 Rendered audio derivatives distributed under CC BY-SA (FSDD: version 4.0).
 Each spatial enrollment uses the first item for that person; other items form the
 mixture. Six fixed-position simulations rotate three people between three seats.
@@ -23,3 +23,8 @@ python -m hearing.lo2h enroll Alice alice_enroll.wav registry/
 python -m hearing.lo2h split three_people.wav registry/ results/neural --target Bob
 Each channel is the left-ear estimate for that ID. Missing checkpoints stop processing.
 Upstream weight availability: https://github.com/vb000/LookOnceToHear/issues/11
+
+Speaker jackson, Free Spoken Digit Dataset (FSDD), Jakobovski and contributors.
+https://github.com/Jakobovski/free-spoken-digit-dataset/tree/master/recordings
+Original WAVs: 0_jackson_0.wav, 1_jackson_0.wav, 2_jackson_0.wav.
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/

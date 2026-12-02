@@ -29,7 +29,7 @@ def download(folder, name):
     return path
 
 
-def run(session, render=None):
+def run(session, render=None, *, all_microphones=False):
     annotation = download("TextGrid",session+".rttm")
     turns = []
     for line in annotation.read_text().splitlines():
@@ -64,12 +64,13 @@ def run(session, render=None):
     audio = download("wav",session+".flac")
 
     def read(seconds,length):
+        routing = [] if all_microphones else ["-af","pan=stereo|c0=c0|c1=c4"]
         raw = subprocess.check_output(["ffmpeg","-v","error","-ss",str(seconds),"-i",str(audio),
-            "-t",str(length),"-af","pan=stereo|c0=c0|c1=c4","-ar",str(RATE),"-f","f32le","-"])
-        return np.frombuffer(raw,"<f4").reshape(-1,2).T.astype(float)
+            "-t",str(length),*routing,"-ar",str(RATE),"-f","f32le","-"])
+        return np.frombuffer(raw,"<f4").reshape(-1,8 if all_microphones else 2).T.astype(float)
 
     mix = read(start*step,duration)
-    assert mix.shape==(2,round(duration*RATE))
+    assert mix.shape==(8 if all_microphones else 2,round(duration*RATE))
     # Use only exclusive labeled turns outside the test window for registration.
     regs = {}
     for i,p in enumerate(speakers):
