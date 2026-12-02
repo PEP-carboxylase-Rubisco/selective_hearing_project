@@ -2,7 +2,7 @@ from pathlib import Path
 import csv
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SEARCH_ROOTS = [ROOT / "data" / "thchs30", ROOT / "data" / "mandarin"]
 OUT = ROOT / "data" / "audio_manifest.csv"
 

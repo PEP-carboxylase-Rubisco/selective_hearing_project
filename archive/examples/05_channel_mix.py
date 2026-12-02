@@ -10,7 +10,7 @@ import numpy as np
 from scipy.io import wavfile
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 MIX_DIR = PROJECT_ROOT / "data" / "mixtures"
 RESULTS_DIR = PROJECT_ROOT / "results" / "channels"
 

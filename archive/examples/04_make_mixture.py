@@ -1,7 +1,7 @@
 """生成双人混合语音，作为语音分离和人物频道的第一组实验数据。
 
 用法：
-    python src/04_make_mixture.py
+    python archive/examples/04_make_mixture.py
 
 需要准备：
     data/raw/speaker_A/001.wav
@@ -16,7 +16,7 @@ import numpy as np
 from scipy.io import wavfile
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 RAW_DIR = PROJECT_ROOT / "data" / "raw"
 MIX_DIR = PROJECT_ROOT / "data" / "mixtures"
 SAMPLE_RATE = 16_000

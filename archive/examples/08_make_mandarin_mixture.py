@@ -15,7 +15,7 @@ import soundfile as sf
 from scipy.signal import resample_poly
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "data" / "mandarin" / "manifest.csv"
 OUTPUT = ROOT / "data" / "mixtures"
 TARGET_RATE = 16_000
@@ -52,7 +52,7 @@ def write_wav(path: Path, signal: np.ndarray) -> None:
 def main() -> None:
     if not MANIFEST.exists():
         raise FileNotFoundError(
-            f"{MANIFEST} is missing. Run scripts/download_mandarin_data.py first."
+            f"{MANIFEST} is missing. Run archive/aishell/download_mandarin_data.py first."
         )
 
     speakers: dict[str, list[Path]] = defaultdict(list)

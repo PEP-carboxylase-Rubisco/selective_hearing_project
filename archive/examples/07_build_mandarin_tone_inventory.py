@@ -1,4 +1,4 @@
-"""Summarize Mandarin tone-bearing units from resource_aishell/lexicon.txt.
+"""Summarize Mandarin tone-bearing units from archive/aishell/lexicon.txt.
 
 This uses the pronunciation resource already present in the repository. It
 does not synthesize speech. The output is a small CSV that documents which tone
@@ -14,8 +14,8 @@ from collections import Counter
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1]
-LEXICON = ROOT / "resource_aishell" / "lexicon.txt"
+ROOT = Path(__file__).resolve().parents[2]
+LEXICON = ROOT / "archive" / "aishell" / "lexicon.txt"
 OUTPUT = ROOT / "data" / "mandarin_tone_inventory.csv"
 TONE_PATTERN = re.compile(r"([a-zü]+)([1-5])$", re.IGNORECASE)
 

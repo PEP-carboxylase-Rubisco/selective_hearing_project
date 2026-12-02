@@ -1,7 +1,7 @@
 % Four recorded tones, fixed versus inverted F0 with identical synthesis.
 here = fileparts(mfilename('fullpath'));
 addpath(here);
-root = fileparts(here);
+root = fileparts(fileparts(here));
 out = fullfile(root,'results','ma_pilot');
 if ~isfolder(out), mkdir(out); end
 for tone = 1:4

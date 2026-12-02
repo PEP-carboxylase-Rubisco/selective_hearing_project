@@ -6,7 +6,7 @@
 clear; close all; clc;
 
 matlabDir = fileparts(mfilename('fullpath'));
-projectRoot = fileparts(matlabDir);
+projectRoot = fileparts(fileparts(matlabDir));
 addpath(matlabDir);
 
 outputDir = fullfile(projectRoot, 'results', 'mandarin_phonetic_masking');

@@ -20,7 +20,7 @@ signal = envelope * (
 
 signal = signal / np.max(np.abs(signal)) * 0.8
 
-project_root = Path(__file__).resolve().parents[1]
+project_root = Path(__file__).resolve().parents[2]
 results_dir = project_root / "results"
 results_dir.mkdir(exist_ok=True)
 

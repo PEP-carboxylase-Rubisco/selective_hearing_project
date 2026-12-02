@@ -3,6 +3,9 @@ __pycache__/
 .venv/
 .env
 data/mandarin/
+data/thchs30/
+data/audio_manifest.csv
+data/mandarin_tone_inventory.csv
 data/raw/
 data/mixtures/
 results/

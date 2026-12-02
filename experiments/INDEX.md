@@ -2,7 +2,7 @@
 
 | 实验 | 成果 |
 |---|---|
-| 音频基础 | [生成脚本](../src/01_audio_basics.py)、[历史测试音与声谱图](https://github.com/PEP-carboxylase-Rubisco/selective_hearing_project/tree/8446585e118069a02dbe94f0f500f58ef5ac9141/experiments/audio_basics) |
+| 音频基础 | [生成脚本](../archive/examples/01_audio_basics.py)、[历史测试音与声谱图](https://github.com/PEP-carboxylase-Rubisco/selective_hearing_project/tree/8446585e118069a02dbe94f0f500f58ef5ac9141/experiments/audio_basics) |
 | 真人普通话四声 | [12 个刺激、信掩比验收与听辨页](ma_pilot/) |
 | 双人双麦克风 | [24 个声道评分](stereo_channel_pilot/scores.csv) |
 | 早期混语种三人验证 | [评分与协议](legacy_mixed_language/) |

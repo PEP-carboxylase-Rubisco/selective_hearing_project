@@ -3,12 +3,12 @@
 clear; close all; clc;
 
 matlabDir = fileparts(mfilename('fullpath'));
-projectRoot = fileparts(matlabDir);
+projectRoot = fileparts(fileparts(matlabDir));
 resultDir = fullfile(projectRoot, 'results', 'mandarin_phonetic_masking');
 featurePath = fullfile(resultDir, 'prosody_features.mat');
 
 if ~isfile(featurePath)
-    error('Run matlab/run_mandarin_masking.m before this script.');
+    error('Run archive/matlab/run_mandarin_masking.m before this script.');
 end
 
 load(featurePath, 'features', 'fs', 'inputPath');

@@ -1,4 +1,0 @@
-# Dependencies for scripts/download_mandarin_data.py
-datasets>=2.18
-numpy>=1.24
-soundfile>=0.12

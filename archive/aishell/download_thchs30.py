@@ -2,7 +2,7 @@ from pathlib import Path
 from urllib.request import urlretrieve
 import tarfile
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'data' / 'thchs30'
 ARCHIVE = DATA / 'data_thchs30.tgz'
 URL = 'https://www.openslr.org/resources/18/data_thchs30.tgz'

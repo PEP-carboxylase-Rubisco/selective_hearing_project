@@ -30,11 +30,4 @@ python -m hearing.lo2h --runs /path/to/runs split meeting.wav registry/ results/
 
 运行 `python scripts/dialogue_channel_demo.py` 复现阵列版，依赖 Python 3.11、numpy、scipy、scikit-learn 和 ffmpeg。输出位于 results/dialogue_channel_demo。
 
-## 目录检查
-
-- data 和 resource_aishell 保存可复现录音、词典、说话人资料和出处。当前及历史实验仍引用这些内容。
-- external/LookOnceToHear 保存模型、训练配置和数据准备依赖，后续接权重需要这些文件。
-- matlab 是已记录在项目说明中的分析路线。src 是早期学习脚本和数据索引入口。
-- experiments 下保留实验协议和评分。历史混语种实验的署名合并到协议，单独的 third_voice 子目录已移除。
-
 素材为 AISHELL-4，Fu 等，Interspeech 2021。使用既有实录生成处理片段，音频按 CC BY-SA 4.0 分发。[语料出处](https://openslr.org/111/)
