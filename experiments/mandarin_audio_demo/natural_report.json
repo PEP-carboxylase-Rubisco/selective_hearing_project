@@ -1,0 +1,358 @@
+{
+  "session": "S_R003S02C01",
+  "interval": [
+    1561.78,
+    1578.78
+  ],
+  "people": {
+    "A": "001-M",
+    "B": "005-M",
+    "C": "004-F"
+  },
+  "boost_db": 4.5,
+  "reference_microphone": 4,
+  "single_transition": [
+    2.88,
+    3.04
+  ],
+  "single_exact_tail": true,
+  "max_scored_overlap_s": 0.12,
+  "cer": {
+    "single": {
+      "single_original": {
+        "edits": 0,
+        "chars": 32,
+        "turns": 1
+      },
+      "single_masked": {
+        "edits": 32,
+        "chars": 32,
+        "turns": 1
+      }
+    },
+    "A": {
+      "dialogue_original": {
+        "edits": 5,
+        "chars": 26,
+        "turns": 2
+      },
+      "dialogue_A": {
+        "edits": 39,
+        "chars": 26,
+        "turns": 2
+      },
+      "no_boost_A": {
+        "edits": 37,
+        "chars": 26,
+        "turns": 2
+      },
+      "no_carrier_A": {
+        "edits": 25,
+        "chars": 26,
+        "turns": 2
+      },
+      "dialogue_B": {
+        "edits": 5,
+        "chars": 26,
+        "turns": 2
+      },
+      "no_boost_B": {
+        "edits": 6,
+        "chars": 26,
+        "turns": 2
+      },
+      "no_carrier_B": {
+        "edits": 5,
+        "chars": 26,
+        "turns": 2
+      },
+      "dialogue_C": {
+        "edits": 4,
+        "chars": 26,
+        "turns": 2
+      },
+      "no_boost_C": {
+        "edits": 5,
+        "chars": 26,
+        "turns": 2
+      },
+      "no_carrier_C": {
+        "edits": 5,
+        "chars": 26,
+        "turns": 2
+      }
+    },
+    "B": {
+      "dialogue_original": {
+        "edits": 3,
+        "chars": 12,
+        "turns": 2
+      },
+      "dialogue_A": {
+        "edits": 4,
+        "chars": 12,
+        "turns": 2
+      },
+      "no_boost_A": {
+        "edits": 4,
+        "chars": 12,
+        "turns": 2
+      },
+      "no_carrier_A": {
+        "edits": 2,
+        "chars": 12,
+        "turns": 2
+      },
+      "dialogue_B": {
+        "edits": 12,
+        "chars": 12,
+        "turns": 2
+      },
+      "no_boost_B": {
+        "edits": 12,
+        "chars": 12,
+        "turns": 2
+      },
+      "no_carrier_B": {
+        "edits": 12,
+        "chars": 12,
+        "turns": 2
+      },
+      "dialogue_C": {
+        "edits": 3,
+        "chars": 12,
+        "turns": 2
+      },
+      "no_boost_C": {
+        "edits": 4,
+        "chars": 12,
+        "turns": 2
+      },
+      "no_carrier_C": {
+        "edits": 3,
+        "chars": 12,
+        "turns": 2
+      }
+    },
+    "C": {
+      "dialogue_original": {
+        "edits": 4,
+        "chars": 22,
+        "turns": 2
+      },
+      "dialogue_A": {
+        "edits": 6,
+        "chars": 22,
+        "turns": 2
+      },
+      "no_boost_A": {
+        "edits": 5,
+        "chars": 22,
+        "turns": 2
+      },
+      "no_carrier_A": {
+        "edits": 5,
+        "chars": 22,
+        "turns": 2
+      },
+      "dialogue_B": {
+        "edits": 5,
+        "chars": 22,
+        "turns": 2
+      },
+      "no_boost_B": {
+        "edits": 5,
+        "chars": 22,
+        "turns": 2
+      },
+      "no_carrier_B": {
+        "edits": 5,
+        "chars": 22,
+        "turns": 2
+      },
+      "dialogue_C": {
+        "edits": 25,
+        "chars": 22,
+        "turns": 2
+      },
+      "no_boost_C": {
+        "edits": 25,
+        "chars": 22,
+        "turns": 2
+      },
+      "no_carrier_C": {
+        "edits": 22,
+        "chars": 22,
+        "turns": 2
+      }
+    }
+  },
+  "output_rms_dbfs": {
+    "single_original": -20.819438017547483,
+    "single_masked": -23.98660829605945,
+    "dialogue_original": -24.64973697802555,
+    "dialogue_A": -25.1497301406701,
+    "no_boost_A": -26.952034216897204,
+    "no_carrier_A": -25.149729966118816,
+    "dialogue_B": -25.1497289861212,
+    "no_boost_B": -26.15793130516164,
+    "no_carrier_B": -25.149726027643663,
+    "dialogue_C": -25.14972830770674,
+    "no_boost_C": -25.676176145092885,
+    "no_carrier_C": -25.149724088511665
+  },
+  "turn_levels": {
+    "A": {
+      "A": {
+        "vs_original_db": -16.464574983380782,
+        "presence_vs_original_db": -11.919203374224367
+      },
+      "B": {
+        "vs_original_db": 1.5299742890195092,
+        "presence_vs_original_db": 4.981418252367394
+      },
+      "C": {
+        "vs_original_db": 3.5839339992703074,
+        "presence_vs_original_db": 4.399148003314448
+      }
+    },
+    "B": {
+      "A": {
+        "vs_original_db": 0.8426222696046068,
+        "presence_vs_original_db": 3.62271054697875
+      },
+      "B": {
+        "vs_original_db": -12.676606743756466,
+        "presence_vs_original_db": -5.051165738207718
+      },
+      "C": {
+        "vs_original_db": 3.1843491576073313,
+        "presence_vs_original_db": 4.119695538439066
+      }
+    },
+    "C": {
+      "A": {
+        "vs_original_db": 0.6949388890463077,
+        "presence_vs_original_db": 3.479992480872944
+      },
+      "B": {
+        "vs_original_db": 1.0983992751984604,
+        "presence_vs_original_db": 4.2785067408437225
+      },
+      "C": {
+        "vs_original_db": -13.735898338348719,
+        "presence_vs_original_db": -19.687399866725084
+      }
+    }
+  },
+  "replacement_clips": {
+    "single": [
+      {
+        "start": 0.6539375,
+        "end": 2.8690625,
+        "donor_asr": "林峦更是绿的鲜活秀媚"
+      }
+    ],
+    "A": [
+      {
+        "start": 0.0,
+        "end": 1.906625,
+        "donor_asr": "的大人还花不到二百呢你给孩子二"
+      },
+      {
+        "start": 1.906625,
+        "end": 3.794,
+        "donor_asr": "还花不到二百呢你给孩子二百"
+      },
+      {
+        "start": 4.469375,
+        "end": 4.950625,
+        "donor_asr": "家长都要"
+      },
+      {
+        "start": 5.1815,
+        "end": 5.8438125,
+        "donor_asr": "还花不到二百"
+      },
+      {
+        "start": 5.89225,
+        "end": 6.2833125,
+        "donor_asr": "爸爸妈妈"
+      },
+      {
+        "start": 6.9895,
+        "end": 9.949125,
+        "donor_asr": "你可以你可以多要不是多要少给就"
+      },
+      {
+        "start": 11.792,
+        "end": 12.1419375,
+        "donor_asr": "人还花不到"
+      }
+    ],
+    "B": [
+      {
+        "start": 3.69725,
+        "end": 4.5923125,
+        "donor_asr": "啊这你像我"
+      },
+      {
+        "start": 4.8334375,
+        "end": 5.295375,
+        "donor_asr": "至二十分钟坚"
+      },
+      {
+        "start": 5.768125,
+        "end": 6.132625,
+        "donor_asr": "二十分钟坚持"
+      },
+      {
+        "start": 6.164125,
+        "end": 7.102125,
+        "donor_asr": "他就他就是反而不"
+      },
+      {
+        "start": 9.9731875,
+        "end": 10.9800625,
+        "donor_asr": "他就他就是反而不是"
+      },
+      {
+        "start": 15.422125,
+        "end": 16.6116875,
+        "donor_asr": "啊这你像我们"
+      }
+    ],
+    "C": [
+      {
+        "start": 1.6773125,
+        "end": 1.97775,
+        "donor_asr": "这个毛病"
+      },
+      {
+        "start": 3.3476875,
+        "end": 3.7825625,
+        "donor_asr": "得挺严重"
+      },
+      {
+        "start": 5.7330625,
+        "end": 5.9973125,
+        "donor_asr": "个毛病现"
+      },
+      {
+        "start": 10.7169375,
+        "end": 13.1094375,
+        "donor_asr": "挺严重的也可能就是因为这个这个"
+      },
+      {
+        "start": 13.12075,
+        "end": 15.524625,
+        "donor_asr": "我觉得挺严重的也可能就是因为这个"
+      },
+      {
+        "start": 16.3614375,
+        "end": 17.0,
+        "donor_asr": "是有这个毛"
+      }
+    ]
+  }
+}

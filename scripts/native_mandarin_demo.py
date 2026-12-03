@@ -72,14 +72,14 @@ def enrollment(session, path, *, people=PEOPLE, start_at=START, end_at=END):
     return chosen
 
 
-def references(spans, *, people=PEOPLE, start_at=START, end_at=END):
+def references(spans, *, people=PEOPLE, start_at=START, end_at=END, max_overlap=.020):
     labels = {v: k for k, v in people.items()}
     for start, end, person, text in sorted(spans):
         if not (start_at <= start < end <= end_at and person in labels and len(text) >= 4):
             continue
         overlap = max((min(end, b)-max(start, a) for a, b, speaker, _ in spans
                        if speaker != person), default=0)
-        if overlap <= .020:
+        if overlap <= max_overlap:
             yield labels[person], start, end, text
 
 

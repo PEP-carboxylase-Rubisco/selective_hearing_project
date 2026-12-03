@@ -13,16 +13,17 @@ from native_mandarin_demo import (
     measure, normalize, read_audio, recognize, references, separate, summaries, turns,
 )
 from hearing.mandarin_replacement import (
-    band, limit, match_opening, presentation_mix, resynthesize, resynthesize_phrases, soften, syllables,
+    band, continuous_bank, continuous_replacement, estimated_runs, limit, match_opening,
+    presentation_mix, resynthesize, soften, syllables,
 )
 
-OUT = Path("results/mandarin_audio_short")
-SESSION = "M_R003S04C01"
-START, END = 1184.02, 1203.56
-PEOPLE = {"A": "003-F", "B": "001-M", "C": "004-F"}
+OUT = Path("results/mandarin_audio_natural")
+SESSION = "S_R003S02C01"
+START, END = 1561.78, 1578.78
+PEOPLE = {"A": "001-M", "B": "005-M", "C": "004-F"}
 REFERENCE_MIC = 4
 SINGLE_TRANSITION = (2.88, 3.04)
-OPENING_PHRASES = ((0.0, 1.51), (1.51, 2.88))
+MAX_SCORE_OVERLAP = .12
 FILES = {
     "single_original": "01_single_original",
     "single_masked": "02_single_mandarin_masked",
@@ -115,19 +116,18 @@ def evaluate_boost(variants, clips, people):
 
 def build(asr, output, boost_db, tail_reference=None):
     score = []
-    coverage = {}
+    donors_used = {}
     directory = Path("data/mandarin_sentences/A11")
     original = decode_mono(directory/"A11_2.wav.mp3")
     donors = [decode_mono(directory/f"A11_{i}.wav.mp3") for i in (0, 1)]
     slots = annotations(asr, original)
     bank = [(x, annotations(asr, x)) for x in donors]
-    carrier, old_units = resynthesize(original, slots, bank, 25, smooth=True)
-    opening, new_units = resynthesize_phrases(original, slots, bank, OPENING_PHRASES)
-    selected = [x for x in new_units if x["sample"] < SINGLE_TRANSITION[0]*RATE]
-    selected.extend(x for x in old_units if x["sample"] >= SINGLE_TRANSITION[0]*RATE)
-    if not selected:
-        raise RuntimeError("No single-speaker replacements")
-    coverage["single"] = dict(asr_slots=len(slots), replaced=selected)
+    carrier, _ = resynthesize(original, slots, bank, 25, smooth=True)
+    start = min(slot.start for slot in slots)
+    stop = round(SINGLE_TRANSITION[0]*RATE)
+    opening, donors_used["single"] = continuous_replacement(
+        original, [(start, stop)], continuous_bank(bank),
+        avoid="".join(slot.char for slot in slots if slot.start < stop))
     ref = normalize((directory/"A11_2.wav.trn").read_text(encoding="utf-8").splitlines()[0])
     # In the single-speaker file the selected track is the input itself.
     # Keep the sample-aligned negative original implicit: original - original is zero.
@@ -155,46 +155,40 @@ def build(asr, output, boost_db, tail_reference=None):
                       frame_prior=True, prior_weight=4.5)
     np.testing.assert_allclose(sum(tracks.values()), mix[0], atol=1e-8)
     variants = {"dialogue_original": mix[0]}
-    for index, (key, track) in enumerate(tracks.items()):
+    for key, track in tracks.items():
         others = [x for person, x in tracks.items() if person != key]
-        slots = annotations(asr, track)
         bank = [(clip[0], annotations(asr, clip[0])) for clip in regs[key]]
-        carrier, selected = resynthesize(track, slots, bank, 80+index, smooth=True, gentle=True)
-        if not selected:
-            raise RuntimeError(f"No replacements for speaker {key}")
-        coverage[key] = dict(asr_slots=len(slots), replaced=selected)
-        mixed, no_boost, no_carrier = presentation_mix(mix[0], track, others, carrier, boost_db)
+        carrier, donors_used[key] = continuous_replacement(
+            track, estimated_runs(track, others), continuous_bank(bank))
+        if not donors_used[key]:
+            raise RuntimeError(f"No natural replacement clips for speaker {key}")
+        mixed, no_boost, no_carrier = presentation_mix(
+            mix[0], track, others, carrier, boost_db, coherent=True)
         variants[f"dialogue_{key}"] = mixed
         variants[f"no_boost_{key}"] = no_boost
         variants[f"no_carrier_{key}"] = no_carrier
     clips = list(references(list(turns(download("TextGrid", SESSION+".TextGrid"))),
-                            people=PEOPLE, start_at=START, end_at=END))
+                            people=PEOPLE, start_at=START, end_at=END,
+                            max_overlap=MAX_SCORE_OVERLAP))
     if {person for person, *_ in clips} != PEOPLE.keys():
         raise RuntimeError("New recording needs reference speech from all three people")
     quieter_dynamics(variants, mix[0])
     levels.update(render_case(asr, score, variants, clips, "dialogue", output))
-    replacement = {key: {"asr_slots": value["asr_slots"], "replaced": len(value["replaced"])}
-                   for key, value in coverage.items()}
     report = dict(session=SESSION, interval=[START, END], people=PEOPLE, boost_db=boost_db,
         reference_microphone=REFERENCE_MIC, single_transition=SINGLE_TRANSITION,
         single_exact_tail=tail_reference is not None,
+        max_scored_overlap_s=MAX_SCORE_OVERLAP,
         cer=summaries(score), output_rms_dbfs=levels,
         turn_levels=evaluate_boost(variants, clips, PEOPLE),
-        replacement=replacement)
+        replacement_clips=donors_used)
     (output/"report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2)+"\n",
                                       encoding="utf-8")
     with (output/"asr.csv").open("w", encoding="utf-8-sig", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=score[0], lineterminator="\n")
         writer.writeheader()
         writer.writerows(score)
-    edits = [dict(speaker=key, **item) for key, value in coverage.items() for item in value["replaced"]]
-    with (output/"phonetic_edits.csv").open("w", encoding="utf-8-sig", newline="") as stream:
-        fields = list(dict.fromkeys(k for item in edits for k in item))
-        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(edits)
-    for key, value in coverage.items():
-        print(key, len(value["replaced"]), "/", value["asr_slots"], "syllables replaced")
+    for key, value in donors_used.items():
+        print(key, len(value), "continuous donor clips")
     print(json.dumps(report["turn_levels"], indent=2))
     for key, values in report["cer"].items():
         print(key, ", ".join(f"{name}: {row['edits']}/{row['chars']}" for name, row in values.items()))

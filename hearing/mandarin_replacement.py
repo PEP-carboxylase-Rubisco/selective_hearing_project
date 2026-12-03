@@ -271,6 +271,84 @@ def resynthesize_phrases(target, slots, recordings, phrase_ranges):
     return carrier, edited
 
 
+def continuous_bank(recordings, lengths=(.55, 3.6)):
+    """Collect forward speech excerpts with natural transitions inside each excerpt."""
+    choices = []
+    for wave, units in recordings:
+        for first, unit in enumerate(units):
+            for last in range(first+2, min(first+19, len(units))):
+                end = units[last]
+                duration = (end.stop-unit.start)/RATE
+                if duration > lengths[1]:
+                    break
+                if duration < lengths[0]:
+                    continue
+                sound = wave[unit.start:end.stop]
+                rms = np.sqrt(np.mean(sound**2))
+                if rms < 1e-5:
+                    continue
+                high = np.sqrt(np.mean(band(sound, 2750, "highpass")**2))/rms
+                envelope = energy(sound, .020)
+                pauses = np.mean(envelope < .15*np.percentile(envelope, 85))
+                label = "".join(item.char for item in units[first:last+1])
+                choices.append((sound, high, pauses, label))
+    if not choices:
+        raise ValueError("No continuous speech excerpts in enrollment")
+    return choices
+
+
+def continuous_replacement(target, intervals, bank, *, avoid=""):
+    """Use one quiet, continuous recording per speech run with gradual edges."""
+    wave = np.zeros_like(target)
+    chosen = []
+    used = set()
+    bigrams = set(zip(avoid, avoid[1:]))
+    for a, b in intervals:
+        n = b-a
+        if n < round(.18*RATE):
+            continue
+        def cost(item):
+            source, sibilance, pauses, label = item
+            shared_pairs = sum(pair in bigrams for pair in zip(label, label[1:]))
+            ratio = len(source)/n
+            return (5.0*abs(np.log(ratio)) + 5.0*sibilance + 2.0*pauses
+                    + 3.0*shared_pairs + 1.2*(label in used))
+
+        donor, _, _, label = min(bank, key=cost)
+        # Retain the original recorded pitch and timing, without pitch resynthesis.
+        sound = donor[:n].copy()
+        if len(sound) < round(.10*RATE):
+            continue
+        end = len(sound)
+        fade_n = min(round(.035*RATE), end//4)
+        fade = np.sin(np.linspace(0, np.pi/2, fade_n))**2
+        sound[:fade_n] *= fade
+        sound[-fade_n:] *= fade[::-1]
+        gain = np.linalg.norm(target[a:b])/max(np.linalg.norm(sound), 1e-8)
+        wave[a:a+end] += sound*min(gain, 5.)
+        chosen.append({"start": a/RATE, "end": (a+end)/RATE, "donor_asr": label})
+        used.add(label)
+    return wave, chosen
+
+
+def estimated_runs(track, others):
+    """Derive candidate talkspurts without using timestamp or transcript annotations."""
+    level = energy(track, .052)
+    rival = np.sqrt(sum(energy(x, .052)**2 for x in others))
+    active = (level > .085*np.percentile(level, 90)) & (level > .65*rival)
+    active = maximum_filter1d(active, round(.10*RATE))
+    edges = np.flatnonzero(np.diff(np.r_[False, active, False]))
+    intervals = []
+    for a, b in zip(edges[::2], edges[1::2]):
+        if b-a < .24*RATE:
+            continue
+        count = int(np.ceil((b-a)/(3.45*RATE)))
+        parts = np.linspace(a, b, count+1, dtype=int)
+        for start, stop in zip(parts, parts[1:]):
+            intervals.append((int(start), int(stop)))
+    return intervals
+
+
 def band(wave, cutoff, kind):
     return sosfiltfilt(butter(2, cutoff, btype=kind, fs=RATE, output="sos"), wave)
 
@@ -313,7 +391,7 @@ def limit(wave, peak):
     return wave*gain
 
 
-def presentation_mix(mix, target, others, carrier, boost_db):
+def presentation_mix(mix, target, others, carrier, boost_db, *, coherent=False):
     """Cancel the target digitally, then protect and clarify the other two voices."""
     retained = sum(others)
     target_level = energy(target, .062)
@@ -333,9 +411,9 @@ def presentation_mix(mix, target, others, carrier, boost_db):
 
     activity = np.clip((target_level/max(np.percentile(target_level, 90), 1e-8)-.07)/.22, 0, 1)
     masker_gate = gaussian_filter1d(activity*target_gate**2, .024*RATE)
-    layer = .29*soften(carrier)*masker_gate
+    layer = (.48 if coherent else .29)*soften(carrier)*masker_gate
     # Keep replacement below the target and duck it when the retained voices speak.
-    layer_budget = .24*target_level/(1+2.7*keep_level/ref)
+    layer_budget = ((.31 if coherent else .24)*target_level/(1+2.7*keep_level/ref))
     layer_gain = np.minimum(1, layer_budget/np.maximum(energy(layer, .075), 1e-9))
     layer *= gaussian_filter1d(layer_gain, .013*RATE)
     return enhanced+layer, clean+layer, enhanced
