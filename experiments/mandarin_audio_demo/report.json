@@ -1,0 +1,233 @@
+{
+  "session": "L_R004S02C01",
+  "interval": [
+    454.7,
+    492.39
+  ],
+  "people": {
+    "A": "005-F",
+    "B": "001-M",
+    "C": "002-M"
+  },
+  "boost_db": 3.0,
+  "cer": {
+    "single": {
+      "single_original": {
+        "edits": 0,
+        "chars": 32,
+        "turns": 1
+      },
+      "single_masked": {
+        "edits": 32,
+        "chars": 32,
+        "turns": 1
+      }
+    },
+    "A": {
+      "dialogue_original": {
+        "edits": 11,
+        "chars": 72,
+        "turns": 5
+      },
+      "dialogue_A": {
+        "edits": 82,
+        "chars": 72,
+        "turns": 5
+      },
+      "no_boost_A": {
+        "edits": 83,
+        "chars": 72,
+        "turns": 5
+      },
+      "no_carrier_A": {
+        "edits": 69,
+        "chars": 72,
+        "turns": 5
+      },
+      "dialogue_B": {
+        "edits": 8,
+        "chars": 72,
+        "turns": 5
+      },
+      "no_boost_B": {
+        "edits": 9,
+        "chars": 72,
+        "turns": 5
+      },
+      "no_carrier_B": {
+        "edits": 4,
+        "chars": 72,
+        "turns": 5
+      },
+      "dialogue_C": {
+        "edits": 10,
+        "chars": 72,
+        "turns": 5
+      },
+      "no_boost_C": {
+        "edits": 10,
+        "chars": 72,
+        "turns": 5
+      },
+      "no_carrier_C": {
+        "edits": 10,
+        "chars": 72,
+        "turns": 5
+      }
+    },
+    "B": {
+      "dialogue_original": {
+        "edits": 5,
+        "chars": 29,
+        "turns": 2
+      },
+      "dialogue_A": {
+        "edits": 5,
+        "chars": 29,
+        "turns": 2
+      },
+      "no_boost_A": {
+        "edits": 5,
+        "chars": 29,
+        "turns": 2
+      },
+      "no_carrier_A": {
+        "edits": 5,
+        "chars": 29,
+        "turns": 2
+      },
+      "dialogue_B": {
+        "edits": 28,
+        "chars": 29,
+        "turns": 2
+      },
+      "no_boost_B": {
+        "edits": 29,
+        "chars": 29,
+        "turns": 2
+      },
+      "no_carrier_B": {
+        "edits": 29,
+        "chars": 29,
+        "turns": 2
+      },
+      "dialogue_C": {
+        "edits": 5,
+        "chars": 29,
+        "turns": 2
+      },
+      "no_boost_C": {
+        "edits": 5,
+        "chars": 29,
+        "turns": 2
+      },
+      "no_carrier_C": {
+        "edits": 5,
+        "chars": 29,
+        "turns": 2
+      }
+    },
+    "C": {
+      "dialogue_original": {
+        "edits": 3,
+        "chars": 27,
+        "turns": 2
+      },
+      "dialogue_A": {
+        "edits": 3,
+        "chars": 27,
+        "turns": 2
+      },
+      "no_boost_A": {
+        "edits": 3,
+        "chars": 27,
+        "turns": 2
+      },
+      "no_carrier_A": {
+        "edits": 3,
+        "chars": 27,
+        "turns": 2
+      },
+      "dialogue_B": {
+        "edits": 2,
+        "chars": 27,
+        "turns": 2
+      },
+      "no_boost_B": {
+        "edits": 2,
+        "chars": 27,
+        "turns": 2
+      },
+      "no_carrier_B": {
+        "edits": 2,
+        "chars": 27,
+        "turns": 2
+      },
+      "dialogue_C": {
+        "edits": 34,
+        "chars": 27,
+        "turns": 2
+      },
+      "no_boost_C": {
+        "edits": 37,
+        "chars": 27,
+        "turns": 2
+      },
+      "no_carrier_C": {
+        "edits": 27,
+        "chars": 27,
+        "turns": 2
+      }
+    }
+  },
+  "retained_turn_rms": {
+    "A": {
+      "B": {
+        "vs_original_db": 2.9238994726082677,
+        "vs_no_boost_db": 2.9861534350083803
+      },
+      "C": {
+        "vs_original_db": 2.969857170146073,
+        "vs_no_boost_db": 2.9952584667168685
+      }
+    },
+    "B": {
+      "A": {
+        "vs_original_db": 2.675949166966279,
+        "vs_no_boost_db": 2.9469907862223845
+      },
+      "C": {
+        "vs_original_db": 2.8404006363660104,
+        "vs_no_boost_db": 2.971463144388981
+      }
+    },
+    "C": {
+      "A": {
+        "vs_original_db": 2.9404446854488397,
+        "vs_no_boost_db": 2.989015212579573
+      },
+      "B": {
+        "vs_original_db": 2.9820059595715627,
+        "vs_no_boost_db": 2.9971814739317244
+      }
+    }
+  },
+  "replacement": {
+    "single": {
+      "asr_slots": 32,
+      "replaced": 32
+    },
+    "A": {
+      "asr_slots": 120,
+      "replaced": 120
+    },
+    "B": {
+      "asr_slots": 49,
+      "replaced": 49
+    },
+    "C": {
+      "asr_slots": 30,
+      "replaced": 30
+    }
+  }
+}
