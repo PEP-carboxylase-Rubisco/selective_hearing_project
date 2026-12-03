@@ -31,8 +31,12 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("tracks", nargs=3, type=Path)
     parser.add_argument("--start", type=float)
-    parser.add_argument("--mode", choices=("prosody", "rime", "articulation"), default="prosody")
+    parser.add_argument("--mode", choices=("prosody", "rime", "articulation", "syllable-rime"), default="prosody")
+    parser.add_argument("--alignment-model", type=Path)
+
     args = parser.parse_args()
+    if args.mode == "syllable-rime" and args.alignment_model is None:
+        parser.error("--alignment-model is required in syllable-rime mode")
     rate = 16000
     hop = rate // 50
     files = [wavfile.read(p, mmap=True) for p in args.tracks]
@@ -71,7 +75,19 @@ def main():
         gains.append(float(gain))
         # Reduce inactive-microphone bleed; retain a small room bed.
         row *= gain * (.025 + .975 * uniform_filter1d(sample_gate.astype(float), 1280))
-    outputs = render(piece, rate, {"prosody": ProsodyMask, "rime": RimeMask, "articulation": ArticulationMask}[args.mode])
+    audits = {}
+    if args.mode == "syllable-rime":
+        from scripts.syllable_rime_demo import open_model, edit_track
+        recognizer = open_model(args.alignment_model)
+        outputs = [piece.sum(axis=0)]
+        for name, target in zip("ABC", piece):
+            edited, audit = edit_track(recognizer, target)
+            outputs.append(outputs[0] - target + edited)
+            audits[name] = audit
+    else:
+        processor = {"prosody": ProsodyMask, "rime": RimeMask,
+                     "articulation": ArticulationMask}[args.mode]
+        outputs = render(piece, rate, processor)
     common_gain = min(1., .97 / max(np.max(np.abs(y)) for y in outputs))
     args.output.mkdir(parents=True, exist_ok=True)
     names = ("03_dialogue_original", "04_mask_A", "05_mask_B", "06_mask_C")
@@ -83,6 +99,8 @@ def main():
                   activity_seconds=(active_local.sum(axis=1)/50).tolist(),
                   overlap_seconds=float(np.count_nonzero(active_local.sum(axis=0)>1)/50),
                   gain_per_channel=gains, common_gain=common_gain)
+    if audits:
+        report["syllable_edits"] = audits
     (args.output / "dialogue_report.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report))
 
