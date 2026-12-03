@@ -10,7 +10,7 @@ from scipy.io import wavfile
 from hearing.input_only_mask import mask_input
 
 
-def render(mix, tracks, utterances, rate):
+def render(mix, tracks, utterances, rate, *, scramble=True):
     """Subtract only annotated target turns, then remix their input-only edits."""
     results = {}
     for speaker, track in tracks.items():
@@ -26,7 +26,7 @@ def render(mix, tracks, utterances, rate):
         output = mix.copy()
         for first, last in boundaries.reshape(-1, 2):
             part = track[first:last]
-            edited = mask_input(part, rate)
+            edited = mask_input(part, rate) if scramble else part
             fade = min(round(.025 * rate), len(part) // 2)
             gain = np.ones(len(part))
             if fade:
@@ -65,6 +65,8 @@ def main():
     if set(tracks) != {"A", "B", "C"}:
         raise ValueError("Three tracks are required")
     results = {"original": mix, **render(mix, tracks, spec["turns"], rate)}
+    controls = render(mix, tracks, spec["turns"], rate, scramble=False)
+    results.update({f"{speaker}_gain_only": value for speaker, value in controls.items()})
     peak = max(np.max(np.abs(value)) for value in results.values())
     gain = min(1.0, .98 / max(peak, 1e-12))
     args.output.mkdir(parents=True, exist_ok=True)
@@ -73,7 +75,7 @@ def main():
         path = args.output / f"{speaker}.wav"
         wavfile.write(path, rate, np.rint(value * gain * 32768).astype(np.int16))
         outputs[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
-    report = dict(spec=spec, input_sha256=hashes, output_sha256=outputs,
+    report = dict(target_gain=0.22, spec=spec, input_sha256=hashes, output_sha256=outputs,
                   common_gain=gain, sample_rate=rate, samples=len(mix))
     (args.output / "report.json").write_text(json.dumps(report, indent=2) + "\n")
 
