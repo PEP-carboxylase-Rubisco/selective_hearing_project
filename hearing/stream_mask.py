@@ -58,3 +58,73 @@ class SpeechMask:
         self.accum[:-self.hop] = self.accum[self.hop:]
         self.accum[-self.hop:] = 0
         return reference, masker
+
+
+class ProsodyMask:
+    """Generate pseudophone-like sound from streaming pitch and energy cues."""
+
+    # Broad vowel-like resonances. These are synthesis targets, not
+    # inferred labels or a claim about specific Mandarin confusions.
+    vowels = np.array([[330, 2200, 2950], [730, 1250, 2650],
+                       [430, 950, 2450], [550, 1750, 2700],
+                       [300, 760, 2300], [450, 2050, 2800]])
+
+    def __init__(self, rate=16000):
+        if rate != 16000:
+            raise ValueError("Expected 16 kHz mono input")
+        self.rate = rate
+        self.hop = rate // 100
+        self.lookahead = 3 * self.hop
+        self.frame = np.zeros(4 * self.hop)
+        self.window = hann(len(self.frame), sym=False)
+        self.harmonics = np.arange(1, 31)
+        self.phase = 0.0
+        self.pitch = 150.0
+        self.amplitude = 0.0
+        self.pulse = np.linspace(0, 1, self.hop, endpoint=False)
+        self.weights = np.zeros(len(self.harmonics))
+        self.position = 0
+        self.noise_window = np.fft.rfftfreq(self.hop, 1 / rate)
+        self.noise_window = np.exp(-.5 * ((self.noise_window - 2100) / 720)**2)
+
+    def push(self, block):
+        block = np.asarray(block, dtype=float)
+        if block.shape != (self.hop,) or not np.isfinite(block).all():
+            raise ValueError("Expected one finite 10 ms mono block")
+        self.frame[:-self.hop] = self.frame[self.hop:]
+        self.frame[-self.hop:] = block
+        reference = self.frame[:self.hop].copy()
+        analysis = self.frame * self.window
+        ac = np.correlate(analysis, analysis, mode="full")[len(analysis)-1:]
+        local = np.flatnonzero((ac[44:218] >= ac[43:217]) &
+                               (ac[44:218] > ac[45:219])) + 44
+        peak = float(ac[local].max(initial=0))
+        candidates = local[ac[local] >= .90 * peak]
+        periodicity = peak / max(ac[0], 1e-12)
+        voice = np.clip((periodicity - .30) / .32, 0, 1)
+        new_pitch = .83 * self.pitch + .17 * self.rate / candidates[0] if voice > 0 and candidates.size else self.pitch
+        # Traverse independent vowel targets continuously while retaining the
+        # coarse F0 contour. A separate, softer fricative-like path uses input.
+        index, elapsed = divmod(self.position, 15)
+        blend = .5 - .5 * np.cos(np.pi * min(elapsed / 10, 1))
+        center = ((1-blend) * self.vowels[(index-1) % len(self.vowels)] +
+                  blend * self.vowels[index % len(self.vowels)])
+        freq = self.harmonics * new_pitch
+        resonances = np.exp(-.5 * ((freq[:, None] - center) / [180, 220, 300])**2)
+        weights = (resonances @ [1, .65, .45] + .06) / np.sqrt(self.harmonics)
+        weights *= np.clip((5000-freq) / 600, 0, 1)
+        weights *= voice / max(np.linalg.norm(weights), 1e-12)
+        phase = self.phase + 2*np.pi * np.cumsum(
+            self.pitch + (new_pitch-self.pitch) * self.pulse) / self.rate
+        harmonic = np.sum(np.sin(phase[:, None] * self.harmonics) *
+                          (self.weights + self.pulse[:, None] * (weights-self.weights)), axis=1)
+        noise = np.fft.irfft(np.fft.rfft(reference) * self.noise_window)
+        noise *= np.sin(np.pi*self.pulse)**2
+        level = np.sqrt(np.mean(reference**2))
+        amplitude = .3 * level + .7 * self.amplitude
+        carrier = .23 * harmonic * (self.amplitude + self.pulse * (amplitude-self.amplitude))
+        carrier += .075 * (1-voice) * noise
+        self.position += 1
+        self.amplitude, self.weights, self.pitch = amplitude, weights, new_pitch
+        self.phase = phase[-1] % (2*np.pi)
+        return reference, carrier - reference

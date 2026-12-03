@@ -7,18 +7,19 @@ from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
 
-from hearing.stream_mask import SpeechMask
+from hearing.stream_mask import ProsodyMask, SpeechMask
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--mode", choices=("prosody", "spectral"), default="prosody")
     args = parser.parse_args()
     rate, pcm = wavfile.read(args.input)
     if pcm.dtype != np.int16 or pcm.ndim != 1 or not pcm.size:
         parser.error("Expected a non-empty 16 kHz mono PCM16 WAV")
-    processor = SpeechMask(rate)
+    processor = (ProsodyMask if args.mode == "prosody" else SpeechMask)(rate)
     pad = (-len(pcm)) % processor.hop
     stream = np.pad(pcm.astype(float) / 32768, (0, pad + processor.lookahead))
     outputs = [processor.push(block) for block in stream.reshape(-1, processor.hop)]
@@ -32,7 +33,7 @@ def main():
     # Float WAV preserves the sum without clipping or independent gains.
     for name, signal in signals.items():
         wavfile.write(args.output / f"{name}.wav", rate, signal.astype(np.float32))
-    report = dict(input_sha256=hashlib.sha256(args.input.read_bytes()).hexdigest(),
+    report = dict(mode=args.mode, input_sha256=hashlib.sha256(args.input.read_bytes()).hexdigest(),
                   lookahead_ms=1000 * processor.lookahead / rate,
                   hop_ms=1000 * processor.hop / rate,
                   output_sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest()
