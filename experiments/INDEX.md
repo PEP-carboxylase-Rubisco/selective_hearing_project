@@ -16,5 +16,6 @@
 | 单人平滑掩蔽与白噪声对照 | [试听协议](soft_sentence_mask/PROTOCOL.md)、[逐句电平和起伏](soft_sentence_mask/report.json) |
 | 电脑现场 Demo | [整句加性混合对照](friday_demo/PROTOCOL.md)、[电平验收](friday_demo/report.json) |
 | 多人物声道控制 | [离线 Demo 与第 1 轮评估](channel_control/PROTOCOL.md)、[第 2 轮重叠与中文 CER](channel_control/ROUND_02.md) |
+| 单人和三人汇报 Demo | [真人普通话音节重组、六段试听与机器识别结果](native_mandarin_demo/PROTOCOL.md) |
 
 新的运行产物先写入 results/。正式验收的说明和统计归档在这里，完整 WAV 与逐条表由对应 Actions 运行提供。Actions 下载链接有保留期限，可按对应提交重跑。

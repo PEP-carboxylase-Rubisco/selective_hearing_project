@@ -1,0 +1,144 @@
+{
+  "session": "L_R004S02C01",
+  "start": 454.7,
+  "end": 492.39,
+  "speakers": {
+    "A": "005-F",
+    "B": "001-M",
+    "C": "002-M"
+  },
+  "single_units": 59,
+  "enrollment_units": {
+    "A": 83,
+    "B": 83,
+    "C": 89
+  },
+  "annotated_overlap": 0.03811355797293712,
+  "prior_weight": 4.5,
+  "dominance_gain": 0.45,
+  "summary": {
+    "single": {
+      "single_original": {
+        "edits": 0,
+        "chars": 32,
+        "turns": 1
+      },
+      "single_masked": {
+        "edits": 32,
+        "chars": 32,
+        "turns": 1
+      }
+    },
+    "A": {
+      "dialogue_original": {
+        "edits": 11,
+        "chars": 72,
+        "turns": 5
+      },
+      "dialogue_A": {
+        "edits": 75,
+        "chars": 72,
+        "turns": 5
+      },
+      "attenuate_A": {
+        "edits": 70,
+        "chars": 72,
+        "turns": 5
+      },
+      "dialogue_B": {
+        "edits": 6,
+        "chars": 72,
+        "turns": 5
+      },
+      "attenuate_B": {
+        "edits": 4,
+        "chars": 72,
+        "turns": 5
+      },
+      "dialogue_C": {
+        "edits": 10,
+        "chars": 72,
+        "turns": 5
+      },
+      "attenuate_C": {
+        "edits": 10,
+        "chars": 72,
+        "turns": 5
+      }
+    },
+    "B": {
+      "dialogue_original": {
+        "edits": 5,
+        "chars": 29,
+        "turns": 2
+      },
+      "dialogue_A": {
+        "edits": 5,
+        "chars": 29,
+        "turns": 2
+      },
+      "attenuate_A": {
+        "edits": 5,
+        "chars": 29,
+        "turns": 2
+      },
+      "dialogue_B": {
+        "edits": 29,
+        "chars": 29,
+        "turns": 2
+      },
+      "attenuate_B": {
+        "edits": 29,
+        "chars": 29,
+        "turns": 2
+      },
+      "dialogue_C": {
+        "edits": 5,
+        "chars": 29,
+        "turns": 2
+      },
+      "attenuate_C": {
+        "edits": 5,
+        "chars": 29,
+        "turns": 2
+      }
+    },
+    "C": {
+      "dialogue_original": {
+        "edits": 3,
+        "chars": 27,
+        "turns": 2
+      },
+      "dialogue_A": {
+        "edits": 3,
+        "chars": 27,
+        "turns": 2
+      },
+      "attenuate_A": {
+        "edits": 3,
+        "chars": 27,
+        "turns": 2
+      },
+      "dialogue_B": {
+        "edits": 2,
+        "chars": 27,
+        "turns": 2
+      },
+      "attenuate_B": {
+        "edits": 2,
+        "chars": 27,
+        "turns": 2
+      },
+      "dialogue_C": {
+        "edits": 29,
+        "chars": 27,
+        "turns": 2
+      },
+      "attenuate_C": {
+        "edits": 27,
+        "chars": 27,
+        "turns": 2
+      }
+    }
+  }
+}

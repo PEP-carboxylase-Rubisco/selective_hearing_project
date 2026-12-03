@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>选择性听觉｜普通话掩蔽</title>
+<style>
+:root{color-scheme:light;--paper:#f7f7f2;--ink:#1d2421;--muted:#535d57;--line:#cbd1c9;--green:#17463a;--tint:#e2eee6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif}
+main,nav,footer{max-width:1080px;margin:auto;padding-inline:clamp(18px,5vw,60px)}
+nav{display:flex;gap:1.4rem;flex-wrap:wrap;padding-block:16px;border-bottom:1px solid var(--line)}
+a{color:var(--green)}header{padding:clamp(30px,7vw,74px) 0 14px}
+h1,h2,p{margin-top:0}h1{font-size:clamp(36px,6vw,70px);letter-spacing:-.055em;line-height:1.12;margin-bottom:16px}h2{font-size:clamp(26px,4vw,40px);letter-spacing:-.03em;line-height:1.2;margin-bottom:10px}
+header p,.note,footer{color:var(--muted)}section{margin:46px 0 0;padding-top:24px;border-top:1px solid var(--line);scroll-margin-top:12px}
+.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}button{color:var(--ink);background:white;border:1px solid #86998d;border-radius:5px;padding:9px 13px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}button:hover:not([aria-pressed=true]){background:var(--tint)}button:focus-visible,summary:focus-visible{outline:3px solid #227460;outline-offset:3px}
+audio{width:min(100%,620px);display:block;margin:8px 0 6px}.jump button{font-size:14px;padding:5px 10px}.status{margin:0;color:var(--muted);min-height:1.5em}.tableWrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;background:#fff}th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}thead{background:var(--tint)}.score{white-space:nowrap}.selected{font-weight:700;color:var(--green);background:#eef6ef}.count{font-size:.8em;color:var(--muted);display:block}details{margin:16px 0}summary{cursor:pointer;font-weight:600;color:var(--green)}footer{padding-block:24px 46px}.mono{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<nav aria-label="演示章节"><a href="#single">单人</a><a href="#dialogue">三人对话</a><a href="#results">机器转写</a><a href="#method">原理</a></nav>
+<main>
+<header><h1>选择性听觉</h1><p>用真实普通话音节重组，打散原话内容。先试听，再看机器转写。</p></header>
+<section id="single">
+<h2>同一个人，原句与重组</h2>
+<p class="note">完整单句约 8 秒。两个版本都从开头播放。</p>
+<div class="buttons" id="single-buttons"></div><audio id="single-player" controls preload="none" aria-label="单人试听"></audio>
+<p class="status" id="single-status" aria-live="polite"></p>
+</section>
+<section id="dialogue">
+<h2>同一段对话，分别掩蔽 A、B、C</h2>
+<p class="note">三人正在商量车辆剐蹭的处理时限。四个版本保留同一个约 38 秒的时间轴。</p>
+<div class="buttons" id="dialogue-buttons"></div><audio id="dialogue-player" controls preload="none" aria-label="三人对话试听"></audio>
+<div class="buttons jump"><button data-time="0">0:00 三人接话</button><button data-time="3.45">0:03 A</button><button data-time="20.15">0:20 C</button><button data-time="28.32">0:28 B</button></div>
+<p class="status" id="dialogue-status" aria-live="polite"></p>
+</section>
+<section id="results">
+<h2>机器还能还原多少原文？</h2>
+<p class="note" id="single-score"></p>
+<div class="tableWrap"><table id="cer-table">
+<thead><tr><th scope="col">输出版本</th><th scope="col">A · 字错率</th><th scope="col">B · 字错率</th><th scope="col">C · 字错率</th></tr></thead><tbody></tbody>
+</table></div>
+<p class="note">加粗色块标出被掩蔽的人。字错率以原标注为参照，插入字也计入，因此可能超过 100%。多人评分取标注好的近独说区间。</p>
+<details><summary>查看原文与机器输出示例</summary><div class="tableWrap"><table><thead><tr><th>版本</th><th>原标注</th><th>原声转写</th><th>掩蔽后转写</th></tr></thead><tbody id="examples"></tbody></table></div></details>
+</section>
+<section id="method">
+<h2>掩蔽声怎样做出来</h2>
+<p>用同一说话人另外录下的语音取出短音节，重新排序。每个音节保留原始声母、韵母及实际读出的音高走向，拼接处用 8 毫秒淡入淡出。多人版先在数字音轨里降低目标估计声道，再按它的时间和能量包络放入低电平重组声。</p>
+<p class="note">这次的三人版本使用八通道室内语料和离线阵列分离，输出为单声道。字错率衡量机器转写，中文感、自然度与重叠时的可懂度还需要真人盲听验证。</p>
+</section>
+</main>
+<footer>单人录音来自 THCHS-30（Apache 2.0）。多人录音来自 AISHELL-4（CC BY-SA 4.0），听到的是其处理衍生版。完整来源见演示包。</footer>
+<script type="application/json" id="demo-data">__DEMO_DATA__</script>
+<script>
+const payload = JSON.parse(document.querySelector('#demo-data').textContent);
+const players = { single: document.querySelector('#single-player'),
+                  dialogue: document.querySelector('#dialogue-player') };
+function play(group, name, time) {
+  const player = players[group];
+  const status = document.querySelector('#'+group+'-status');
+  for (const other of Object.values(players)) other.pause();
+  const clip = payload.audio[name];
+  if (player.dataset.clip !== name) {
+    player.src = 'data:audio/mpeg;base64,'+clip.base64;
+    player.dataset.clip = name;
+  }
+  player.currentTime = time;
+  document.querySelectorAll('#'+group+'-buttons button').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.clip === name));
+  });
+  status.textContent = clip.label;
+  player.play().catch(() => { status.textContent = '请用播放器的播放按钮开始试听。'; });
+}
+for (const [name, clip] of Object.entries(payload.audio)) {
+  const group = name.split('_')[0];
+  const button = document.createElement('button');
+  button.textContent = clip.label;
+  button.dataset.clip = name;
+  button.setAttribute('aria-pressed','false');
+  button.onclick = () => play(group, name, 0);
+  document.querySelector('#'+group+'-buttons').append(button);
+}
+document.querySelectorAll('[data-time]').forEach(button => {
+  button.onclick = () => play('dialogue',players.dialogue.dataset.clip || 'dialogue_original',Number(button.dataset.time));
+});
+const percent = row => (100*row.edits/row.chars).toFixed(1)+'%';
+const single = payload.summary.single;
+document.querySelector('#single-score').textContent = '单人原句 '+percent(single.single_original)+' → 重组后 '+percent(single.single_masked)+'（'+single.single_masked.edits+'/'+single.single_masked.chars+'）。';
+const table = document.querySelector('#cer-table tbody');
+for (const version of ['original','A','B','C']) {
+  const tr = table.insertRow();
+  const label = document.createElement('th');
+  label.scope = 'row';
+  label.textContent = payload.audio['dialogue_'+version].label;
+  tr.append(label);
+  for (const person of ['A','B','C']) {
+    const value = payload.summary[person]['dialogue_'+version];
+    const cell = tr.insertCell();
+    cell.className = 'score'+(person===version?' selected':'');
+    cell.textContent = percent(value);
+    const count = document.createElement('span');
+    count.className = 'count';
+    count.textContent = value.edits+' / '+value.chars;
+    cell.append(count);
+  }
+}
+for (const example of payload.examples) {
+  const row = document.querySelector('#examples').insertRow();
+  for (const text of example) row.insertCell().textContent = text || '（无输出）';
+}
+</script>
+</body>
+</html>
