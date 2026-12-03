@@ -174,3 +174,67 @@ class RimeMask:
         self.accum[:-self.hop] = self.accum[self.hop:]
         self.accum[-self.hop:] = 0
         return reference, additive
+
+
+class ArticulationMask(RimeMask):
+    """Keep the input excitation and change its resonant envelope continuously."""
+
+    nuclei = np.array([[730, 1310, 2520], [315, 2200, 2920],
+                      [490, 890, 2550], [585, 1730, 2590],
+                      [330, 890, 2360], [415, 2070, 2710]])
+
+    def __init__(self, rate=16000, *, strength=1.0):
+        super().__init__(rate)
+        self.strength = strength
+        self.index = 0
+        self.age = 0
+        self.loudness = 0.0
+        self.trend = 0.0
+        self.source_envelope = None
+        self.rng = np.random.default_rng(89)
+        self.destination = self.nuclei[0].copy()
+
+    def push(self, block):
+        block = np.asarray(block, dtype=float)
+        if block.shape != (self.hop,) or not np.isfinite(block).all():
+            raise ValueError("Expected one finite 10 ms mono block")
+        self.frame[:-self.hop] = self.frame[self.hop:]
+        self.frame[-self.hop:] = block
+        windowed = self.frame * self.window
+        spectrum = np.fft.rfft(windowed)
+        energy = np.linalg.norm(spectrum)
+        autocorr = np.correlate(windowed, windowed, mode="full")[self.size-1:]
+        periodicity = np.max(autocorr[44:219]) / max(autocorr[0], 1e-12)
+        self.voiced = .6 * self.voiced + .4 * np.clip((periodicity-.24)/.34, 0, 1)
+        # Advance at an energy rise or after a prolonged vowel. The original
+        # F0 and pronunciation timing are carried by the original excitation.
+        delta = energy - self.loudness
+        if self.age >= 21 or (self.age >= 10 and delta > .22*self.loudness and self.trend <= 0):
+            self.index = (self.index + int(self.rng.integers(1, len(self.nuclei)))) % len(self.nuclei)
+            self.age = 0
+        self.age += 1
+        self.trend = delta
+        self.loudness = .78*self.loudness + .22*energy
+        self.destination = .73*self.destination + .27*self.nuclei[self.index]
+
+        log_magnitude = np.log(np.abs(spectrum) + 1e-5)
+        envelope = gaussian_filter1d(log_magnitude, 5)
+        if self.source_envelope is None:
+            self.source_envelope = envelope
+        self.source_envelope = .25*self.source_envelope + .75*envelope
+        excitation = spectrum * np.exp(-self.source_envelope)
+        vowel = np.exp(-.5*((self.bins[:, None] - self.destination)/[145, 180, 250])**2)
+        vowel = vowel @ [1, .68, .35] + .055
+        fricative = .18 + .55*np.exp(-.5*((self.bins-2900)/1150)**2)
+        shape = self.voiced*vowel + (1-self.voiced)*fricative
+        shape *= np.clip((6500-self.bins)/1600, .02, 1)
+        edited = excitation * shape
+        edited *= energy / max(np.linalg.norm(edited), 1e-12)
+        colored = (1-self.strength)*spectrum + self.strength*edited
+        self.accum += np.fft.irfft(colored, n=self.size) * self.window / 2
+
+        reference = self.frame[:self.hop].copy()
+        additive = .17*self.accum[:self.hop] - reference
+        self.accum[:-self.hop] = self.accum[self.hop:]
+        self.accum[-self.hop:] = 0
+        return reference, additive

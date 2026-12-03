@@ -7,7 +7,7 @@ import numpy as np
 from scipy.io import wavfile
 from scipy.ndimage import uniform_filter1d
 
-from hearing.stream_mask import ProsodyMask, RimeMask
+from hearing.stream_mask import ArticulationMask, ProsodyMask, RimeMask
 
 
 def render(tracks, rate, processor=ProsodyMask):
@@ -31,7 +31,7 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("tracks", nargs=3, type=Path)
     parser.add_argument("--start", type=float)
-    parser.add_argument("--mode", choices=("prosody", "rime"), default="prosody")
+    parser.add_argument("--mode", choices=("prosody", "rime", "articulation"), default="prosody")
     args = parser.parse_args()
     rate = 16000
     hop = rate // 50
@@ -71,7 +71,7 @@ def main():
         gains.append(float(gain))
         # Reduce inactive-microphone bleed; retain a small room bed.
         row *= gain * (.025 + .975 * uniform_filter1d(sample_gate.astype(float), 1280))
-    outputs = render(piece, rate, RimeMask if args.mode == "rime" else ProsodyMask)
+    outputs = render(piece, rate, {"prosody": ProsodyMask, "rime": RimeMask, "articulation": ArticulationMask}[args.mode])
     common_gain = min(1., .97 / max(np.max(np.abs(y)) for y in outputs))
     args.output.mkdir(parents=True, exist_ok=True)
     names = ("03_dialogue_original", "04_mask_A", "05_mask_B", "06_mask_C")
