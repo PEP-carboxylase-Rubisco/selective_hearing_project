@@ -128,3 +128,49 @@ class ProsodyMask:
         self.amplitude, self.weights, self.pitch = amplitude, weights, new_pitch
         self.phase = phase[-1] % (2*np.pi)
         return reference, carrier - reference
+
+
+class RimeMask:
+    """Warp the input spectral envelope while preserving timing and excitation."""
+
+    def __init__(self, rate=16000):
+        if rate != 16000:
+            raise ValueError("Expected 16 kHz mono input")
+        self.hop = rate // 100
+        self.size = self.hop * 4
+        self.lookahead = self.size - self.hop
+        self.frame = np.zeros(self.size)
+        self.accum = np.zeros(self.size)
+        self.window = np.sqrt(hann(self.size, sym=False))
+        self.bins = np.fft.rfftfreq(self.size, 1 / rate)
+        self.voiced = 0.0
+
+    def push(self, block):
+        block = np.asarray(block, dtype=float)
+        if block.shape != (self.hop,) or not np.isfinite(block).all():
+            raise ValueError("Expected one finite 10 ms mono block")
+        self.frame[:-self.hop] = self.frame[self.hop:]
+        self.frame[-self.hop:] = block
+        windowed = self.frame * self.window
+        spectrum = np.fft.rfft(windowed)
+        magnitude = np.abs(spectrum)
+        envelope = gaussian_filter1d(np.log(magnitude + 1e-5), 5)
+        corr = np.correlate(windowed, windowed, mode="full")[self.size-1:]
+        periodicity = np.max(corr[44:219]) / max(corr[0], 1e-12)
+        self.voiced = .55 * self.voiced + .45 * np.clip((periodicity-.22)/.32, 0, 1)
+        # Bend the F1/F2 regions in opposite directions; preserve the
+        # harmonic positions and gradually remove the warp above 4 kHz.
+        source = np.interp(self.bins, [0, 240, 620, 1450, 2400, 4000, 8000],
+                          [0, 240, 415, 1880, 2780, 4000, 8000])
+        warped = np.interp(source, self.bins, envelope)
+        rime = np.clip(1.8 * (warped - envelope), -2.8, 2.8)
+        initial = -.95 * np.exp(-.5 * ((self.bins - 4350) / 1450)**2)
+        colored = spectrum * np.exp(self.voiced * rime + (1-self.voiced) * initial)
+        level = np.linalg.norm(spectrum) / max(np.linalg.norm(colored), 1e-12)
+        changed = np.fft.irfft(colored * min(level, 3), n=self.size)
+        self.accum += changed * self.window / 2
+        reference = self.frame[:self.hop].copy()
+        additive = .145 * self.accum[:self.hop] - reference
+        self.accum[:-self.hop] = self.accum[self.hop:]
+        self.accum[-self.hop:] = 0
+        return reference, additive

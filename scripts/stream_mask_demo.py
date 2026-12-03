@@ -7,19 +7,19 @@ from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
 
-from hearing.stream_mask import ProsodyMask, SpeechMask
+from hearing.stream_mask import ProsodyMask, RimeMask, SpeechMask
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--mode", choices=("prosody", "spectral"), default="prosody")
+    parser.add_argument("--mode", choices=("prosody", "spectral", "rime"), default="prosody")
     args = parser.parse_args()
     rate, pcm = wavfile.read(args.input)
     if pcm.dtype != np.int16 or pcm.ndim != 1 or not pcm.size:
         parser.error("Expected a non-empty 16 kHz mono PCM16 WAV")
-    processor = (ProsodyMask if args.mode == "prosody" else SpeechMask)(rate)
+    processor = {"prosody": ProsodyMask, "spectral": SpeechMask, "rime": RimeMask}[args.mode](rate)
     pad = (-len(pcm)) % processor.hop
     stream = np.pad(pcm.astype(float) / 32768, (0, pad + processor.lookahead))
     outputs = [processor.push(block) for block in stream.reshape(-1, processor.hop)]

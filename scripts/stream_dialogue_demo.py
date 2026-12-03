@@ -7,14 +7,14 @@ import numpy as np
 from scipy.io import wavfile
 from scipy.ndimage import uniform_filter1d
 
-from hearing.stream_mask import ProsodyMask
+from hearing.stream_mask import ProsodyMask, RimeMask
 
 
-def render(tracks, rate):
+def render(tracks, rate, processor=ProsodyMask):
     """Process each target separately, compensating for digital buffer latency."""
     outputs = [tracks.sum(axis=0)]
     for target in tracks:
-        model = ProsodyMask(rate)
+        model = processor(rate)
         pad = (-len(target)) % model.hop
         padded = np.pad(target, (0, pad + model.lookahead))
         chunks = []
@@ -31,6 +31,7 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("tracks", nargs=3, type=Path)
     parser.add_argument("--start", type=float)
+    parser.add_argument("--mode", choices=("prosody", "rime"), default="prosody")
     args = parser.parse_args()
     rate = 16000
     hop = rate // 50
@@ -70,14 +71,14 @@ def main():
         gains.append(float(gain))
         # Reduce inactive-microphone bleed; retain a small room bed.
         row *= gain * (.025 + .975 * uniform_filter1d(sample_gate.astype(float), 1280))
-    outputs = render(piece, rate)
+    outputs = render(piece, rate, RimeMask if args.mode == "rime" else ProsodyMask)
     common_gain = min(1., .97 / max(np.max(np.abs(y)) for y in outputs))
     args.output.mkdir(parents=True, exist_ok=True)
     names = ("03_dialogue_original", "04_mask_A", "05_mask_B", "06_mask_C")
     for name, wave in zip(names, outputs):
         wavfile.write(args.output / (name + ".wav"), rate,
                       np.rint(wave * common_gain * 32767).astype(np.int16))
-    report = dict(files=[p.name for p in args.tracks], start_seconds=start/50,
+    report = dict(mode=args.mode, files=[p.name for p in args.tracks], start_seconds=start/50,
                   duration_seconds=width/50, near_mic_mix=True,
                   activity_seconds=(active_local.sum(axis=1)/50).tolist(),
                   overlap_seconds=float(np.count_nonzero(active_local.sum(axis=0)>1)/50),
