@@ -1,5 +1,7 @@
 # 普通话音节替换与三人声道增强
 
+本页记录首版。复现下表数值时使用提交 [7a6627e](https://github.com/PEP-carboxylase-Rubisco/selective_hearing_project/tree/7a6627e7ee2452eafeb72725ecb93df7febf7e8b)。当前脚本及结果见[音频改进版](REFINED.md)。
+
 音频文件依次是单人原句、单人替换、三人原声、掩蔽 A 并增强 B/C、掩蔽 B 并增强 A/C、掩蔽 C 并增强 A/B。所有多人版本在同一时间轴，约 37.69 秒。会话素材为 AISHELL-4 `L_R004S02C01` 的 454.70 至 492.39 秒，约 3.8% 是标注重叠。A/B/C 分别对应 005-F / 001-M / 002-M；单人采用 THCHS-30 A11_2，登记音节来自同一读者的 A11_0 和 A11_1。
 
 ## 声母、韵母与韵律

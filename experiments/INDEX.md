@@ -18,5 +18,6 @@
 | 多人物声道控制 | [离线 Demo 与第 1 轮评估](channel_control/PROTOCOL.md)、[第 2 轮重叠与中文 CER](channel_control/ROUND_02.md) |
 | 单人和三人汇报 Demo | [真人普通话音节重组、六段试听与机器识别结果](native_mandarin_demo/PROTOCOL.md) |
 | PPT 音频版 | [按声母和韵母换音节、增强其余声道与逐句转写](mandarin_audio_demo/PROTOCOL.md) |
+| PPT 音频改进版 | [减少喷麦、数字反相抵消和保留人清晰化](mandarin_audio_demo/REFINED.md) |
 
 新的运行产物先写入 results/。正式验收的说明和统计归档在这里，完整 WAV 与逐条表由对应 Actions 运行提供。Actions 下载链接有保留期限，可按对应提交重跑。

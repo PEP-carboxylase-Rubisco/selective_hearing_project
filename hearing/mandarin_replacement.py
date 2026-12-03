@@ -4,9 +4,10 @@ from collections import Counter, deque
 from dataclasses import dataclass
 
 import numpy as np
-from scipy.ndimage import gaussian_filter1d, uniform_filter1d
+from scipy.ndimage import gaussian_filter1d, maximum_filter1d, uniform_filter1d
+from scipy.signal import butter, sosfiltfilt
 
-from .native_mandarin import RATE, suppress
+from .native_mandarin import RATE
 
 
 @dataclass(frozen=True)
@@ -119,19 +120,32 @@ def resize(wave, size):
     return wave[:size]
 
 
-def resynthesize(target, slots, recordings, seed):
+def resynthesize(target, slots, recordings, seed, *, smooth=False):
     """Place forward donor syllables in the original timing, with smooth joins."""
     carrier = np.zeros_like(target)
-    boundaries = round(.006*RATE)
+    boundaries = round((.017 if smooth else .006)*RATE)
     target_level = energy(target, .070)
     selected = []
-    for slot, wave, donor in choose_units(slots, recordings, seed):
-        # Use up to one fade region of overlap per contiguous boundary.
-        size = min(slot.stop-slot.start+boundaries, len(target)-slot.start)
-        unit = resize(wave[donor.start:donor.stop], size).copy()
+    chosen = list(choose_units(slots, recordings, seed))
+    last_level = None
+    for index, (slot, wave, donor) in enumerate(chosen):
+        end = slot.stop
+        if smooth and index+1 < len(chosen):
+            following = chosen[index+1][0]
+            if 0 <= following.start-slot.stop < .070*RATE:
+                end = following.start
+        size = min(end-slot.start+boundaries, len(target)-slot.start)
+        recorded = wave[donor.start:donor.stop]
+        # Keep short stretches in the original recording when they fit naturally.
+        unit = (recorded[:size] if smooth and abs(len(recorded)-size) < .032*RATE
+                else resize(recorded, size)).copy()
         if len(unit) < 2*boundaries:
             continue
-        scale = float(np.clip(np.median(target_level[slot.start:slot.stop]) /
+        level = np.median(target_level[slot.start:slot.stop])
+        if smooth and last_level is not None and slot.start-chosen[index-1][0].stop < .075*RATE:
+            level = .68*level+.32*last_level
+        last_level = level
+        scale = float(np.clip(level /
                               max(np.sqrt(np.mean(unit**2)), .001), .08, 4.))
         fade = np.sin(np.linspace(0, np.pi/2, boundaries))**2
         unit[:boundaries] *= fade
@@ -143,14 +157,71 @@ def resynthesize(target, slots, recordings, seed):
     return carrier, selected
 
 
-def control(mix, target, others, carrier, *, boost_db=3.0):
-    """Suppress the selected stream and boost only confidently retained frames."""
-    residual, _, selected = suppress(mix, target, others, dominance_gain=.45)
-    keep = sum(others)
-    target_power = energy(target, .065)**2
-    keep_power = sum(energy(track, .065)**2 for track in others)
-    confidence = keep_power/(keep_power+target_power+1e-12)
-    envelope = gaussian_filter1d(np.clip((confidence-.55)/.35, 0, 1), round(.014*RATE))
-    boosted = residual + (10**(boost_db/20)-1)*envelope*keep
-    replacement = .58*selected*carrier
-    return boosted+replacement, residual+replacement, boosted
+def band(wave, cutoff, kind):
+    return sosfiltfilt(butter(2, cutoff, btype=kind, fs=RATE, output="sos"), wave)
+
+
+def soften(carrier):
+    """Cancel low-frequency air bursts and soften sharp high-frequency peaks."""
+    bass = band(carrier, 155, "lowpass")
+    high = band(carrier, 3450, "highpass")
+    body = band(carrier, (230, 3000), "bandpass")
+    mid = energy(body, .024)
+    floor = max(np.percentile(mid, 80)*.08, 1e-8)
+    bass_ratio = energy(bass, .020)/(mid+floor)
+    sharp_ratio = energy(high, .014)/(mid+floor)
+    bass_gain = .43+.53*np.clip((bass_ratio-.65)/1.35, 0, 1)
+    sharp_gain = .28+.63*np.clip((sharp_ratio-.30)/.95, 0, 1)
+    return (carrier - gaussian_filter1d(bass_gain, .006*RATE)*bass
+            - gaussian_filter1d(sharp_gain, .006*RATE)*high)
+
+
+def clarity(retained):
+    """Tame low rumble and sibilant peaks, then restore presence in soft speech."""
+    low = band(retained, 115, "lowpass")
+    highs = band(retained, 4100, "highpass")
+    speech = band(retained, (850, 2650), "bandpass")
+    content = retained-.70*low-.29*highs+.24*speech
+    level = energy(content, .060)
+    ref = max(np.percentile(level, 84), 1e-8)
+    position = level/ref
+    lift = np.clip((position-.08)/.24, 0, 1) * np.clip((1.35-position)/.83, 0, 1)
+    cut = np.clip((position-1.1)/1.7, 0, 1)
+    gain = gaussian_filter1d(1 + .45*lift - .16*cut, .018*RATE)
+    return gain*content
+
+
+def limit(wave, peak):
+    """Transparent look-ahead peak control for short peaks."""
+    envelope = maximum_filter1d(np.abs(wave), size=round(.012*RATE))
+    design = np.minimum(1, peak/np.maximum(envelope, 1e-9))
+    gain = np.minimum(design, gaussian_filter1d(design, .004*RATE))
+    return wave*gain
+
+
+def presentation_mix(mix, target, others, carrier, boost_db):
+    """Cancel the target digitally, then protect and clarify the other two voices."""
+    retained = sum(others)
+    target_level = energy(target, .062)
+    keep_level = np.sqrt(sum(energy(other, .062)**2 for other in others))
+    ref = max(np.percentile(keep_level, 88), 1e-8)
+    dominance = target_level**2/(target_level**2+keep_level**2+1e-12)
+    target_gate = gaussian_filter1d(np.clip((dominance-.34)/.53, 0, 1), .021*RATE)
+    # The negative target term is the sample-aligned digital anti-wave.
+    cancelled = mix-target
+    residual = cancelled * (1-.83*target_gate)
+    protection = gaussian_filter1d(np.clip((.62-dominance)/.44, 0, 1), .020*RATE)
+    clean = residual+protection*(clarity(retained)-retained)
+    level = energy(clean, .055)
+    loudness_window = .53+.47*np.clip((1.85-level/ref)/1.27, 0, 1)
+    boost = (10**(boost_db/20)-1)*protection*loudness_window
+    enhanced = clean*(1+gaussian_filter1d(boost, .018*RATE))
+
+    activity = np.clip((target_level/max(np.percentile(target_level, 90), 1e-8)-.07)/.22, 0, 1)
+    masker_gate = gaussian_filter1d(activity*target_gate**2, .024*RATE)
+    layer = .29*soften(carrier)*masker_gate
+    # Keep replacement below the target and duck it when the retained voices speak.
+    layer_budget = .24*target_level/(1+2.7*keep_level/ref)
+    layer_gain = np.minimum(1, layer_budget/np.maximum(energy(layer, .075), 1e-9))
+    layer *= gaussian_filter1d(layer_gain, .013*RATE)
+    return enhanced+layer, clean+layer, enhanced

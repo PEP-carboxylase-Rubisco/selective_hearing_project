@@ -1,0 +1,98 @@
+{
+  "01_single_original.wav": {
+    "previous": {
+      "rms_dbfs": -20.82,
+      "peak_dbfs": -2.6,
+      "integrated_lufs": -20.6,
+      "bass_20ms_p98_dbfs": -19.43,
+      "treble_20ms_p98_dbfs": -31.85
+    },
+    "refined": {
+      "rms_dbfs": -20.82,
+      "peak_dbfs": -2.6,
+      "integrated_lufs": -20.6,
+      "bass_20ms_p98_dbfs": -19.43,
+      "treble_20ms_p98_dbfs": -31.85
+    }
+  },
+  "02_single_mandarin_masked.wav": {
+    "previous": {
+      "rms_dbfs": -23.94,
+      "peak_dbfs": -5.48,
+      "integrated_lufs": -23.8,
+      "bass_20ms_p98_dbfs": -23.62,
+      "treble_20ms_p98_dbfs": -32.24
+    },
+    "refined": {
+      "rms_dbfs": -24.64,
+      "peak_dbfs": -6.61,
+      "integrated_lufs": -24.3,
+      "bass_20ms_p98_dbfs": -34.23,
+      "treble_20ms_p98_dbfs": -36.82
+    }
+  },
+  "03_three_person_original.wav": {
+    "previous": {
+      "rms_dbfs": -24.65,
+      "peak_dbfs": -4.01,
+      "integrated_lufs": -24.4,
+      "bass_20ms_p98_dbfs": -30.45,
+      "treble_20ms_p98_dbfs": -40.61
+    },
+    "refined": {
+      "rms_dbfs": -24.65,
+      "peak_dbfs": -4.01,
+      "integrated_lufs": -24.4,
+      "bass_20ms_p98_dbfs": -30.45,
+      "treble_20ms_p98_dbfs": -40.61
+    }
+  },
+  "04_mask_A_enhance_BC.wav": {
+    "previous": {
+      "rms_dbfs": -25.02,
+      "peak_dbfs": -1.01,
+      "integrated_lufs": -24.8,
+      "bass_20ms_p98_dbfs": -27.47,
+      "treble_20ms_p98_dbfs": -40.0
+    },
+    "refined": {
+      "rms_dbfs": -26.14,
+      "peak_dbfs": -4.46,
+      "integrated_lufs": -24.9,
+      "bass_20ms_p98_dbfs": -29.71,
+      "treble_20ms_p98_dbfs": -41.35
+    }
+  },
+  "05_mask_B_enhance_AC.wav": {
+    "previous": {
+      "rms_dbfs": -22.46,
+      "peak_dbfs": -1.01,
+      "integrated_lufs": -21.5,
+      "bass_20ms_p98_dbfs": -27.87,
+      "treble_20ms_p98_dbfs": -37.84
+    },
+    "refined": {
+      "rms_dbfs": -25.15,
+      "peak_dbfs": -8.77,
+      "integrated_lufs": -23.7,
+      "bass_20ms_p98_dbfs": -32.6,
+      "treble_20ms_p98_dbfs": -41.28
+    }
+  },
+  "06_mask_C_enhance_AB.wav": {
+    "previous": {
+      "rms_dbfs": -22.55,
+      "peak_dbfs": -1.96,
+      "integrated_lufs": -22.2,
+      "bass_20ms_p98_dbfs": -30.45,
+      "treble_20ms_p98_dbfs": -38.56
+    },
+    "refined": {
+      "rms_dbfs": -25.15,
+      "peak_dbfs": -8.82,
+      "integrated_lufs": -24.3,
+      "bass_20ms_p98_dbfs": -33.79,
+      "treble_20ms_p98_dbfs": -41.91
+    }
+  }
+}

@@ -12,9 +12,9 @@ from native_mandarin_demo import (
     CACHE, END, PEOPLE, RATE, SESSION, START, decode_mono, download, enrollment,
     measure, normalize, read_audio, recognize, references, separate, summaries, turns,
 )
-from hearing.mandarin_replacement import control, resynthesize, syllables
+from hearing.mandarin_replacement import band, limit, presentation_mix, resynthesize, soften, syllables
 
-OUT = Path("results/mandarin_audio_demo")
+OUT = Path("results/mandarin_audio_refined")
 FILES = {
     "single_original": "01_single_original",
     "single_masked": "02_single_mandarin_masked",
@@ -49,30 +49,45 @@ def annotations(recognizer, wave):
 def render_case(asr, score, variants, clips, group, destination):
     original = next(iter(variants.values()))
     peak = max(np.max(np.abs(x)) for x in variants.values())
-    gain = min(.091/max(np.sqrt(np.mean(original**2)), 1e-12), .89/max(peak, 1e-12))
+    reference_level = .091 if group == "single" else .05855
+    gain = min(reference_level/max(np.sqrt(np.mean(original**2)), 1e-12), .89/max(peak, 1e-12))
     waveforms = {name: np.rint(x*gain*32767).astype("<i2") for name, x in variants.items()}
     measure(asr, score, waveforms, clips, group)
     for name, wave in waveforms.items():
         wavfile.write(destination/f"{FILES.get(name, name)}.wav", RATE, wave)
+    return {name: 20*float(np.log10(np.sqrt(np.mean((wave.astype(float)/32768)**2))))
+            for name, wave in waveforms.items()}
+
+
+def quieter_dynamics(variants, original):
+    """Keep processed full-track RMS below the raw dialogue with shared playback gain."""
+    ceiling = np.max(np.abs(original))*.95
+    budget = np.linalg.norm(original)*10**(-.50/20)
+    for name, wave in variants.items():
+        if name == "dialogue_original":
+            continue
+        wave = limit(wave, ceiling)
+        variants[name] = wave * min(1, budget/max(np.linalg.norm(wave), 1e-12))
 
 
 def evaluate_boost(variants, clips, people):
-    """Measure retained-turn RMS under fair same-gain comparisons."""
+    """Measure broadband and speech-presence levels on annotated near-solo turns."""
     levels = {}
+    original = variants["dialogue_original"]
+    original_presence = band(original, (800, 3000), "bandpass")
     for omitted in people:
         levels[omitted] = {}
+        output = variants[f"dialogue_{omitted}"]
+        presence = band(output, (800, 3000), "bandpass")
         for kept in people:
-            if kept == omitted:
-                continue
             spans = [slice(round((a-START)*RATE), round((b-START)*RATE))
                      for person, a, b, _ in clips if person == kept]
-            power = {name: sum(variant[part] @ variant[part] for part in spans)
-                     for name, variant in variants.items()
-                     if name in ("dialogue_original", f"dialogue_{omitted}", f"no_boost_{omitted}")}
-            new = power[f"dialogue_{omitted}"]
+            def power(wave):
+                return max(sum(wave[part] @ wave[part] for part in spans), 1e-20)
+
             levels[omitted][kept] = {
-                "vs_original_db": float(10*np.log10(new/power["dialogue_original"])),
-                "vs_no_boost_db": float(10*np.log10(new/power[f"no_boost_{omitted}"])),
+                "vs_original_db": float(10*np.log10(power(output)/power(original))),
+                "presence_vs_original_db": float(10*np.log10(power(presence)/power(original_presence))),
             }
     return levels
 
@@ -85,13 +100,15 @@ def build(asr, output, boost_db):
     donors = [decode_mono(directory/f"A11_{i}.wav.mp3") for i in (0, 1)]
     slots = annotations(asr, original)
     carrier, selected = resynthesize(original, slots,
-        [(x, annotations(asr, x)) for x in donors], 25)
+        [(x, annotations(asr, x)) for x in donors], 25, smooth=True)
     if not selected:
         raise RuntimeError("No single-speaker replacements")
     coverage["single"] = dict(asr_slots=len(slots), replaced=selected)
     ref = normalize((directory/"A11_2.wav.trn").read_text(encoding="utf-8").splitlines()[0])
-    render_case(asr, score, {"single_original": original, "single_masked": .72*carrier},
-                [("single", 0, len(original)/RATE, ref)], "single", output)
+    # In the single-speaker file the selected track is the input itself.
+    single_masked = limit(original + (-original) + .77*soften(carrier), .63*np.max(np.abs(original)))
+    levels = render_case(asr, score, {"single_original": original, "single_masked": single_masked},
+                         [("single", 0, len(original)/RATE, ref)], "single", output)
 
     CACHE.mkdir(parents=True, exist_ok=True)
     path = download("wav", SESSION+".flac")
@@ -105,20 +122,22 @@ def build(asr, output, boost_db):
         others = [x for person, x in tracks.items() if person != key]
         slots = annotations(asr, track)
         bank = [(clip[0], annotations(asr, clip[0])) for clip in regs[key]]
-        carrier, selected = resynthesize(track, slots, bank, 80+index)
+        carrier, selected = resynthesize(track, slots, bank, 80+index, smooth=True)
         if not selected:
             raise RuntimeError(f"No replacements for speaker {key}")
         coverage[key] = dict(asr_slots=len(slots), replaced=selected)
-        mixed, no_boost, no_carrier = control(mix[0], track, others, carrier, boost_db=boost_db)
+        mixed, no_boost, no_carrier = presentation_mix(mix[0], track, others, carrier, boost_db)
         variants[f"dialogue_{key}"] = mixed
         variants[f"no_boost_{key}"] = no_boost
         variants[f"no_carrier_{key}"] = no_carrier
     clips = list(references(list(turns(download("TextGrid", SESSION+".TextGrid")))))
-    render_case(asr, score, variants, clips, "dialogue", output)
+    quieter_dynamics(variants, mix[0])
+    levels.update(render_case(asr, score, variants, clips, "dialogue", output))
     replacement = {key: {"asr_slots": value["asr_slots"], "replaced": len(value["replaced"])}
                    for key, value in coverage.items()}
     report = dict(session=SESSION, interval=[START, END], people=PEOPLE, boost_db=boost_db,
-        cer=summaries(score), retained_turn_rms=evaluate_boost(variants, clips, PEOPLE),
+        cer=summaries(score), output_rms_dbfs=levels,
+        turn_levels=evaluate_boost(variants, clips, PEOPLE),
         replacement=replacement)
     (output/"report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2)+"\n",
                                       encoding="utf-8")
@@ -133,7 +152,7 @@ def build(asr, output, boost_db):
         writer.writerows(edits)
     for key, value in coverage.items():
         print(key, len(value["replaced"]), "/", value["asr_slots"], "syllables replaced")
-    print(json.dumps(report["retained_turn_rms"], indent=2))
+    print(json.dumps(report["turn_levels"], indent=2))
     for key, values in report["cer"].items():
         print(key, ", ".join(f"{name}: {row['edits']}/{row['chars']}" for name, row in values.items()))
 
@@ -142,7 +161,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=OUT)
-    parser.add_argument("--boost-db", type=float, default=3.)
+    parser.add_argument("--boost-db", type=float, default=4.5)
     args = parser.parse_args()
     if not 0 <= args.boost_db <= 6:
         parser.error("--boost-db must be between 0 and 6 dB")
