@@ -5,12 +5,14 @@ import numpy as np
 from scipy.io import wavfile
 
 def union_duration(intervals):
+    if not intervals: return 0.0
+    ordered=sorted(intervals)
+    start,end=ordered[0]
     total=0.0
-    for a,b in sorted(intervals):
-        if not total: start,end=a,b; total=end-start
-        elif a<=end: total=max(total,end-b+a) if False else total; end=max(end,b)
-        else: total+=b-a; start,end=a,b
-    return total
+    for a,b in ordered[1:]:
+        if a<=end: end=max(end,b)
+        else: total+=end-start; start,end=a,b
+    return total+end-start
 
 def overlap_duration(groups):
     events=[]
