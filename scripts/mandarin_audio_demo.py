@@ -13,15 +13,16 @@ from native_mandarin_demo import (
     measure, normalize, read_audio, recognize, references, separate, summaries, turns,
 )
 from hearing.mandarin_replacement import (
-    band, limit, match_opening, presentation_mix, resynthesize, soften, syllables,
+    band, limit, match_opening, presentation_mix, resynthesize, resynthesize_phrases, soften, syllables,
 )
 
-OUT = Path("results/mandarin_audio_balanced")
-SESSION = "S_R004S02C01"
-START, END = 871.80, 916.42
-PEOPLE = {"A": "004-F", "B": "001-M", "C": "003-F"}
+OUT = Path("results/mandarin_audio_short")
+SESSION = "M_R003S04C01"
+START, END = 1184.02, 1203.56
+PEOPLE = {"A": "003-F", "B": "001-M", "C": "004-F"}
 REFERENCE_MIC = 4
 SINGLE_TRANSITION = (2.88, 3.04)
+OPENING_PHRASES = ((0.0, 1.51), (1.51, 2.88))
 FILES = {
     "single_original": "01_single_original",
     "single_masked": "02_single_mandarin_masked",
@@ -121,7 +122,7 @@ def build(asr, output, boost_db, tail_reference=None):
     slots = annotations(asr, original)
     bank = [(x, annotations(asr, x)) for x in donors]
     carrier, old_units = resynthesize(original, slots, bank, 25, smooth=True)
-    opening, new_units = resynthesize(original, slots, bank, 25, smooth=True, gentle=True)
+    opening, new_units = resynthesize_phrases(original, slots, bank, OPENING_PHRASES)
     selected = [x for x in new_units if x["sample"] < SINGLE_TRANSITION[0]*RATE]
     selected.extend(x for x in old_units if x["sample"] >= SINGLE_TRANSITION[0]*RATE)
     if not selected:
@@ -188,7 +189,8 @@ def build(asr, output, boost_db, tail_reference=None):
         writer.writerows(score)
     edits = [dict(speaker=key, **item) for key, value in coverage.items() for item in value["replaced"]]
     with (output/"phonetic_edits.csv").open("w", encoding="utf-8-sig", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=edits[0], lineterminator="\n")
+        fields = list(dict.fromkeys(k for item in edits for k in item))
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(edits)
     for key, value in coverage.items():

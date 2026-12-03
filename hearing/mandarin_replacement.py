@@ -188,6 +188,89 @@ def match_opening(opening, previous, transition):
     return result
 
 
+def resynthesize_phrases(target, slots, recordings, phrase_ranges):
+    """Replace short speech runs with contiguous pieces of the same speaker."""
+    carrier = np.zeros_like(target)
+    target_level = energy(target, .050)
+    bank = {n: [] for n in (1, 2, 3)}
+    for wave, units in recordings:
+        for i in range(len(units)):
+            for n in bank:
+                block = units[i:i+n]
+                if len(block) != n or any(b.start-a.stop > .045*RATE
+                                           for a, b in zip(block, block[1:])):
+                    continue
+                sound = wave[block[0].start:block[-1].stop]
+                if not .085*n <= len(sound)/RATE <= .42*n:
+                    continue
+                brightness = np.linalg.norm(band(sound, 2900, "highpass"))
+                arc = energy(sound, .012)
+                quiet = arc < .14*np.percentile(arc, 85)
+                edges = np.flatnonzero(np.diff(np.r_[False, quiet, False]))
+                longest_gap = max(edges[1::2]-edges[::2], default=0)/RATE
+                if longest_gap <= .085:
+                    bank[n].append((block, sound, brightness/max(np.linalg.norm(sound), 1e-9),
+                                    longest_gap))
+
+    edited = []
+    for a, b in phrase_ranges:
+        region = [slot for slot in slots if a*RATE <= slot.start < b*RATE]
+        if not region:
+            continue
+        end_of_phrase = min(round(b*RATE), region[-1].stop+round(.020*RATE))
+        spent = {0: (0., [])}
+        for first in range(len(region)):
+            if first not in spent:
+                continue
+            score, path = spent[first]
+            for n, options in bank.items():
+                last = first+n
+                if last > len(region):
+                    continue
+                group = region[first:last]
+                destination = region[last].start if last < len(region) else end_of_phrase
+                budget = destination-group[0].start
+                for block, sound, brightness, gap in options:
+                    if any(src.initial == dst.initial or src.final == dst.final
+                           for src, dst in zip(group, block)):
+                        continue
+                    # Keep edits to the end of the block, retaining native internal transitions.
+                    change = np.log(len(sound)/budget)
+                    if not -.27 <= change <= .33:
+                        continue
+                    reuse = sum(u.char == v.char for u in block for _, old, *_ in path for v in old)
+                    join = pitch_gap(path[-1][1][-1].pitch[2], block[0].pitch[0]) if path else 0
+                    cost = (score+.68+4.4*abs(change)+1.6*brightness+10*gap+.10*reuse+.7*join
+                            +.37*pitch_gap(group[0].pitch[1], block[0].pitch[1]))
+                    if last not in spent or cost < spent[last][0]:
+                        spent[last] = (cost, path+[(group, block, sound, destination)])
+        if len(region) not in spent:
+            raise ValueError("No natural donor sequence covers the complete opening phrase")
+        for group, block, sound, destination in spent[len(region)][1]:
+            start = group[0].start
+            # Natural voiced overlap is limited to adjacent units. Phrase pauses remain intact.
+            margin = round(.014*RATE)
+            length = min(destination-start+margin, len(target)-start)
+            if len(sound) < length:
+                sound = resize(sound, length)
+            else:
+                sound = sound[:length]
+            sound = sound.copy()
+            level = np.percentile(target_level[start:destination], 62)
+            gain = np.clip(level/max(np.sqrt(np.mean(sound**2)), .001), .38, 2.1)
+            edge = min(margin, len(sound)//3)
+            fade = np.sin(np.linspace(0, np.pi/2, edge))**2
+            sound[:edge] *= fade
+            sound[-edge:] *= fade[::-1]
+            carrier[start:start+len(sound)] += gain*sound
+            edited.extend(dict(sample=s.start, original=s.char, replacement=d.char,
+                               original_initial=s.initial, replacement_initial=d.initial,
+                               original_final=s.final, replacement_final=d.final,
+                               donor_block_size=len(block))
+                          for s, d in zip(group, block))
+    return carrier, edited
+
+
 def band(wave, cutoff, kind):
     return sosfiltfilt(butter(2, cutoff, btype=kind, fs=RATE, output="sos"), wave)
 

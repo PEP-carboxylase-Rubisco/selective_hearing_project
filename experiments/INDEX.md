@@ -20,5 +20,6 @@
 | PPT 音频版 | [按声母和韵母换音节、增强其余声道与逐句转写](mandarin_audio_demo/PROTOCOL.md) |
 | PPT 音频改进版 | [减少喷麦、数字反相抵消和保留人清晰化](mandarin_audio_demo/REFINED.md) |
 | PPT 均衡会话版 | [单人开头修复、新会话筛选和机器转写](mandarin_audio_demo/BALANCED.md) |
+| PPT 短会话版 | [19.54 秒对话、短语拼接与转写结果](mandarin_audio_demo/SHORT.md) |
 
 新的运行产物先写入 results/。正式验收的说明和统计归档在这里，完整 WAV 与逐条表由对应 Actions 运行提供。Actions 下载链接有保留期限，可按对应提交重跑。
