@@ -1,5 +1,7 @@
 # PPT 音频改进版
 
+本页针对上一段会话。复现这里的数值请用提交 [e52353a](https://github.com/PEP-carboxylase-Rubisco/selective_hearing_project/tree/e52353a1edc1bba12e9b5ddca305a36205573cbb)。当前实验见[均衡会话版](BALANCED.md)。
+
 同一组录音、时间轴和播放顺序。单人取 THCHS-30 A11_2，三人取 AISHELL-4 的 L_R004S02C01 454.70–492.39 秒。A、B、C 对照角色和九个近独说话轮沿用[首版协议](PROTOCOL.md)。
 
 ## 处理

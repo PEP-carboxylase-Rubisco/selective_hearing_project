@@ -70,13 +70,19 @@ def pitch_gap(a, b):
     return abs(np.log2(a/b)) if a and b else .18
 
 
-def choose_units(slots, recordings, seed):
+def choose_units(slots, recordings, seed, *, gentle=False):
     """Pick legal donor syllables using duration and pitch-continuity costs."""
     relatives = {(a.char, b.char) for _, units in recordings for a, b in zip(units, units[1:])}
     bank = [(wave, item) for wave, units in recordings for item in units
             if .10*RATE <= item.stop-item.start <= .42*RATE]
     if not bank:
         raise ValueError("No eligible Mandarin donors")
+    brightness = {}
+    if gentle:
+        for wave, donor in bank:
+            phrase = wave[donor.start:donor.stop]
+            sharp = band(phrase, 2900, "highpass")
+            brightness[id(donor)] = np.linalg.norm(sharp)/max(np.linalg.norm(phrase), 1e-9)
     rng = np.random.default_rng(seed)
     previous = None
     recent = deque(maxlen=4)
@@ -94,8 +100,10 @@ def choose_units(slots, recordings, seed):
         def cost(pair):
             donor = pair[1]
             ratio = duration/(donor.stop-donor.start)
-            return (2.5*abs(np.log(ratio)) + 1.25*pitch_gap(slot.pitch[1], donor.pitch[1])
-                    + (1.05*pitch_gap(previous.pitch[2], donor.pitch[0]) if previous else 0)
+            return ((4.1 if gentle else 2.5)*abs(np.log(ratio)) + 1.25*pitch_gap(slot.pitch[1], donor.pitch[1])
+                    + ((2.3 if gentle else 1.05)*pitch_gap(previous.pitch[2], donor.pitch[0])
+                       if previous else 0)
+                    + 2.6*brightness.get(id(donor), 0)
                     + .65*(donor.char in recent) + .08*usage[donor.char]
                     + rng.uniform(0, .52))
         wave, donor = min(legal, key=cost)
@@ -120,13 +128,13 @@ def resize(wave, size):
     return wave[:size]
 
 
-def resynthesize(target, slots, recordings, seed, *, smooth=False):
+def resynthesize(target, slots, recordings, seed, *, smooth=False, gentle=False):
     """Place forward donor syllables in the original timing, with smooth joins."""
     carrier = np.zeros_like(target)
-    boundaries = round((.017 if smooth else .006)*RATE)
+    boundaries = round((.028 if gentle else .017 if smooth else .006)*RATE)
     target_level = energy(target, .070)
     selected = []
-    chosen = list(choose_units(slots, recordings, seed))
+    chosen = list(choose_units(slots, recordings, seed, gentle=gentle))
     last_level = None
     for index, (slot, wave, donor) in enumerate(chosen):
         end = slot.stop
@@ -137,13 +145,15 @@ def resynthesize(target, slots, recordings, seed, *, smooth=False):
         size = min(end-slot.start+boundaries, len(target)-slot.start)
         recorded = wave[donor.start:donor.stop]
         # Keep short stretches in the original recording when they fit naturally.
-        unit = (recorded[:size] if smooth and abs(len(recorded)-size) < .032*RATE
+        natural_margin = .052 if gentle else .032
+        unit = (recorded[:size] if smooth and abs(len(recorded)-size) < natural_margin*RATE
                 else resize(recorded, size)).copy()
         if len(unit) < 2*boundaries:
             continue
         level = np.median(target_level[slot.start:slot.stop])
         if smooth and last_level is not None and slot.start-chosen[index-1][0].stop < .075*RATE:
-            level = .68*level+.32*last_level
+            memory = .52 if gentle else .32
+            level = (1-memory)*level+memory*last_level
         last_level = level
         scale = float(np.clip(level /
                               max(np.sqrt(np.mean(unit**2)), .001), .08, 4.))
@@ -155,6 +165,27 @@ def resynthesize(target, slots, recordings, seed, *, smooth=False):
             original_initial=slot.initial, replacement_initial=donor.initial,
             original_final=slot.final, replacement_final=donor.final))
     return carrier, selected
+
+
+def match_opening(opening, previous, transition):
+    """Temper front-half harshness using the untouched tail as a reference."""
+    blend_end = round(transition[1]*RATE)
+    blend_start = round(transition[0]*RATE)
+    clean = soften(opening)
+    high = band(clean, 2900, "highpass")
+    tail = previous[blend_end:]
+    tail_high = band(tail, 2900, "highpass")
+    ref = np.percentile(energy(tail_high, .020), 88)
+    high_level = energy(high, .020)
+    excess = np.clip(1-ref/np.maximum(high_level, 1e-9), 0, .82)
+    clean -= gaussian_filter1d(excess, .009*RATE)*high
+    # Blend only inside a short pause, then retain the original tail sample for sample.
+    alpha = np.sin(np.linspace(0, np.pi/2, blend_end-blend_start))**2
+    result = previous.copy()
+    result[:blend_start] = clean[:blend_start]
+    sl = slice(blend_start, blend_end)
+    result[sl] = (1-alpha)*clean[sl]+alpha*previous[sl]
+    return result
 
 
 def band(wave, cutoff, kind):

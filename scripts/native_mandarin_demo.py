@@ -51,19 +51,19 @@ def build_banks(asr, recordings):
     return banks
 
 
-def enrollment(session, path):
+def enrollment(session, path, *, people=PEOPLE, start_at=START, end_at=END):
     lines = download("TextGrid", session+".rttm").read_text(encoding="utf-8")
     fields = [row.split() for row in lines.splitlines() if row.startswith("SPEAKER ")]
     timeline = sorted((float(f[3]), float(f[3])+float(f[4]), f[7]) for f in fields)
     chosen = {}
-    for key, person in PEOPLE.items():
+    for key, person in people.items():
         candidates = []
         for start, end, speaker in timeline:
-            if speaker != person or end-start < 1.4 or (start < END+2 and end > START-2):
+            if speaker != person or end-start < 1.4 or (start < end_at+2 and end > start_at-2):
                 continue
             if any(sp != person and min(end, b)-max(start, a) > .025 for a, b, sp in timeline):
                 continue
-            candidates.append((abs((start+end)/2-(START+END)/2), start, end))
+            candidates.append((abs((start+end)/2-(start_at+end_at)/2), start, end))
         clips = [read_audio(path, start+.12, min(end-start-.24, 4.5), all_microphones=True)
                  for _, start, end in sorted(candidates)[:5]]
         if not clips:
@@ -72,10 +72,10 @@ def enrollment(session, path):
     return chosen
 
 
-def references(spans):
-    labels = {v: k for k, v in PEOPLE.items()}
+def references(spans, *, people=PEOPLE, start_at=START, end_at=END):
+    labels = {v: k for k, v in people.items()}
     for start, end, person, text in sorted(spans):
-        if not (START <= start < end <= END and person in labels and len(text) >= 4):
+        if not (start_at <= start < end <= end_at and person in labels and len(text) >= 4):
             continue
         overlap = max((min(end, b)-max(start, a) for a, b, speaker, _ in spans
                        if speaker != person), default=0)
@@ -92,9 +92,9 @@ def pcm(conditions):
     return {k: np.rint(v*gain*32767).astype("<i2") for k, v in conditions.items()}
 
 
-def measure(asr, score, variants, clips, group):
+def measure(asr, score, variants, clips, group, *, start_at=START):
     for key, start, end, reference in clips:
-        t0 = 0 if group == "single" else START
+        t0 = 0 if group == "single" else start_at
         part = slice(round((start-t0)*RATE), round((end-t0)*RATE))
         for name, wave in variants.items():
             predicted = normalize(recognize(asr, wave[part].astype(float)/32768).text)

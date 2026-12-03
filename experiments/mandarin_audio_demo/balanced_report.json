@@ -1,0 +1,265 @@
+{
+  "session": "S_R004S02C01",
+  "interval": [
+    871.8,
+    916.42
+  ],
+  "people": {
+    "A": "004-F",
+    "B": "001-M",
+    "C": "003-F"
+  },
+  "boost_db": 4.5,
+  "reference_microphone": 4,
+  "single_transition": [
+    2.88,
+    3.04
+  ],
+  "single_exact_tail": true,
+  "cer": {
+    "single": {
+      "single_original": {
+        "edits": 0,
+        "chars": 32,
+        "turns": 1
+      },
+      "single_masked": {
+        "edits": 31,
+        "chars": 32,
+        "turns": 1
+      }
+    },
+    "A": {
+      "dialogue_original": {
+        "edits": 3,
+        "chars": 42,
+        "turns": 2
+      },
+      "dialogue_A": {
+        "edits": 41,
+        "chars": 42,
+        "turns": 2
+      },
+      "no_boost_A": {
+        "edits": 41,
+        "chars": 42,
+        "turns": 2
+      },
+      "no_carrier_A": {
+        "edits": 41,
+        "chars": 42,
+        "turns": 2
+      },
+      "dialogue_B": {
+        "edits": 3,
+        "chars": 42,
+        "turns": 2
+      },
+      "no_boost_B": {
+        "edits": 3,
+        "chars": 42,
+        "turns": 2
+      },
+      "no_carrier_B": {
+        "edits": 3,
+        "chars": 42,
+        "turns": 2
+      },
+      "dialogue_C": {
+        "edits": 3,
+        "chars": 42,
+        "turns": 2
+      },
+      "no_boost_C": {
+        "edits": 3,
+        "chars": 42,
+        "turns": 2
+      },
+      "no_carrier_C": {
+        "edits": 3,
+        "chars": 42,
+        "turns": 2
+      }
+    },
+    "B": {
+      "dialogue_original": {
+        "edits": 5,
+        "chars": 32,
+        "turns": 3
+      },
+      "dialogue_A": {
+        "edits": 4,
+        "chars": 32,
+        "turns": 3
+      },
+      "no_boost_A": {
+        "edits": 4,
+        "chars": 32,
+        "turns": 3
+      },
+      "no_carrier_A": {
+        "edits": 4,
+        "chars": 32,
+        "turns": 3
+      },
+      "dialogue_B": {
+        "edits": 33,
+        "chars": 32,
+        "turns": 3
+      },
+      "no_boost_B": {
+        "edits": 31,
+        "chars": 32,
+        "turns": 3
+      },
+      "no_carrier_B": {
+        "edits": 32,
+        "chars": 32,
+        "turns": 3
+      },
+      "dialogue_C": {
+        "edits": 5,
+        "chars": 32,
+        "turns": 3
+      },
+      "no_boost_C": {
+        "edits": 5,
+        "chars": 32,
+        "turns": 3
+      },
+      "no_carrier_C": {
+        "edits": 5,
+        "chars": 32,
+        "turns": 3
+      }
+    },
+    "C": {
+      "dialogue_original": {
+        "edits": 1,
+        "chars": 23,
+        "turns": 2
+      },
+      "dialogue_A": {
+        "edits": 1,
+        "chars": 23,
+        "turns": 2
+      },
+      "no_boost_A": {
+        "edits": 1,
+        "chars": 23,
+        "turns": 2
+      },
+      "no_carrier_A": {
+        "edits": 1,
+        "chars": 23,
+        "turns": 2
+      },
+      "dialogue_B": {
+        "edits": 1,
+        "chars": 23,
+        "turns": 2
+      },
+      "no_boost_B": {
+        "edits": 1,
+        "chars": 23,
+        "turns": 2
+      },
+      "no_carrier_B": {
+        "edits": 1,
+        "chars": 23,
+        "turns": 2
+      },
+      "dialogue_C": {
+        "edits": 20,
+        "chars": 23,
+        "turns": 2
+      },
+      "no_boost_C": {
+        "edits": 22,
+        "chars": 23,
+        "turns": 2
+      },
+      "no_carrier_C": {
+        "edits": 15,
+        "chars": 23,
+        "turns": 2
+      }
+    }
+  },
+  "output_rms_dbfs": {
+    "single_original": -20.819438017547483,
+    "single_masked": -24.758635800083496,
+    "dialogue_original": -24.64972892054213,
+    "dialogue_A": -25.149727836018876,
+    "no_boost_A": -27.49066560668958,
+    "no_carrier_A": -25.149725181618486,
+    "dialogue_B": -25.14972738746667,
+    "no_boost_B": -27.00972455328145,
+    "no_carrier_B": -25.1497274918055,
+    "dialogue_C": -25.149727083839114,
+    "no_boost_C": -26.434121087030267,
+    "no_carrier_C": -25.149726233328987
+  },
+  "turn_levels": {
+    "A": {
+      "A": {
+        "vs_original_db": -13.35448730727828,
+        "presence_vs_original_db": -16.20220759022687
+      },
+      "B": {
+        "vs_original_db": 1.2447509475214726,
+        "presence_vs_original_db": 4.051077478740785
+      },
+      "C": {
+        "vs_original_db": 1.6280757103602905,
+        "presence_vs_original_db": 2.9738529913365506
+      }
+    },
+    "B": {
+      "A": {
+        "vs_original_db": 1.690674987942466,
+        "presence_vs_original_db": 2.931454820614511
+      },
+      "B": {
+        "vs_original_db": -18.90393108666007,
+        "presence_vs_original_db": -18.08332446738897
+      },
+      "C": {
+        "vs_original_db": 0.08398023647630623,
+        "presence_vs_original_db": 1.6013953421720206
+      }
+    },
+    "C": {
+      "A": {
+        "vs_original_db": 1.1809910606235001,
+        "presence_vs_original_db": 2.3197354822867395
+      },
+      "B": {
+        "vs_original_db": 0.5684394267674574,
+        "presence_vs_original_db": 3.417169537215019
+      },
+      "C": {
+        "vs_original_db": -6.576887594876641,
+        "presence_vs_original_db": -5.308490194424975
+      }
+    }
+  },
+  "replacement": {
+    "single": {
+      "asr_slots": 32,
+      "replaced": 32
+    },
+    "A": {
+      "asr_slots": 38,
+      "replaced": 38
+    },
+    "B": {
+      "asr_slots": 46,
+      "replaced": 46
+    },
+    "C": {
+      "asr_slots": 19,
+      "replaced": 19
+    }
+  }
+}
