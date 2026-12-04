@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from queue import Empty, Full, Queue
 from threading import Event, Thread
-from time import perf_counter
+from time import perf_counter, sleep
 
 import numpy as np
 from scipy.io import wavfile
@@ -14,15 +14,18 @@ from scripts.score_single_sentence import edit_distance, han
 from scripts.syllable_rime_demo import open_model, recognize
 
 
-def replay(engine, source, output):
+def replay(engine, source, output, *, paced=False):
     rate, pcm = wavfile.read(source)
-    if rate != engine.rate or pcm.dtype != np.int16 or pcm.ndim != 1:
+    if rate != engine.rate or pcm.dtype != np.int16 or pcm.ndim != 1 or not pcm.size:
         raise ValueError("Replay input must be mono PCM16 at the selected rate")
     x = pcm.astype(float)/32768
     padding = (-len(x)) % engine.hop + engine.hop
     chunks = np.pad(x, (0, padding)).reshape(-1, engine.hop)
     results, runtimes = [], []
-    for block in chunks:
+    clock = perf_counter()
+    for i, block in enumerate(chunks):
+        if paced:
+            sleep(max(0, clock + i*engine.block_seconds - perf_counter()))
         start = perf_counter()
         pair = engine.push(block)
         runtimes.append(perf_counter()-start)
@@ -37,7 +40,7 @@ def replay(engine, source, output):
                         ("03_live_simulation", edited), ("04_level_matched", matched)):
         aligned = np.pad(audio, (engine.emit_delay, 0))
         wavfile.write(output / f"{name}.wav", rate, aligned.astype(np.float32))
-    report = dict(**engine.stats, rate=rate, block_ms=1000*engine.block_seconds,
+    report = dict(**engine.stats, rate=rate, paced=paced, history_blocks=engine.history_blocks, block_ms=1000*engine.block_seconds,
                   scheduled_delay_ms=1000*engine.emit_delay/rate, compute_budget_ms=1000*engine.block_seconds,
                   max_block_compute_ms=1000*max(runtimes),
                   deadline_misses=sum(t > engine.block_seconds for t in runtimes),
@@ -69,6 +72,7 @@ def monitor(engine, input_device, output_device, output_gain):
     capture = np.empty(engine.hop, dtype=np.float32)
     block_index = 0
     packet = None
+    bad_block_size = False
 
     def worker():
         last = -1
@@ -79,8 +83,7 @@ def monitor(engine, input_device, output_device, output_gain):
                 except Empty:
                     continue
                 if index != last + 1:
-                    engine.previous.fill(0.)
-                    engine.current = engine.tail = None
+                    engine.reset()
                 last = index
                 pair = engine.push(audio)
                 if pair is not None:
@@ -97,10 +100,13 @@ def monitor(engine, input_device, output_device, output_gain):
     pending = None
 
     def callback(indata, outdata, frames, _time, status):
-        nonlocal block_index, packet, pending
+        nonlocal block_index, packet, pending, bad_block_size
         outdata.fill(0)
-        if frames != block_size or stop.is_set():
+        if frames != block_size:
+            bad_block_size = True
             stop.set()
+            return
+        if stop.is_set():
             return
         if status:
             stats["device_status_events"] += 1
@@ -146,6 +152,8 @@ def monitor(engine, input_device, output_device, output_gain):
         stop.set()
         thread.join(timeout=2)
         print(json.dumps(stats))
+    if bad_block_size:
+        raise RuntimeError("Audio device returned an unexpected callback size")
     if failures:
         raise RuntimeError("Realtime worker failed") from failures[0]
 
@@ -154,18 +162,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", type=Path)
     parser.add_argument("--rate", type=int, default=48000, choices=(16000, 48000))
-    parser.add_argument("--block-ms", type=int, choices=(480, 720, 960), default=480)
+    parser.add_argument("--block-ms", type=int, choices=(160, 200, 240, 320, 480, 720, 960), default=240)
     parser.add_argument("--input-device", type=int)
     parser.add_argument("--output-device", type=int)
     parser.add_argument("--output-gain", type=float, default=.5)
     parser.add_argument("--replay", type=Path)
+    parser.add_argument("--paced", action="store_true", help="Replay at microphone speed")
     parser.add_argument("--out", type=Path, default=Path("results/live_rime"))
     args = parser.parse_args()
     if not 0 < args.output_gain <= 1:
         parser.error("--output-gain must be in (0, 1]")
     engine = LiveRime(open_model(args.model), args.rate, args.block_ms)
     if args.replay:
-        replay(engine, args.replay, args.out)
+        replay(engine, args.replay, args.out, paced=args.paced)
     else:
         monitor(engine, args.input_device, args.output_device, args.output_gain)
 
