@@ -1,0 +1,174 @@
+"""Run the bounded-context rime editor on a WAV or a wired duplex device."""
+import argparse
+import json
+from pathlib import Path
+from queue import Empty, Full, Queue
+from threading import Event, Thread
+from time import perf_counter
+
+import numpy as np
+from scipy.io import wavfile
+
+from hearing.live_rime import LiveRime
+from scripts.score_single_sentence import edit_distance, han
+from scripts.syllable_rime_demo import open_model, recognize
+
+
+def replay(engine, source, output):
+    rate, pcm = wavfile.read(source)
+    if rate != engine.rate or pcm.dtype != np.int16 or pcm.ndim != 1:
+        raise ValueError("Replay input must be mono PCM16 at the selected rate")
+    x = pcm.astype(float)/32768
+    padding = (-len(x)) % engine.hop + engine.hop
+    chunks = np.pad(x, (0, padding)).reshape(-1, engine.hop)
+    results, runtimes = [], []
+    for block in chunks:
+        start = perf_counter()
+        pair = engine.push(block)
+        runtimes.append(perf_counter()-start)
+        if pair is not None:
+            results.append(pair)
+    dry, additive = (np.concatenate(items)[:len(x)] for items in zip(*results))
+    np.testing.assert_array_equal(x, dry)
+    edited = dry + additive
+    output.mkdir(parents=True, exist_ok=True)
+    matched = x * np.linalg.norm(edited)/max(np.linalg.norm(x), 1e-12)
+    for name, audio in (("01_dry", dry), ("02_additive", additive),
+                        ("03_live_simulation", edited), ("04_level_matched", matched)):
+        aligned = np.pad(audio, (engine.emit_delay, 0))
+        wavfile.write(output / f"{name}.wav", rate, aligned.astype(np.float32))
+    report = dict(**engine.stats, rate=rate, block_ms=1000*engine.block_seconds,
+                  scheduled_delay_ms=1000*engine.emit_delay/rate, compute_budget_ms=1000*engine.block_seconds,
+                  max_block_compute_ms=1000*max(runtimes),
+                  deadline_misses=sum(t > engine.block_seconds for t in runtimes),
+                  rms_change_db=20*np.log10(max(np.linalg.norm(edited), 1e-12) /
+                                             max(np.linalg.norm(x), 1e-12)))
+    if rate == 16000:
+        original = han(recognize(engine.model, dry).text)
+        report["asr_reference"] = original
+        report["asr"] = {}
+        for name, audio in (("level_matched", matched), ("live_simulation", edited)):
+            transcript = recognize(engine.model, audio).text
+            report["asr"][name] = dict(text=transcript, edits=edit_distance(original, han(transcript)))
+    (output / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False)+"\n")
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+
+
+def monitor(engine, input_device, output_device, output_gain):
+    import sounddevice as sd
+
+    # Keep device I/O independent of the recognizer. No dry audio bypass:
+    # missed deadlines and device errors produce silence.
+    block_size = engine.rate // 50
+    blocks_per_hop = engine.hop // block_size
+    delay_hops = engine.emit_delay // engine.hop
+    incoming, outgoing = Queue(8), Queue(8)
+    stop = Event()
+    failures = []
+    stats = {"missed_hops": 0, "input_drops": 0, "device_status_events": 0}
+    capture = np.empty(engine.hop, dtype=np.float32)
+    block_index = 0
+    packet = None
+
+    def worker():
+        last = -1
+        try:
+            while not stop.is_set():
+                try:
+                    index, audio = incoming.get(timeout=.1)
+                except Empty:
+                    continue
+                if index != last + 1:
+                    engine.previous.fill(0.)
+                    engine.current = engine.tail = None
+                last = index
+                pair = engine.push(audio)
+                if pair is not None:
+                    dry, additive = pair
+                    wave = np.clip(output_gain * (dry+additive), -.25, .25)
+                    try:
+                        outgoing.put_nowait((index-1, wave))
+                    except Full:
+                        pass
+        except Exception as exc:
+            failures.append(exc)
+            stop.set()
+
+    pending = None
+
+    def callback(indata, outdata, frames, _time, status):
+        nonlocal block_index, packet, pending
+        outdata.fill(0)
+        if frames != block_size or stop.is_set():
+            stop.set()
+            return
+        if status:
+            stats["device_status_events"] += 1
+        hop_index, offset = divmod(block_index, blocks_per_hop)
+        lo = offset * block_size
+        hi = lo + block_size
+        capture[lo:hi] = indata[:, 0]
+        if hi == engine.hop:
+            try:
+                incoming.put_nowait((hop_index, capture.copy()))
+            except Full:
+                stats["input_drops"] += 1
+        wanted = hop_index - delay_hops
+        if offset == 0 and wanted >= 0:
+            packet = None
+            while pending is None or pending[0] < wanted:
+                try:
+                    pending = outgoing.get_nowait()
+                except Empty:
+                    pending = None
+                    break
+            if pending is not None and pending[0] == wanted:
+                packet, pending = pending[1], None
+            if packet is None:
+                stats["missed_hops"] += 1
+        if packet is not None:
+            outdata[:] = packet[lo:hi, None]
+        block_index += 1
+
+    thread = Thread(target=worker, daemon=True)
+    thread.start()
+    try:
+        with sd.Stream(samplerate=engine.rate, blocksize=block_size, channels=(1, 2),
+                       dtype="float32", device=(input_device, output_device),
+                       callback=callback) as stream:
+            print(f"Running. Software buffer: {engine.emit_delay/engine.rate:.2f} s. Device latency: {stream.latency}. Ctrl+C to stop.")
+            while not stop.wait(.25):
+                if not stream.active:
+                    raise RuntimeError("Audio device stopped")
+    except KeyboardInterrupt:
+        pass
+    finally:
+        stop.set()
+        thread.join(timeout=2)
+        print(json.dumps(stats))
+    if failures:
+        raise RuntimeError("Realtime worker failed") from failures[0]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("model", type=Path)
+    parser.add_argument("--rate", type=int, default=48000, choices=(16000, 48000))
+    parser.add_argument("--block-ms", type=int, choices=(480, 720, 960), default=480)
+    parser.add_argument("--input-device", type=int)
+    parser.add_argument("--output-device", type=int)
+    parser.add_argument("--output-gain", type=float, default=.5)
+    parser.add_argument("--replay", type=Path)
+    parser.add_argument("--out", type=Path, default=Path("results/live_rime"))
+    args = parser.parse_args()
+    if not 0 < args.output_gain <= 1:
+        parser.error("--output-gain must be in (0, 1]")
+    engine = LiveRime(open_model(args.model), args.rate, args.block_ms)
+    if args.replay:
+        replay(engine, args.replay, args.out)
+    else:
+        monitor(engine, args.input_device, args.output_device, args.output_gain)
+
+
+if __name__ == "__main__":
+    main()
