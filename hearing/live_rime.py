@@ -56,15 +56,7 @@ class LiveRime:
         edited, audit = modify(analysis, labels, strength=1, contrast=2, measured_templates=True)
         self.stats["windows"] += 1
         self.stats["syllables_edited"] += sum(start_s <= row["start"] < end_s for row in audit)
-        if not any(row["rime_start"] < end_s and row["end"] > start_s for row in audit):
-            # Avoid falling back to clearly recognizable attenuated speech
-            # when the local aligner misses the central region.
-            fallback = ArticulationMask(RATE)
-            padded = np.pad(analysis, (0, fallback.lookahead))
-            parts = [dry + add for dry, add in
-                     map(fallback.push, padded.reshape(-1, fallback.hop))]
-            edited = np.concatenate(parts)[fallback.lookahead:]
-            self.stats["fallback_windows"] += 1
+        edited = self.combine(analysis, edited, audit, start_s, end_s)
         if factor != 1:
             edited = resample_poly(edited, factor, 1)
         centre = edited[begin:end].copy()
@@ -76,3 +68,16 @@ class LiveRime:
         self.history.append(dry)
         self.current = incoming
         return dry, centre - dry
+
+    def combine(self, analysis, edited, audit, start_s, end_s):
+        """Use the spectral fallback when no aligned edit covers the output."""
+        if not any(row["rime_start"] < end_s and row["end"] > start_s for row in audit):
+            # Avoid falling back to clearly recognizable attenuated speech
+            # when the local aligner misses the central region.
+            fallback = ArticulationMask(RATE)
+            padded = np.pad(analysis, (0, fallback.lookahead))
+            parts = [dry + add for dry, add in
+                     map(fallback.push, padded.reshape(-1, fallback.hop))]
+            edited = np.concatenate(parts)[fallback.lookahead:]
+            self.stats["fallback_windows"] += 1
+        return edited

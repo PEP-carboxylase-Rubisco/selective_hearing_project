@@ -46,6 +46,8 @@ def replay(engine, source, output, *, paced=False):
                   deadline_misses=sum(t > engine.block_seconds for t in runtimes),
                   rms_change_db=20*np.log10(max(np.linalg.norm(edited), 1e-12) /
                                              max(np.linalg.norm(x), 1e-12)))
+    if hasattr(engine, "edited_share"):
+        report["edited_share"] = engine.edited_share
     if rate == 16000:
         original = han(recognize(engine.model, dry).text)
         report["asr_reference"] = original
@@ -163,6 +165,9 @@ def main():
     parser.add_argument("model", type=Path)
     parser.add_argument("--rate", type=int, default=48000, choices=(16000, 48000))
     parser.add_argument("--block-ms", type=int, choices=(160, 200, 240, 320, 480, 720, 960), default=240)
+    parser.add_argument("--mode", choices=("rime", "hybrid"), default="rime")
+    parser.add_argument("--edited-share", type=float, default=.35,
+                        help="Maximum edited-rime weight in hybrid mode")
     parser.add_argument("--input-device", type=int)
     parser.add_argument("--output-device", type=int)
     parser.add_argument("--output-gain", type=float, default=.5)
@@ -172,7 +177,12 @@ def main():
     args = parser.parse_args()
     if not 0 < args.output_gain <= 1:
         parser.error("--output-gain must be in (0, 1]")
-    engine = LiveRime(open_model(args.model), args.rate, args.block_ms)
+    model = open_model(args.model)
+    if args.mode == "hybrid":
+        from hearing.hybrid_mask import HybridMask
+        engine = HybridMask(model, args.rate, args.block_ms, edited_share=args.edited_share)
+    else:
+        engine = LiveRime(model, args.rate, args.block_ms)
     if args.replay:
         replay(engine, args.replay, args.out, paced=args.paced)
     else:
