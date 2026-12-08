@@ -23,9 +23,9 @@ python -m scripts.live_rime_monitor results/models/sherpa-onnx-paraformer-zh-202
 ```
 
 A 20 ms device callback collects input and plays scheduled output. The worker
-analyses three adjacent blocks at a time and emits the centre block. Default
-analysis window: 1.44 s. Lookahead beyond the end of the output block: 480 ms.
-Software playback delay: 1.44 s, plus capture and playback device latency.
+analyses three history blocks, the output block and one following block. Default
+analysis window: 1.20 s. Lookahead beyond the end of the output block: 240 ms.
+Software playback delay: 720 ms, plus capture and playback device latency.
 Late packets yield silence. The monitor reports missed hops, dropped input and
 device status events on exit. The callback sends the digital sum only.
 
@@ -33,7 +33,7 @@ For reproducible WAV replay of the exact same processing engine:
 
 ```bash
 python -m scripts.live_rime_monitor results/models/sherpa-onnx-paraformer-zh-2023-09-14 \
-  --rate 16000 --replay "01_single_original(5).wav" --out results/live_rime
+  --rate 16000 --paced --replay "01_single_original(5).wav" --out results/live_rime
 ```
 
 The additive signal is the processed waveform minus the delayed dry waveform.
