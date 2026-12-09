@@ -8,9 +8,10 @@ Each analysis window produces two signals. The Mandarin rime editor keeps the
 input excitation and adjusts the spectral envelope at recognized syllables.
 ProsodyMask synthesizes a carrier from estimated pitch and strength. A smooth
 weight gives the rime-edited waveform up to 35% of the blend in aligned syllables.
-Unaligned regions use the carrier, which is low-pass filtered at 3.4 kHz and
-level-matched locally with bounded gain. The original monitor's 20 ms overlap
-transition is retained. The 35% preset was chosen on one development sentence.
+Unaligned regions use the carrier, which is low-pass filtered at 3.2 kHz and
+level-matched locally with bounded, smoothed gain. The oscillator phase and
+filter state carry across windows. The 20 ms overlap now uses a raised-cosine
+crossfade. See the [same-recording comparison](hybrid_softness_v2/REPORT.md).
 Naturalness and residual intelligibility need independent listening tests.
 
 ## Run locally

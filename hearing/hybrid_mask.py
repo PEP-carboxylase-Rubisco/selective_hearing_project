@@ -12,20 +12,40 @@ class HybridMask(LiveRime):
     """Favor edited Mandarin syllables; use more carrier outside aligned edits."""
 
     def __init__(self, model, rate=RATE, block_ms=240, *, edited_share=.35):
+        self.soft_filter = butter(2, 3200, fs=RATE, output="sos")
         super().__init__(model, rate, block_ms)
         if not 0 <= edited_share <= 1:
             raise ValueError("edited_share must be in [0, 1]")
         self.edited_share = edited_share
-        self.soft_filter = butter(2, 3400, fs=RATE, output="sos")
+        self.fade = .5 - .5 * np.cos(np.pi * self.fade)
         self.stats["carrier_only_windows"] = 0
 
+    def reset(self):
+        super().reset()
+        self.carrier_model = ProsodyMask(RATE)
+        self.carrier_buffer = None
+        self.carrier_filter_state = np.zeros((len(self.soft_filter), 2))
+
+    def rolling_carrier(self, analysis):
+        """Advance the oscillator only for audio that has arrived since the last window."""
+        hop = round(self.block_seconds * RATE)
+        fresh = analysis if self.carrier_buffer is None else analysis[-hop:]
+        frames = fresh.reshape(-1, self.carrier_model.hop)
+        samples = np.concatenate([dry + delta for dry, delta in
+                                  map(self.carrier_model.push, frames)])
+        samples, self.carrier_filter_state = sosfilt(
+            self.soft_filter, samples, zi=self.carrier_filter_state)
+        if self.carrier_buffer is None:
+            self.carrier_buffer = samples
+        else:
+            self.carrier_buffer = np.concatenate((self.carrier_buffer[hop:], samples))
+        # The 30 ms deferred tail is outside the emitted block. Do not
+        # flush the oscillator with zeros between successive windows.
+        delay = self.carrier_model.lookahead
+        return np.pad(self.carrier_buffer[delay:], (0, delay))
+
     def combine(self, analysis, edited, audit, start_s, end_s):
-        carrier_model = ProsodyMask(RATE)
-        padded = np.pad(analysis, (0, carrier_model.lookahead))
-        blocks = padded.reshape(-1, carrier_model.hop)
-        carrier = np.concatenate([dry + delta for dry, delta
-                                  in map(carrier_model.push, blocks)])
-        carrier = sosfilt(self.soft_filter, carrier[carrier_model.lookahead:])
+        carrier = self.rolling_carrier(analysis)
         duration = len(analysis) / RATE
         # Use the whole aligned syllable to preserve its original onset when
         # its rime was edited. Fail toward the carrier in unaligned regions.
@@ -41,5 +61,6 @@ class HybridMask(LiveRime):
         # Bound the gain so weak, partly voiced blocks do not become bursts.
         carrier_rms = np.sqrt(np.maximum(uniform_filter1d(carrier**2, 640), 0))
         edited_rms = np.sqrt(np.maximum(uniform_filter1d(edited**2, 640), 0))
-        carrier *= np.clip(edited_rms / np.maximum(carrier_rms, 1e-5), .5, 2.)
+        log_gain = np.log(np.clip(edited_rms / np.maximum(carrier_rms, 1e-5), .55, 1.85))
+        carrier *= np.exp(gaussian_filter1d(log_gain, .018 * RATE))
         return share * edited + (1-share) * carrier

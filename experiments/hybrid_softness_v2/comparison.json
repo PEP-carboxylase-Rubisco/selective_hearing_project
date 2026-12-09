@@ -1,0 +1,93 @@
+{
+  "input_sha256": "cfdbf77fbc13cc90efb25f8bd2636274e17f28ff0b8268ee865eefb3c3ef6c62",
+  "model_sha256": "f36a0433bcf096bd6d6f11b80a3ac8bed110bdca632fe0d731df8d1a84475945",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "reference": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+  "reference_chars": 32,
+  "block_ms": 240.0,
+  "runs": {
+    "baseline": {
+      "windows": 32,
+      "syllables_edited": 39,
+      "fallback_windows": 0,
+      "carrier_only_windows": 1,
+      "rate": 16000,
+      "paced": true,
+      "history_blocks": 3,
+      "block_ms": 240.0,
+      "scheduled_delay_ms": 720.0,
+      "compute_budget_ms": 240.0,
+      "max_block_compute_ms": 136.35405600001604,
+      "deadline_misses": 0,
+      "rms_change_db": -16.168294154059716,
+      "edited_share": 0.35,
+      "asr_reference": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+      "asr": {
+        "level_matched": {
+          "text": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+          "edits": 0
+        },
+        "live_simulation": {
+          "text": "请开开技术危健增信规负责权者产业创业人类技术培训创业产业伟大人员",
+          "edits": 22
+        }
+      }
+    },
+    "updated": {
+      "windows": 32,
+      "syllables_edited": 39,
+      "fallback_windows": 0,
+      "carrier_only_windows": 1,
+      "rate": 16000,
+      "paced": true,
+      "history_blocks": 3,
+      "block_ms": 240.0,
+      "scheduled_delay_ms": 720.0,
+      "compute_budget_ms": 240.0,
+      "max_block_compute_ms": 166.50578200000155,
+      "deadline_misses": 0,
+      "rms_change_db": -16.200678988653074,
+      "edited_share": 0.35,
+      "asr_reference": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+      "asr": {
+        "level_matched": {
+          "text": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+          "edits": 0
+        },
+        "live_simulation": {
+          "text": "请问依靠技术编级参会他会从全场调整战利接束回去成为陈越龙的荣人",
+          "edits": 24
+        }
+      }
+    }
+  },
+  "same_level": {
+    "dry_control": {
+      "rms_dbfs": -37.02012756600822,
+      "energy_above_3khz_fraction": 0.01938706973153953,
+      "active_boundaries": 28,
+      "seam_step_relative_to_local_rms_p95": 0.9023774683544104,
+      "recognized": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+      "character_edits": 0,
+      "sha256": "17f99ef864c08deb6cdc9eadc1f090aa20cd07159360d93e55f315b99ca20e8b"
+    },
+    "baseline": {
+      "rms_dbfs": -37.020135631447694,
+      "energy_above_3khz_fraction": 0.01447575022467782,
+      "active_boundaries": 28,
+      "seam_step_relative_to_local_rms_p95": 0.9817290713715502,
+      "recognized": "请公开技术危健增献归负责全镇产业创业类技术培训创业产业伟大人员",
+      "character_edits": 20,
+      "sha256": "bfc6ab2fcab0c49e0ac59b749c5bc722d1c481b0ab356925b2fab19b12c673e6"
+    },
+    "updated": {
+      "rms_dbfs": -37.020084305694084,
+      "energy_above_3khz_fraction": 0.013404551005312706,
+      "active_boundaries": 28,
+      "seam_step_relative_to_local_rms_p95": 0.7963773626629647,
+      "recognized": "请问依靠技术编级参会他会从全场调整战略接束委去成为陈越龙的荣人",
+      "character_edits": 24,
+      "sha256": "7f01d76e1680dd5a3493d7da2fb8b972b2f41611fcded8e96db21fb112288cd8"
+    }
+  }
+}

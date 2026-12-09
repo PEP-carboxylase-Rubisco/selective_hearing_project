@@ -1,0 +1,9 @@
+{
+  "simulated_device": true,
+  "rate": 48000,
+  "device_block_ms": 20,
+  "callbacks": 418,
+  "missed_hops": 0,
+  "input_drops": 0,
+  "device_status_events": 0
+}
