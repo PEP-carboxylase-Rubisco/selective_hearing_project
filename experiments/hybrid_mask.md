@@ -31,7 +31,7 @@ python -m scripts.plot_mask_waveforms results/hybrid/01_dry.wav \
 
 The replay expects a mono PCM16 WAV at the selected rate. The monitor receives
 20 ms device blocks, processes 240 ms blocks by default, and schedules playback
-720 ms after the corresponding input, plus device latency. It uses a fixed
+720 ms after the corresponding input, plus device latency. See the [360 ms profile and device timestamp measurements](hybrid_latency/REPORT.md). It uses a fixed
 rolling window and keeps processing while the microphone is open.
 
 The plot uses the same time axis and normalized amplitude scale for all tracks.

@@ -1,0 +1,27 @@
+{
+  "windows": 64,
+  "syllables_edited": 42,
+  "fallback_windows": 0,
+  "carrier_only_windows": 3,
+  "rate": 16000,
+  "paced": true,
+  "history_blocks": 3,
+  "block_ms": 120.0,
+  "scheduled_delay_ms": 360.0,
+  "compute_budget_ms": 120.0,
+  "max_block_compute_ms": 100.58305399999767,
+  "deadline_misses": 0,
+  "rms_change_db": -16.168783953611666,
+  "edited_share": 0.35,
+  "asr_reference": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+  "asr": {
+    "level_matched": {
+      "text": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+      "edits": 0
+    },
+    "live_simulation": {
+      "text": "为疫情为技术危险经济恢付从全网推导质量为技术模作超入常委的大王龙",
+      "edits": 23
+    }
+  }
+}

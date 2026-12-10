@@ -1,0 +1,245 @@
+{
+  "100": {
+    "windows": 77,
+    "syllables_edited": 41,
+    "fallback_windows": 0,
+    "carrier_only_windows": 7,
+    "rate": 16000,
+    "paced": true,
+    "history_blocks": 7,
+    "block_ms": 100.0,
+    "scheduled_delay_ms": 300.0,
+    "compute_budget_ms": 100.0,
+    "max_block_compute_ms": 115.20349200000624,
+    "deadline_misses": 10,
+    "rms_change_db": -16.193064313295494,
+    "edited_share": 0.35,
+    "asr_reference": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+    "asr": {
+      "level_matched": {
+        "text": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+        "edits": 0
+      },
+      "live_simulation": {
+        "text": "请问依照技术依据规定包服从全表调整规律就是违背通常民的行为",
+        "edits": 27
+      }
+    }
+  },
+  "100h3": {
+    "windows": 77,
+    "syllables_edited": 49,
+    "fallback_windows": 0,
+    "carrier_only_windows": 4,
+    "rate": 16000,
+    "paced": true,
+    "history_blocks": 3,
+    "block_ms": 100.0,
+    "scheduled_delay_ms": 300.0,
+    "compute_budget_ms": 100.0,
+    "max_block_compute_ms": 93.94909499999926,
+    "deadline_misses": 0,
+    "rms_change_db": -16.283607911813075,
+    "edited_share": 0.35,
+    "asr_reference": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+    "asr": {
+      "level_matched": {
+        "text": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+        "edits": 0
+      },
+      "live_simulation": {
+        "text": "因为技术因我技术因为技术微信怎么不我我这然后我我技术我就召成我的那个",
+        "edits": 31
+      }
+    }
+  },
+  "120": {
+    "windows": 64,
+    "syllables_edited": 33,
+    "fallback_windows": 0,
+    "carrier_only_windows": 5,
+    "rate": 16000,
+    "paced": true,
+    "history_blocks": 6,
+    "block_ms": 120.0,
+    "scheduled_delay_ms": 360.0,
+    "compute_budget_ms": 120.0,
+    "max_block_compute_ms": 128.00205100000994,
+    "deadline_misses": 3,
+    "rms_change_db": -16.160438020067943,
+    "edited_share": 0.35,
+    "asr_reference": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+    "asr": {
+      "level_matched": {
+        "text": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+        "edits": 0
+      },
+      "live_simulation": {
+        "text": "请问依靠最后依法该会他服从全面调整规定构成悔亵成为成员的容人",
+        "edits": 25
+      }
+    }
+  },
+  "120h3": {
+    "windows": 64,
+    "syllables_edited": 42,
+    "fallback_windows": 0,
+    "carrier_only_windows": 3,
+    "rate": 16000,
+    "paced": true,
+    "history_blocks": 3,
+    "block_ms": 120.0,
+    "scheduled_delay_ms": 360.0,
+    "compute_budget_ms": 120.0,
+    "max_block_compute_ms": 85.04112399998576,
+    "deadline_misses": 0,
+    "rms_change_db": -16.168783953611666,
+    "edited_share": 0.35,
+    "asr_reference": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+    "asr": {
+      "level_matched": {
+        "text": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+        "edits": 0
+      },
+      "live_simulation": {
+        "text": "为疫情为技术危险经济恢付从全网推导质量为技术模作超入常委的大王龙",
+        "edits": 23
+      }
+    }
+  },
+  "120h4": {
+    "windows": 64,
+    "syllables_edited": 43,
+    "fallback_windows": 0,
+    "carrier_only_windows": 5,
+    "rate": 16000,
+    "paced": true,
+    "history_blocks": 4,
+    "block_ms": 120.0,
+    "scheduled_delay_ms": 360.0,
+    "compute_budget_ms": 120.0,
+    "max_block_compute_ms": 97.78882399999134,
+    "deadline_misses": 0,
+    "rms_change_db": -16.109964259257858,
+    "edited_share": 0.35,
+    "asr_reference": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+    "asr": {
+      "level_matched": {
+        "text": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+        "edits": 0
+      },
+      "live_simulation": {
+        "text": "请问您可以就是关际交费第一国全委检查总政委与技术委员会成为统一的大王人",
+        "edits": 27
+      }
+    }
+  },
+  "160": {
+    "windows": 48,
+    "syllables_edited": 36,
+    "fallback_windows": 0,
+    "carrier_only_windows": 4,
+    "rate": 16000,
+    "paced": true,
+    "history_blocks": 4,
+    "block_ms": 160.0,
+    "scheduled_delay_ms": 480.0,
+    "compute_budget_ms": 160.0,
+    "max_block_compute_ms": 105.21517700000516,
+    "deadline_misses": 0,
+    "rms_change_db": -16.09222863768379,
+    "edited_share": 0.35,
+    "asr_reference": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+    "asr": {
+      "level_matched": {
+        "text": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+        "edits": 0
+      },
+      "live_simulation": {
+        "text": "我要请要做主依责责信他负责回定成本处理技术模式章臣养大能为",
+        "edits": 26
+      }
+    }
+  },
+  "240": {
+    "windows": 32,
+    "syllables_edited": 39,
+    "fallback_windows": 0,
+    "carrier_only_windows": 1,
+    "rate": 16000,
+    "paced": true,
+    "history_blocks": 3,
+    "block_ms": 240.0,
+    "scheduled_delay_ms": 720.0,
+    "compute_budget_ms": 240.0,
+    "max_block_compute_ms": 139.83838200002197,
+    "deadline_misses": 0,
+    "rms_change_db": -16.200678988653074,
+    "edited_share": 0.35,
+    "asr_reference": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+    "asr": {
+      "level_matched": {
+        "text": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+        "edits": 0
+      },
+      "live_simulation": {
+        "text": "请问依靠技术编级参会他会从全场调整战利接束回去成为陈越龙的荣人",
+        "edits": 24
+      }
+    }
+  },
+  "80": {
+    "windows": 96,
+    "syllables_edited": 26,
+    "fallback_windows": 0,
+    "carrier_only_windows": 10,
+    "rate": 16000,
+    "paced": true,
+    "history_blocks": 9,
+    "block_ms": 80.0,
+    "scheduled_delay_ms": 240.0,
+    "compute_budget_ms": 80.0,
+    "max_block_compute_ms": 140.78089400000238,
+    "deadline_misses": 18,
+    "rms_change_db": -16.224300841710722,
+    "edited_share": 0.35,
+    "asr_reference": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+    "asr": {
+      "level_matched": {
+        "text": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+        "edits": 0
+      },
+      "live_simulation": {
+        "text": "请问依靠政府一庭开会都可从全面调整会议做成么事成为同样的外荣民",
+        "edits": 27
+      }
+    }
+  },
+  "verified": {
+    "windows": 64,
+    "syllables_edited": 42,
+    "fallback_windows": 0,
+    "carrier_only_windows": 3,
+    "rate": 16000,
+    "paced": true,
+    "history_blocks": 3,
+    "block_ms": 120.0,
+    "scheduled_delay_ms": 360.0,
+    "compute_budget_ms": 120.0,
+    "max_block_compute_ms": 100.58305399999767,
+    "deadline_misses": 0,
+    "rms_change_db": -16.168783953611666,
+    "edited_share": 0.35,
+    "asr_reference": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+    "asr": {
+      "level_matched": {
+        "text": "企业依靠技术挖潜增效他负责全厂产品质量与技术培训成了厂里的大忙人",
+        "edits": 0
+      },
+      "live_simulation": {
+        "text": "为疫情为技术危险经济恢付从全网推导质量为技术模作超入常委的大王龙",
+        "edits": 23
+      }
+    }
+  }
+}

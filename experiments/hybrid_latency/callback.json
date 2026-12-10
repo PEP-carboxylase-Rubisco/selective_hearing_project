@@ -1,0 +1,18 @@
+{
+  "missed_hops": 0,
+  "input_drops": 0,
+  "device_status_events": 0,
+  "rate": 48000,
+  "scheduled_software_delay_ms": 360.0,
+  "portaudio_device_latency_s": [
+    0.005,
+    0.008
+  ],
+  "timestamped_hops": 64,
+  "timestamp_samples_used": 64,
+  "adc_to_dac_p50_ms": 372.9999999999999,
+  "adc_to_dac_p95_ms": 373.0000000000002,
+  "simulated_device": true,
+  "injected_device_latency_ms": 13.0,
+  "callbacks": 400
+}

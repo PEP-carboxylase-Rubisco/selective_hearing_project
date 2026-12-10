@@ -11,9 +11,9 @@ from hearing.syllable_rime import RATE
 class HybridMask(LiveRime):
     """Favor edited Mandarin syllables; use more carrier outside aligned edits."""
 
-    def __init__(self, model, rate=RATE, block_ms=240, *, edited_share=.35):
+    def __init__(self, model, rate=RATE, block_ms=240, *, edited_share=.35, history_blocks=None):
         self.soft_filter = butter(2, 3200, fs=RATE, output="sos")
-        super().__init__(model, rate, block_ms)
+        super().__init__(model, rate, block_ms, history_blocks=history_blocks)
         if not 0 <= edited_share <= 1:
             raise ValueError("edited_share must be in [0, 1]")
         self.edited_share = edited_share
